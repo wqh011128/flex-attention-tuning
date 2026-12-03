@@ -1,0 +1,138 @@
+{
+  "shape_bhsd": [
+    1,
+    96,
+    8192,
+    128
+  ],
+  "static_args": {
+    "block_q": 512,
+    "block_k": 1024,
+    "sm_scale": 0.08838834764831843,
+    "return_lse": false,
+    "debug": false
+  },
+  "peak_flops_per_second": 918000000000000.0,
+  "peak_source": "Existing study / issue489 convention, 918 BF16 TFLOP/s; not an MXU-active cycle measurement.",
+  "issued_matmul_flops": 1855425871872,
+  "useful_causal_matmul_flops": 1649468768256,
+  "timing_scope": "Complete attention custom-call on TPU XLA Ops, device_duration_ps; no internal instruction instrumentation.",
+  "source_sha256": {
+    "before": "c91154eebc5a7c60ab131b316ceb3db940f0664d0a9f8e05f70fdc6d98dda0f2",
+    "after": "d6fe5c6e7262469d4da4aad29c5aa210960aedd8ac4625101a43a6d225767106"
+  },
+  "variants": {
+    "before": {
+      "host_sync_ms": {
+        "min": 8.988219999991998,
+        "max": 9.068759999536269,
+        "mean": 9.025282774988833,
+        "median": 9.022939499573113,
+        "std": 0.015120554454075157,
+        "p5": 9.004749999803607,
+        "p95": 9.05414505018598,
+        "n": 120
+      },
+      "device_ms": {
+        "min": 8.8097175,
+        "max": 8.82111375,
+        "mean": 8.817178833333333,
+        "median": 8.81805625,
+        "std": 0.0032762545773421924,
+        "p5": 8.81196625,
+        "p95": 8.821109375,
+        "n": 15
+      },
+      "device_samples_ms": [
+        8.8097175,
+        8.81431125,
+        8.81950625,
+        8.8151875,
+        8.81293,
+        8.8211075,
+        8.82092625,
+        8.8190275,
+        8.81356,
+        8.81739625,
+        8.82111375,
+        8.81805625,
+        8.8183625,
+        8.81960625,
+        8.81687375
+      ],
+      "issued_mfu_percent": 22.920709770598123,
+      "useful_mfu_percent": 20.37645129671337
+    },
+    "after": {
+      "host_sync_ms": {
+        "min": 8.885799999916344,
+        "max": 9.02459999997518,
+        "mean": 8.917928800004423,
+        "median": 8.91587999967669,
+        "std": 0.020452414484770524,
+        "p5": 8.893587500415379,
+        "p95": 8.946891000232426,
+        "n": 120
+      },
+      "device_ms": {
+        "min": 8.70502625,
+        "max": 8.7208425,
+        "mean": 8.710535416666666,
+        "median": 8.710185,
+        "std": 0.004199618426780771,
+        "p5": 8.705035875,
+        "p95": 8.71749475,
+        "n": 15
+      },
+      "device_samples_ms": [
+        8.7117625,
+        8.7098425,
+        8.7055175,
+        8.706455,
+        8.70942875,
+        8.71118875,
+        8.71606,
+        8.710185,
+        8.70502625,
+        8.70504,
+        8.71214125,
+        8.7147275,
+        8.71050375,
+        8.70931,
+        8.7208425
+      ],
+      "issued_mfu_percent": 23.20457120567001,
+      "useful_mfu_percent": 20.62880337326979
+    }
+  },
+  "round_comparisons": [
+    {
+      "round": 0,
+      "median_ms": {
+        "before": 8.81431125,
+        "after": 8.70942875
+      },
+      "latency_reduction_percent": 1.1899114635871122
+    },
+    {
+      "round": 1,
+      "median_ms": {
+        "before": 8.8190275,
+        "after": 8.710185
+      },
+      "latency_reduction_percent": 1.2341780315346718
+    },
+    {
+      "round": 2,
+      "median_ms": {
+        "before": 8.8183625,
+        "after": 8.71214125
+      },
+      "latency_reduction_percent": 1.2045461955096481
+    }
+  ],
+  "speedup": 1.0123844958516954,
+  "latency_reduction_percent": 1.2232996359033188,
+  "mfu_relative_change_percent": 1.2384495851695432,
+  "issued_mfu_percentage_point_change": 0.28386143507188777
+}

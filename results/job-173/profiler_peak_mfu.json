@@ -1,0 +1,17 @@
+{
+  "peak_tflops": 946.7,
+  "source": "All three raw XPlane TPU planes: peak_teraflops_per_second",
+  "variants": {
+    "before": {
+      "issued_percent": 22.225849339187786,
+      "useful_percent": 19.758722182721954
+    },
+    "after": {
+      "issued_percent": 22.501105278129366,
+      "useful_percent": 20.003423995628676
+    }
+  },
+  "issued_mfu_percentage_point_change": 0.27525593894158007,
+  "relative_change_percent": 1.2384495851695432,
+  "legacy_peak_tflops": 918
+}

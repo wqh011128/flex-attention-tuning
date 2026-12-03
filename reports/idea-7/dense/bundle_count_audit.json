@@ -1,0 +1,17 @@
+{
+  "Kernel": "rpa_q_subchunks_full_kv_probe.1",
+  "FinalLlo": "artifacts\\lloscope_base2_ab_20261203\\before\\dump\\1796269487187927038-rpa_q_subchunks_full_kv_probe.1-03-final_bundles.txt",
+  "FinalLloSHA256": "FC3198FBBE4EA3F60F772EA87334735FBB8B6EBB243058C169AA098478BFCFDB",
+  "ParsedAddressRows": 2346,
+  "UniqueAddresses": 2346,
+  "FirstAddress": "0x0",
+  "LastAddress": "0x929",
+  "InclusiveAddressSpan": 2346,
+  "CompilerScheduledBundles": 2346,
+  "ResourceRows": 2346,
+  "LloScopeListedBundles": 2346,
+  "RealInstructions": 14028,
+  "OpcodeCountsIncludingPseudo": 14180.0,
+  "Meaning": "Static listing count for this exact compilation unit, not loop-weighted dynamic execution count or cycles",
+  "ColleagueDifference": "Unknown without colleague report, field name, compiler versions and matching kernel source"
+}

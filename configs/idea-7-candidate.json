@@ -1,0 +1,32 @@
+{
+  "variant": "after",
+  "versions": {
+    "jax": "0.12.1",
+    "jaxlib": "0.12.1",
+    "libtpu": "0.0.53.2",
+    "lloscope": "0.1.0"
+  },
+  "lloscope_commit": "8d2e85a9e3646341a0c59ff1892f2724f2ccf7b4",
+  "lloscope_module": "/mnt/c/Users/xiaoyu/Documents/ChatGPT/flex_attn\u4f18\u5316/artifacts/lloscope_base2_ab_20261203/tool_site/lloscope/__init__.py",
+  "python": "/home/xiaoyu/flex_attn_combined_20261202/.venv/bin/python",
+  "shape_bhsd": [
+    1,
+    96,
+    8192,
+    128
+  ],
+  "dtype": "bfloat16",
+  "causal": true,
+  "static_args": {
+    "block_q": 512,
+    "block_k": 1024,
+    "sm_scale": 0.08838834764831843,
+    "return_lse": false,
+    "debug": false
+  },
+  "topology": "v6e:1x1",
+  "kv_window": 8192,
+  "source_sha256": "33c79f4875d2c303d7325ba7eb07a5791d68b5a0f466dfe6ea0508048d81ced3",
+  "LIBTPU_INIT_ARGS": "--xla_enable_custom_call_region_trace=true --xla_xprof_register_llo_debug_info=true --xla_tpu_use_enhanced_launch_barrier=true",
+  "scope": "CPU-hosted TPU AOT and offline static analysis; no device execution"
+}

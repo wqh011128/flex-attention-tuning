@@ -1,0 +1,41 @@
+{
+  "status": "complete",
+  "records": [
+    {
+      "label": "round0_before",
+      "variant": "before",
+      "round": 0,
+      "return_code": 0
+    },
+    {
+      "label": "round0_after",
+      "variant": "after",
+      "round": 0,
+      "return_code": 0
+    },
+    {
+      "label": "round1_after",
+      "variant": "after",
+      "round": 1,
+      "return_code": 0
+    },
+    {
+      "label": "round1_before",
+      "variant": "before",
+      "round": 1,
+      "return_code": 0
+    },
+    {
+      "label": "round2_before",
+      "variant": "before",
+      "round": 2,
+      "return_code": 0
+    },
+    {
+      "label": "round2_after",
+      "variant": "after",
+      "round": 2,
+      "return_code": 0
+    }
+  ]
+}

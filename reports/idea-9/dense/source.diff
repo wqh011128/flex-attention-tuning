@@ -1,0 +1,99 @@
+--- experiments/rpa_q_subchunks_probe.py
++++ experiments/rpa_q_subchunks_transposed_flow_probe.py
+@@ -1,13 +1,9 @@
+-"""Causal dense probe inspired by RPA's scheduling of independent Q subchunks.
+-
+-Each program stages its head's full K/V sequence in VMEM, just like
+-``dense_q_parallel_probe``. It divides one Q tile into two independent halves,
+-orders QK/softmax for both halves before the two PV operations, and normalizes
+-only after the KV loop. The two halves deliberately use the same causal KV
+-prefix as the unsplit parent Q tile, preserving its issued matmul FLOP count.
+-
+-Source ordering does not establish MXU/VPU overlap. This is an experimental
+-probe, with no TPU correctness, lowering, timing, or overlap claim yet.
++"""Independent transposed-dataflow candidate for the frozen two-Q probe.
++
++Keep the original grid, Q/K block sizes, causal prefix, and BF16/FP32 types.
++Produce scores and probabilities as [KV,Q], carry accumulators as [D,Q],
++and restore output orientation only after the KV loop. No TPU correctness,
++lowering, timing, or reduced physical-transpose cost has been established.
+ """
+ 
+ from __future__ import annotations
+@@ -87,28 +83,30 @@
+   loop_end = jnp.minimum(seq_len // block_k, pl.cdiv(q_start + block_q, block_k))
+ 
+   def qk_softmax(q, rows, k, kv_columns, m_previous, l_previous):
++    # [KV,D] @ [D,Q] -> [KV,Q]; no explicit Q transpose.
+     scores = lax.dot_general(
++      k,
+       q,
+-      k,
+       (((1,), (1,)), ((), ())),
+       preferred_element_type=jnp.float32,
+     )
+     scores *= sm_scale
+-    scores = jnp.where(kv_columns[None, :] <= rows[:, None], scores, -jnp.inf)
+-    m_next = jnp.maximum(m_previous, jnp.max(scores, axis=1))
+-    probabilities = jnp.exp(scores - m_next[:, None])
++    scores = jnp.where(kv_columns[:, None] <= rows[None, :], scores, -jnp.inf)
++    m_next = jnp.maximum(m_previous, jnp.max(scores, axis=0))
++    probabilities = jnp.exp(scores - m_next[None, :])
+     alpha = jnp.exp(m_previous - m_next)
+-    l_next = alpha * l_previous + jnp.sum(probabilities, axis=1)
++    l_next = alpha * l_previous + jnp.sum(probabilities, axis=0)
+     return probabilities, alpha, m_next, l_next
+ 
+   def pv_accumulate(probabilities, v, alpha, acc_previous):
++    # Contract KV: [KV,D] and [KV,Q] -> [D,Q].
+     pv = lax.dot_general(
++      v,
+       probabilities.astype(v.dtype),
+-      v,
+-      (((1,), (0,)), ((), ())),
++      (((0,), (0,)), ((), ())),
+       preferred_element_type=jnp.float32,
+     )
+-    return alpha[:, None] * acc_previous + pv
++    return alpha[None, :] * acc_previous + pv
+ 
+   def kv_step(k_block, state):
+     m0, l0, acc0, m1, l1, acc1 = state
+@@ -128,13 +126,14 @@
+     return (
+       jnp.full((sub_q,), -jnp.inf, jnp.float32),
+       jnp.zeros((sub_q,), jnp.float32),
+-      jnp.zeros((sub_q, head_dim), jnp.float32),
++      jnp.zeros((head_dim, sub_q), jnp.float32),
+     )
+ 
+   initial_state = (*initial_half_state(), *initial_half_state())
+   m0, l0, acc0, m1, l1, acc1 = lax.fori_loop(0, loop_end, kv_step, initial_state)
+-  o_ref[0, 0, :sub_q, :] = (acc0 / l0[:, None]).astype(o_ref.dtype)
+-  o_ref[0, 0, sub_q:, :] = (acc1 / l1[:, None]).astype(o_ref.dtype)
++  # Restore [Q,D] only once, after all KV updates.
++  o_ref[0, 0, :sub_q, :] = (acc0 / l0[None, :]).T.astype(o_ref.dtype)
++  o_ref[0, 0, sub_q:, :] = (acc1 / l1[None, :]).T.astype(o_ref.dtype)
+   if lse_refs:
+     lse_refs[0][0, 0, :sub_q] = m0 + jnp.log(l0)
+     lse_refs[0][0, 0, sub_q:] = m1 + jnp.log(l1)
+@@ -174,7 +173,7 @@
+     compiler_params=pltpu.CompilerParams(
+       dimension_semantics=("parallel", "parallel", "parallel")
+     ),
+-    name="rpa_q_subchunks_full_kv_probe",
++    name="rpa_q_subchunks_transposed_flow_probe",
+     debug=debug,
+   )(q, k, v)
+   return (result[0], result[1]) if return_lse else result[0]
+@@ -194,8 +193,8 @@
+   """Two-Q-subchunk causal self-attention on equal BF16 [B,H,S,D] tensors.
+ 
+   Intended main workload: B=1/2/4, H=96, S=8192, D=128; Q512 is split into
+-  Q256 halves, each issuing QK [256,128]@[128,1024] and PV
+-  [256,1024]@[1024,128]. Both halves compute the same rounded causal prefix.
++  Q256 halves, each issuing KQ^T [1024,128]@[128,256] and V^T P^T
++  [128,1024]@[1024,256]. Both halves keep the same rounded causal prefix.
+   Thus Q512/K1024 issued FLOPs equal the unsplit Q512/K1024 probe, while
+   matmul M and operation count differ. With this specific Q/K ratio Q256/K1024
+   also has the same issued count, but a different program/DMA structure.

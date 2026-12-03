@@ -1,0 +1,33 @@
+{
+  "variant": "after",
+  "versions": {
+    "jax": "0.12.1",
+    "jaxlib": "0.12.1",
+    "libtpu": "0.0.53.2",
+    "lloscope": "0.1.0"
+  },
+  "lloscope_commit": "8d2e85a9e3646341a0c59ff1892f2724f2ccf7b4",
+  "shape_bhsd": [
+    1,
+    96,
+    8192,
+    128
+  ],
+  "dtype": "bfloat16",
+  "topology": "v6e:1x1",
+  "causal": true,
+  "kv_window": 8192,
+  "static_args": {
+    "block_q": 512,
+    "block_k": 1024,
+    "sm_scale": 0.08838834764831843,
+    "return_lse": false,
+    "debug": false
+  },
+  "source_sha256": "c91154eebc5a7c60ab131b316ceb3db940f0664d0a9f8e05f70fdc6d98dda0f2",
+  "lloscope_module": "/mnt/c/Users/xiaoyu/Documents/ChatGPT/flex_attn\u4f18\u5316/artifacts/lloscope_base2_ab_20261203/tool_site/lloscope/__init__.py",
+  "python": "/home/xiaoyu/flex_attn_combined_20261202/.venv/bin/python",
+  "flags": "--xla_enable_custom_call_region_trace=true --xla_xprof_register_llo_debug_info=true --xla_tpu_use_enhanced_launch_barrier=true",
+  "issued_logical_flops": 1855425871872,
+  "scope": "CPU-hosted TPU AOT compilation; no device execution"
+}

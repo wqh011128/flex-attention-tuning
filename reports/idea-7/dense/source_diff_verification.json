@@ -1,0 +1,24 @@
+{
+  "Original": "artifacts\\job_102\\combined_candidate_profile\\rpa_q_subchunks_probe.py",
+  "OriginalSHA256": "8E6BFFCB41D2BFAA97A4FAA08C9E6168B183FD64EF6AC312FC0968D82797B676",
+  "BeforeSHA256": "8E6BFFCB41D2BFAA97A4FAA08C9E6168B183FD64EF6AC312FC0968D82797B676",
+  "AfterSHA256": "33C79F4875D2C303D7325BA7EB07A5791D68B5A0F466DFE6EA0508048D81CED3",
+  "ChangedLines": [
+    {
+      "Line": 96,
+      "Before": "    scores *= sm_scale",
+      "After": "    scores *= sm_scale * math.log2(math.e)"
+    },
+    {
+      "Line": 99,
+      "Before": "    probabilities = jnp.exp(scores - m_next[:, None])",
+      "After": "    probabilities = jnp.exp2(scores - m_next[:, None])"
+    },
+    {
+      "Line": 100,
+      "Before": "    alpha = jnp.exp(m_previous - m_next)",
+      "After": "    alpha = jnp.exp2(m_previous - m_next)"
+    }
+  ],
+  "ChangedLineCount": 3
+}

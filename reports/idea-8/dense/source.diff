@@ -1,0 +1,101 @@
+--- experiments/rpa_q_subchunks_transposed_flow_probe.py
++++ experiments/rpa_q_subchunks_transposed_first_kv_probe.py
+@@ -1,4 +1,4 @@
+-"""Independent transposed-dataflow candidate for the frozen two-Q probe.
++"""Independent transposed-dataflow candidate with a peeled first KV update.
+ 
+ Keep the original grid, Q/K block sizes, causal prefix, and BF16/FP32 types.
+ Produce scores and probabilities as [KV,Q], carry accumulators as [D,Q],
+@@ -71,7 +71,7 @@
+   block_k: int,
+   sm_scale: float,
+ ):
+-  block_q, head_dim = q_ref.shape[-2:]
++  block_q = q_ref.shape[-2]
+   sub_q = block_q // 2
+   seq_len = k_ref.shape[-2]
+   q_start = pl.program_id(2) * block_q
+@@ -82,7 +82,7 @@
+   # Use the parent Q tile's bound for both halves: no subchunk empty-tile skip.
+   loop_end = jnp.minimum(seq_len // block_k, pl.cdiv(q_start + block_q, block_k))
+ 
+-  def qk_softmax(q, rows, k, kv_columns, m_previous, l_previous):
++  def qk_softmax(q, rows, k, kv_columns, m_previous, l_previous, *, first=False):
+     # [KV,D] @ [D,Q] -> [KV,Q]; no explicit Q transpose.
+     scores = lax.dot_general(
+       k,
+@@ -92,13 +92,16 @@
+     )
+     scores *= sm_scale
+     scores = jnp.where(kv_columns[:, None] <= rows[None, :], scores, -jnp.inf)
+-    m_next = jnp.maximum(m_previous, jnp.max(scores, axis=0))
++    m_tile = jnp.max(scores, axis=0)
++    m_next = m_tile if first else jnp.maximum(m_previous, m_tile)
+     probabilities = jnp.exp(scores - m_next[None, :])
++    if first:
++      return probabilities, None, m_next, jnp.sum(probabilities, axis=0)
+     alpha = jnp.exp(m_previous - m_next)
+     l_next = alpha * l_previous + jnp.sum(probabilities, axis=0)
+     return probabilities, alpha, m_next, l_next
+ 
+-  def pv_accumulate(probabilities, v, alpha, acc_previous):
++  def pv_accumulate(probabilities, v, alpha, acc_previous, *, first=False):
+     # Contract KV: [KV,D] and [KV,Q] -> [D,Q].
+     pv = lax.dot_general(
+       v,
+@@ -106,9 +109,11 @@
+       (((0,), (0,)), ((), ())),
+       preferred_element_type=jnp.float32,
+     )
++    if first:
++      return pv
+     return alpha[None, :] * acc_previous + pv
+ 
+-  def kv_step(k_block, state):
++  def kv_step(k_block, state, *, first=False):
+     m0, l0, acc0, m1, l1, acc1 = state
+     k_start = k_block * block_k
+     k = k_ref[0, 0, pl.dslice(k_start, block_k), :]
+@@ -116,21 +121,20 @@
+     kv_columns = k_start + jnp.arange(block_k, dtype=jnp.int32)
+ 
+     # Independent Q subchunks allow QK/softmax(1) before the preceding PV(0).
+-    p0, alpha0, m0_next, l0_next = qk_softmax(q0, q_rows0, k, kv_columns, m0, l0)
+-    p1, alpha1, m1_next, l1_next = qk_softmax(q1, q_rows1, k, kv_columns, m1, l1)
+-    acc0_next = pv_accumulate(p0, v, alpha0, acc0)
+-    acc1_next = pv_accumulate(p1, v, alpha1, acc1)
++    p0, alpha0, m0_next, l0_next = qk_softmax(
++      q0, q_rows0, k, kv_columns, m0, l0, first=first
++    )
++    p1, alpha1, m1_next, l1_next = qk_softmax(
++      q1, q_rows1, k, kv_columns, m1, l1, first=first
++    )
++    acc0_next = pv_accumulate(p0, v, alpha0, acc0, first=first)
++    acc1_next = pv_accumulate(p1, v, alpha1, acc1, first=first)
+     return m0_next, l0_next, acc0_next, m1_next, l1_next, acc1_next
+ 
+-  def initial_half_state():
+-    return (
+-      jnp.full((sub_q,), -jnp.inf, jnp.float32),
+-      jnp.zeros((sub_q,), jnp.float32),
+-      jnp.zeros((head_dim, sub_q), jnp.float32),
+-    )
+-
+-  initial_state = (*initial_half_state(), *initial_half_state())
+-  m0, l0, acc0, m1, l1, acc1 = lax.fori_loop(0, loop_end, kv_step, initial_state)
++  # Every program in this dense causal kernel has at least one visible KV block.
++  # first is a Python constant while tracing; there is no per-iteration device if.
++  initial_state = kv_step(0, (None,) * 6, first=True)
++  m0, l0, acc0, m1, l1, acc1 = lax.fori_loop(1, loop_end, kv_step, initial_state)
+   # Restore [Q,D] only once, after all KV updates.
+   o_ref[0, 0, :sub_q, :] = (acc0 / l0[None, :]).T.astype(o_ref.dtype)
+   o_ref[0, 0, sub_q:, :] = (acc1 / l1[None, :]).T.astype(o_ref.dtype)
+@@ -173,7 +177,7 @@
+     compiler_params=pltpu.CompilerParams(
+       dimension_semantics=("parallel", "parallel", "parallel")
+     ),
+-    name="rpa_q_subchunks_transposed_flow_probe",
++    name="rpa_q_subchunks_transposed_first_kv_probe",
+     debug=debug,
+   )(q, k, v)
+   return (result[0], result[1]) if return_lse else result[0]

@@ -1,0 +1,13 @@
+{
+  "scope": "Previously saved local status snapshot; not a live queue query",
+  "source": "artifacts/first_kv_tpu_20261203/service_status.json",
+  "as_of": "2026-12-03T06:56:05.610304+00:00",
+  "job": {
+    "id": 169,
+    "name": "xiaoyu-first_kv_tpu_ab_job-a75b42e1",
+    "status": "STARTING",
+    "start_at": null,
+    "end_at": null,
+    "runtime_seconds": 0
+  }
+}

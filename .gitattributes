@@ -1,3 +1,16 @@
 * text=auto eol=lf
 *.html -text
 *.final_bundles.txt -text whitespace=-blank-at-eol
+
+# Preserve archived experiment evidence and its recorded byte hashes.
+configs/idea-[3-9]-*.json -text whitespace=cr-at-eol
+reports/idea-[3-9]/** -text whitespace=cr-at-eol
+results/job-79/** -text whitespace=cr-at-eol
+results/job-81/** -text whitespace=cr-at-eol
+results/job-88/** -text whitespace=cr-at-eol
+results/job-102/** -text whitespace=cr-at-eol
+results/job-170/** -text whitespace=cr-at-eol
+results/job-171/** -text whitespace=cr-at-eol
+results/job-173/** -text whitespace=cr-at-eol
+reports/idea-[7-9]/dense/*.diff whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+reports/idea-3/dense/source/*.py whitespace=cr-at-eol,-blank-at-eof

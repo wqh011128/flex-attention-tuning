@@ -1,0 +1,108 @@
+{
+  "status": "pass",
+  "variant": "after",
+  "round": 4,
+  "shape_bhsd": [
+    1,
+    96,
+    8192,
+    128
+  ],
+  "dtype": "bfloat16",
+  "block_q": 512,
+  "q_half": 256,
+  "block_k": 1024,
+  "return_lse": false,
+  "input_seed": 0,
+  "input_scale": 0.02,
+  "versions": {
+    "jax": "0.12.1",
+    "jaxlib": "0.12.1",
+    "libtpu": "0.0.53.2"
+  },
+  "device_kind": [
+    "TPU v6 lite"
+  ],
+  "devices": [
+    "TPU_0(process=0,(0,0,0,0))"
+  ],
+  "source_sha256": "33c79f4875d2c303d7325ba7eb07a5791d68b5a0f466dfe6ea0508048d81ced3",
+  "libtpu_init_args": "--xla_enable_custom_call_region_trace=true --xla_xprof_register_llo_debug_info=true --xla_tpu_use_enhanced_launch_barrier=true",
+  "useful_matmul_flops": 1649468768256,
+  "issued_logical_matmul_flops": 1855425871872,
+  "compile_seconds": 0.5535791560005237,
+  "host_sync": {
+    "samples_ms": [
+      9.03004,
+      9.02413,
+      8.996089,
+      9.00514,
+      8.99027,
+      9.01114,
+      9.01154,
+      9.014279,
+      9.0394,
+      9.03667,
+      9.01298,
+      9.008969,
+      9.01316,
+      8.98439,
+      9.00701,
+      9.01349,
+      9.011819,
+      9.00797,
+      9.016,
+      8.99713,
+      8.99308,
+      9.013469,
+      9.00178,
+      8.99934,
+      8.99235,
+      9.014349,
+      9.02009,
+      9.02489,
+      8.99952,
+      8.98473
+    ],
+    "count": 30,
+    "median_ms": 9.01134,
+    "mean_ms": 9.0091738,
+    "min_ms": 8.98439,
+    "max_ms": 9.0394,
+    "std_ms": 0.013629246314207213,
+    "p5_ms": 8.987223,
+    "p95_ms": 9.0336865
+  },
+  "device_timing": {
+    "samples_ms": [
+      8.7866625,
+      8.78847375,
+      8.79281875,
+      8.79563875,
+      8.79935,
+      8.7954275,
+      8.78354875,
+      8.7974525,
+      8.79080875,
+      8.79251125
+    ],
+    "count": 10,
+    "median_ms": 8.792665,
+    "mean_ms": 8.79226925,
+    "min_ms": 8.78354875,
+    "max_ms": 8.79935,
+    "std_ms": 0.004719251370715726,
+    "p5_ms": 8.7849499375,
+    "p95_ms": 8.798496125
+  },
+  "mfu_percent": {
+    "918.0": {
+      "useful": 20.435293930771152,
+      "issued_logical": 22.986899654093364
+    },
+    "946.7": {
+      "useful": 19.81578095325649,
+      "issued_logical": 22.290032621165846
+    }
+  }
+}

@@ -1,0 +1,901 @@
+{
+  "scope": "Static listing/resource counts; loops are not dynamically weighted.",
+  "lloscope_compatibility": "0.1.0a1 expects MXU; libtpu 0.0.53.2 emits MATMUL, MATPUSH and VPOP. Original tool status is preserved. Supplementary floors below use the compiler columns without renaming them.",
+  "batches": [
+    {
+      "batch": 1,
+      "unit": "rpa_q_subchunks_full_kv_probe.1",
+      "listed_bundles": 2346,
+      "scheduled_bundles": 2346,
+      "resource_rows": 2346,
+      "vmem_spill_stores": 2223,
+      "vmem_reload_loads": 2456,
+      "spill_store_share_pct": 98.58093126385809,
+      "fill_load_share_pct": 89.3740902474527,
+      "scoped_vmem_bytes": 12640256,
+      "spill_allocation_bytes": 3727360,
+      "bundle_details": {
+        "empty_bundles": 4,
+        "total_instructions": 14180,
+        "bounds_checks": 5,
+        "sync_ops": 15,
+        "remote_sync_ops": 0,
+        "mxu0_matmuls": 128,
+        "mxu1_matmuls": 128,
+        "dual_matmul_bundles": 11,
+        "loop_depths": {
+          "0": 35,
+          "1": 362,
+          "2": 1949
+        },
+        "in_loop": {
+          "empty_bundles": 0,
+          "total_instructions": 14139,
+          "bounds_checks": 5,
+          "sync_ops": 3,
+          "remote_sync_ops": 0,
+          "mxu0_matmuls": 128,
+          "mxu1_matmuls": 128,
+          "dual_matmul_bundles": 11,
+          "listed_bundles": 2311,
+          "vmem_spills": 2223,
+          "vmem_fills": 2456,
+          "smem_spills": 6,
+          "smem_fills": 9
+        },
+        "spill_samples": {
+          "vmem": [
+            {
+              "address": "0x5f",
+              "line_no": 141,
+              "loop_depth": 1,
+              "allocation": "#allocation25_spill",
+              "access": "store"
+            },
+            {
+              "address": "0x60",
+              "line_no": 142,
+              "loop_depth": 1,
+              "allocation": "#allocation27_spill",
+              "access": "store"
+            },
+            {
+              "address": "0x61",
+              "line_no": 143,
+              "loop_depth": 1,
+              "allocation": "#allocation29_spill",
+              "access": "store"
+            },
+            {
+              "address": "0x62",
+              "line_no": 144,
+              "loop_depth": 1,
+              "allocation": "#allocation20_spill",
+              "access": "store"
+            },
+            {
+              "address": "0x63",
+              "line_no": 145,
+              "loop_depth": 1,
+              "allocation": "#allocation32_spill",
+              "access": "store"
+            }
+          ],
+          "smem": [
+            {
+              "address": "0xe",
+              "line_no": 24,
+              "loop_depth": 1,
+              "allocation": "#allocation13_spill",
+              "access": "store"
+            },
+            {
+              "address": "0xf",
+              "line_no": 25,
+              "loop_depth": 1,
+              "allocation": "#allocation14_spill",
+              "access": "store"
+            },
+            {
+              "address": "0x10",
+              "line_no": 26,
+              "loop_depth": 1,
+              "allocation": "#allocation15_spill",
+              "access": "store"
+            },
+            {
+              "address": "0x14",
+              "line_no": 30,
+              "loop_depth": 1,
+              "allocation": "#allocation16_spill",
+              "access": "store"
+            },
+            {
+              "address": "0x19",
+              "line_no": 35,
+              "loop_depth": 1,
+              "allocation": "#allocation17_spill",
+              "access": "store"
+            }
+          ]
+        }
+      },
+      "tracks": {
+        "MATMUL": {
+          "used_slots": 1922,
+          "capacity": 2,
+          "active_rows": 1066,
+          "peak_slots": 2,
+          "saturated_rows": 856
+        },
+        "MATPUSH": {
+          "used_slots": 712,
+          "capacity": 2,
+          "active_rows": 414,
+          "peak_slots": 2,
+          "saturated_rows": 298
+        },
+        "XLU": {
+          "used_slots": 756,
+          "capacity": 2,
+          "active_rows": 579,
+          "peak_slots": 2,
+          "saturated_rows": 177
+        },
+        "VALU": {
+          "used_slots": 5994,
+          "capacity": 4,
+          "active_rows": 1861,
+          "peak_slots": 4,
+          "saturated_rows": 1075
+        },
+        "VPOP": {
+          "used_slots": 1856,
+          "capacity": 2,
+          "active_rows": 1339,
+          "peak_slots": 2,
+          "saturated_rows": 517
+        },
+        "EUP": {
+          "used_slots": 640,
+          "capacity": 1,
+          "active_rows": 640,
+          "peak_slots": 1,
+          "saturated_rows": 640
+        },
+        "VLOAD": {
+          "used_slots": 2748,
+          "capacity": 3,
+          "active_rows": 1542,
+          "peak_slots": 3,
+          "saturated_rows": 294
+        },
+        "VLOAD:FILL": {
+          "used_slots": 2456,
+          "capacity": 3,
+          "active_rows": 1399,
+          "peak_slots": 3,
+          "saturated_rows": 251
+        },
+        "VSTORE": {
+          "used_slots": 2255,
+          "capacity": 2,
+          "active_rows": 1425,
+          "peak_slots": 2,
+          "saturated_rows": 830
+        },
+        "VSTORE:SPILL": {
+          "used_slots": 2223,
+          "capacity": 2,
+          "active_rows": 1394,
+          "peak_slots": 2,
+          "saturated_rows": 829
+        },
+        "SALU": {
+          "used_slots": 219,
+          "capacity": 2,
+          "active_rows": 135,
+          "peak_slots": 2,
+          "saturated_rows": 84
+        }
+      },
+      "dma_counts": {
+        "hbm_to_vmem": 3,
+        "vmem_to_hbm": 1,
+        "done_wait": 3,
+        "general": 0,
+        "remote": 0,
+        "other": 0
+      },
+      "gap_analysis": {
+        "register_pressure": {
+          "vreg_distinct": 64,
+          "vreg_max_index": 63,
+          "vmreg_distinct": 16,
+          "sreg_distinct": 31,
+          "preg_distinct": 14,
+          "liveness_status": "unavailable",
+          "peak_live_vreg": null,
+          "peak_live_vreg_address": null,
+          "peak_live_vreg_line": null,
+          "peak_live_vmreg": null,
+          "peak_live_sreg": null,
+          "peak_live_preg": null,
+          "liveness_note": "Unresolved branch target."
+        },
+        "dma_event_count": 7,
+        "unpaired_or_ambiguous_dma_ops": 7,
+        "exposed_dma_waits": null,
+        "vmem_window_bytes": 8912896,
+        "spill_slot_count": 910
+      },
+      "tool_roofline_status": {
+        "status": "unavailable",
+        "reason": "Missing independent resource columns: MXU.",
+        "track_min_cycles": {
+          "MATMUL": 961,
+          "MATPUSH": 356,
+          "XLU": 378,
+          "VALU": 1499,
+          "VPOP": 928,
+          "EUP": 640,
+          "VLOAD": 916,
+          "VLOAD:FILL": 819,
+          "VSTORE": 1128,
+          "VSTORE:SPILL": 1112,
+          "SALU": 110
+        },
+        "useful_min_cycles": {},
+        "intrinsic_bottlenecks": [],
+        "ideal_onchip_cycles": null,
+        "with_spills_min_cycles": null,
+        "mxu_theoretical_ceiling_pct": null,
+        "mxu_actual_slot_use_pct": null,
+        "mxu_relative_efficiency_pct": null,
+        "packing_efficiency_pct": null,
+        "schedule_stretch_bundles": null,
+        "vstore_spill_share_pct": null,
+        "vload_fill_share_pct": null
+      },
+      "supplementary_static_width_model": {
+        "formula": "max(ceil(used_slots / capacity)) over independent compiler columns; subtract spill/fill subset slots only for the no-spill version.",
+        "track_floor_with_spills": {
+          "MATMUL": 961,
+          "MATPUSH": 356,
+          "XLU": 378,
+          "VALU": 1499,
+          "VPOP": 928,
+          "EUP": 640,
+          "VLOAD": 916,
+          "VSTORE": 1128,
+          "SALU": 110
+        },
+        "track_floor_without_spills": {
+          "MATMUL": 961,
+          "MATPUSH": 356,
+          "XLU": 378,
+          "VALU": 1499,
+          "VPOP": 928,
+          "EUP": 640,
+          "VLOAD": 98,
+          "VSTORE": 16,
+          "SALU": 110
+        },
+        "minimum_bundles_with_spills": 1499,
+        "minimum_bundles_without_spills": 1499,
+        "limiting_columns_without_spills": [
+          "VALU"
+        ],
+        "packing_efficiency_pct": 63.89599317988065,
+        "schedule_minus_floor_bundles": 847,
+        "MATMUL_resource_slot_use_pct": 40.96334185848252,
+        "limitations": "Not dynamic cycles, measured utilization, stalls, speedup, or an upstream LLOscope roofline result."
+      },
+      "job102_comparison": {
+        "raw_text_equal_to_job102": true,
+        "vtrace_normalized_text_equal_to_job102": true,
+        "sha256": "fc3198fbbe4ea3f60f772ea87334735fbb8b6ebb243058c169aa098478bfcfdb",
+        "job102_sha256": "fc3198fbbe4ea3f60f772ea87334735fbb8b6ebb243058c169aa098478bfcfdb",
+        "normalization": "Only decimal immediate after vtrace replaced; all other text preserved.",
+        "differing_lines_with_context": 0
+      },
+      "warnings": []
+    },
+    {
+      "batch": 2,
+      "unit": "rpa_q_subchunks_full_kv_probe.1",
+      "listed_bundles": 2353,
+      "scheduled_bundles": 2353,
+      "resource_rows": 2353,
+      "vmem_spill_stores": 2223,
+      "vmem_reload_loads": 2456,
+      "spill_store_share_pct": 98.58093126385809,
+      "fill_load_share_pct": 89.3740902474527,
+      "scoped_vmem_bytes": 12640256,
+      "spill_allocation_bytes": 3727360,
+      "bundle_details": {
+        "empty_bundles": 4,
+        "total_instructions": 14200,
+        "bounds_checks": 5,
+        "sync_ops": 15,
+        "remote_sync_ops": 0,
+        "mxu0_matmuls": 128,
+        "mxu1_matmuls": 128,
+        "dual_matmul_bundles": 11,
+        "loop_depths": {
+          "0": 36,
+          "1": 368,
+          "2": 1949
+        },
+        "in_loop": {
+          "empty_bundles": 0,
+          "total_instructions": 14157,
+          "bounds_checks": 5,
+          "sync_ops": 3,
+          "remote_sync_ops": 0,
+          "mxu0_matmuls": 128,
+          "mxu1_matmuls": 128,
+          "dual_matmul_bundles": 11,
+          "listed_bundles": 2317,
+          "vmem_spills": 2223,
+          "vmem_fills": 2456,
+          "smem_spills": 9,
+          "smem_fills": 12
+        },
+        "spill_samples": {
+          "vmem": [
+            {
+              "address": "0x65",
+              "line_no": 147,
+              "loop_depth": 1,
+              "allocation": "#allocation28_spill",
+              "access": "store"
+            },
+            {
+              "address": "0x66",
+              "line_no": 148,
+              "loop_depth": 1,
+              "allocation": "#allocation30_spill",
+              "access": "store"
+            },
+            {
+              "address": "0x67",
+              "line_no": 149,
+              "loop_depth": 1,
+              "allocation": "#allocation32_spill",
+              "access": "store"
+            },
+            {
+              "address": "0x68",
+              "line_no": 150,
+              "loop_depth": 1,
+              "allocation": "#allocation23_spill",
+              "access": "store"
+            },
+            {
+              "address": "0x69",
+              "line_no": 151,
+              "loop_depth": 1,
+              "allocation": "#allocation35_spill",
+              "access": "store"
+            }
+          ],
+          "smem": [
+            {
+              "address": "0xf",
+              "line_no": 25,
+              "loop_depth": 1,
+              "allocation": "#allocation13_spill",
+              "access": "store"
+            },
+            {
+              "address": "0x10",
+              "line_no": 26,
+              "loop_depth": 1,
+              "allocation": "#allocation14_spill",
+              "access": "store"
+            },
+            {
+              "address": "0x11",
+              "line_no": 27,
+              "loop_depth": 1,
+              "allocation": "#allocation15_spill",
+              "access": "store"
+            },
+            {
+              "address": "0x12",
+              "line_no": 28,
+              "loop_depth": 1,
+              "allocation": "#allocation16_spill",
+              "access": "store"
+            },
+            {
+              "address": "0x13",
+              "line_no": 29,
+              "loop_depth": 1,
+              "allocation": "#allocation17_spill",
+              "access": "store"
+            }
+          ]
+        }
+      },
+      "tracks": {
+        "MATMUL": {
+          "used_slots": 1922,
+          "capacity": 2,
+          "active_rows": 1066,
+          "peak_slots": 2,
+          "saturated_rows": 856
+        },
+        "MATPUSH": {
+          "used_slots": 712,
+          "capacity": 2,
+          "active_rows": 414,
+          "peak_slots": 2,
+          "saturated_rows": 298
+        },
+        "XLU": {
+          "used_slots": 756,
+          "capacity": 2,
+          "active_rows": 579,
+          "peak_slots": 2,
+          "saturated_rows": 177
+        },
+        "VALU": {
+          "used_slots": 5994,
+          "capacity": 4,
+          "active_rows": 1861,
+          "peak_slots": 4,
+          "saturated_rows": 1075
+        },
+        "VPOP": {
+          "used_slots": 1856,
+          "capacity": 2,
+          "active_rows": 1339,
+          "peak_slots": 2,
+          "saturated_rows": 517
+        },
+        "EUP": {
+          "used_slots": 640,
+          "capacity": 1,
+          "active_rows": 640,
+          "peak_slots": 1,
+          "saturated_rows": 640
+        },
+        "VLOAD": {
+          "used_slots": 2748,
+          "capacity": 3,
+          "active_rows": 1542,
+          "peak_slots": 3,
+          "saturated_rows": 294
+        },
+        "VLOAD:FILL": {
+          "used_slots": 2456,
+          "capacity": 3,
+          "active_rows": 1399,
+          "peak_slots": 3,
+          "saturated_rows": 251
+        },
+        "VSTORE": {
+          "used_slots": 2255,
+          "capacity": 2,
+          "active_rows": 1425,
+          "peak_slots": 2,
+          "saturated_rows": 830
+        },
+        "VSTORE:SPILL": {
+          "used_slots": 2223,
+          "capacity": 2,
+          "active_rows": 1394,
+          "peak_slots": 2,
+          "saturated_rows": 829
+        },
+        "SALU": {
+          "used_slots": 237,
+          "capacity": 2,
+          "active_rows": 144,
+          "peak_slots": 2,
+          "saturated_rows": 93
+        }
+      },
+      "dma_counts": {
+        "hbm_to_vmem": 3,
+        "vmem_to_hbm": 1,
+        "done_wait": 3,
+        "general": 0,
+        "remote": 0,
+        "other": 0
+      },
+      "gap_analysis": {
+        "register_pressure": {
+          "vreg_distinct": 64,
+          "vreg_max_index": 63,
+          "vmreg_distinct": 16,
+          "sreg_distinct": 31,
+          "preg_distinct": 14,
+          "liveness_status": "unavailable",
+          "peak_live_vreg": null,
+          "peak_live_vreg_address": null,
+          "peak_live_vreg_line": null,
+          "peak_live_vmreg": null,
+          "peak_live_sreg": null,
+          "peak_live_preg": null,
+          "liveness_note": "Unresolved branch target."
+        },
+        "dma_event_count": 7,
+        "unpaired_or_ambiguous_dma_ops": 7,
+        "exposed_dma_waits": null,
+        "vmem_window_bytes": 8912896,
+        "spill_slot_count": 910
+      },
+      "tool_roofline_status": {
+        "status": "unavailable",
+        "reason": "Missing independent resource columns: MXU.",
+        "track_min_cycles": {
+          "MATMUL": 961,
+          "MATPUSH": 356,
+          "XLU": 378,
+          "VALU": 1499,
+          "VPOP": 928,
+          "EUP": 640,
+          "VLOAD": 916,
+          "VLOAD:FILL": 819,
+          "VSTORE": 1128,
+          "VSTORE:SPILL": 1112,
+          "SALU": 119
+        },
+        "useful_min_cycles": {},
+        "intrinsic_bottlenecks": [],
+        "ideal_onchip_cycles": null,
+        "with_spills_min_cycles": null,
+        "mxu_theoretical_ceiling_pct": null,
+        "mxu_actual_slot_use_pct": null,
+        "mxu_relative_efficiency_pct": null,
+        "packing_efficiency_pct": null,
+        "schedule_stretch_bundles": null,
+        "vstore_spill_share_pct": null,
+        "vload_fill_share_pct": null
+      },
+      "supplementary_static_width_model": {
+        "formula": "max(ceil(used_slots / capacity)) over independent compiler columns; subtract spill/fill subset slots only for the no-spill version.",
+        "track_floor_with_spills": {
+          "MATMUL": 961,
+          "MATPUSH": 356,
+          "XLU": 378,
+          "VALU": 1499,
+          "VPOP": 928,
+          "EUP": 640,
+          "VLOAD": 916,
+          "VSTORE": 1128,
+          "SALU": 119
+        },
+        "track_floor_without_spills": {
+          "MATMUL": 961,
+          "MATPUSH": 356,
+          "XLU": 378,
+          "VALU": 1499,
+          "VPOP": 928,
+          "EUP": 640,
+          "VLOAD": 98,
+          "VSTORE": 16,
+          "SALU": 119
+        },
+        "minimum_bundles_with_spills": 1499,
+        "minimum_bundles_without_spills": 1499,
+        "limiting_columns_without_spills": [
+          "VALU"
+        ],
+        "packing_efficiency_pct": 63.705907352316196,
+        "schedule_minus_floor_bundles": 854,
+        "MATMUL_resource_slot_use_pct": 40.84147896302593,
+        "limitations": "Not dynamic cycles, measured utilization, stalls, speedup, or an upstream LLOscope roofline result."
+      },
+      "job102_comparison": {
+        "raw_text_equal_to_job102": false,
+        "vtrace_normalized_text_equal_to_job102": false,
+        "sha256": "029f103ed732f96123805f8f7217e707272d5086c7b0c029a9bd2af170450612",
+        "job102_sha256": "fc3198fbbe4ea3f60f772ea87334735fbb8b6ebb243058c169aa098478bfcfdb",
+        "normalization": "Only decimal immediate after vtrace replaced; all other text preserved."
+      },
+      "warnings": []
+    },
+    {
+      "batch": 4,
+      "unit": "rpa_q_subchunks_full_kv_probe.1",
+      "listed_bundles": 2353,
+      "scheduled_bundles": 2353,
+      "resource_rows": 2353,
+      "vmem_spill_stores": 2223,
+      "vmem_reload_loads": 2456,
+      "spill_store_share_pct": 98.58093126385809,
+      "fill_load_share_pct": 89.3740902474527,
+      "scoped_vmem_bytes": 12640256,
+      "spill_allocation_bytes": 3727360,
+      "bundle_details": {
+        "empty_bundles": 4,
+        "total_instructions": 14200,
+        "bounds_checks": 5,
+        "sync_ops": 15,
+        "remote_sync_ops": 0,
+        "mxu0_matmuls": 128,
+        "mxu1_matmuls": 128,
+        "dual_matmul_bundles": 11,
+        "loop_depths": {
+          "0": 36,
+          "1": 368,
+          "2": 1949
+        },
+        "in_loop": {
+          "empty_bundles": 0,
+          "total_instructions": 14157,
+          "bounds_checks": 5,
+          "sync_ops": 3,
+          "remote_sync_ops": 0,
+          "mxu0_matmuls": 128,
+          "mxu1_matmuls": 128,
+          "dual_matmul_bundles": 11,
+          "listed_bundles": 2317,
+          "vmem_spills": 2223,
+          "vmem_fills": 2456,
+          "smem_spills": 9,
+          "smem_fills": 12
+        },
+        "spill_samples": {
+          "vmem": [
+            {
+              "address": "0x65",
+              "line_no": 147,
+              "loop_depth": 1,
+              "allocation": "#allocation28_spill",
+              "access": "store"
+            },
+            {
+              "address": "0x66",
+              "line_no": 148,
+              "loop_depth": 1,
+              "allocation": "#allocation30_spill",
+              "access": "store"
+            },
+            {
+              "address": "0x67",
+              "line_no": 149,
+              "loop_depth": 1,
+              "allocation": "#allocation32_spill",
+              "access": "store"
+            },
+            {
+              "address": "0x68",
+              "line_no": 150,
+              "loop_depth": 1,
+              "allocation": "#allocation23_spill",
+              "access": "store"
+            },
+            {
+              "address": "0x69",
+              "line_no": 151,
+              "loop_depth": 1,
+              "allocation": "#allocation35_spill",
+              "access": "store"
+            }
+          ],
+          "smem": [
+            {
+              "address": "0xf",
+              "line_no": 25,
+              "loop_depth": 1,
+              "allocation": "#allocation13_spill",
+              "access": "store"
+            },
+            {
+              "address": "0x10",
+              "line_no": 26,
+              "loop_depth": 1,
+              "allocation": "#allocation14_spill",
+              "access": "store"
+            },
+            {
+              "address": "0x11",
+              "line_no": 27,
+              "loop_depth": 1,
+              "allocation": "#allocation15_spill",
+              "access": "store"
+            },
+            {
+              "address": "0x12",
+              "line_no": 28,
+              "loop_depth": 1,
+              "allocation": "#allocation16_spill",
+              "access": "store"
+            },
+            {
+              "address": "0x13",
+              "line_no": 29,
+              "loop_depth": 1,
+              "allocation": "#allocation17_spill",
+              "access": "store"
+            }
+          ]
+        }
+      },
+      "tracks": {
+        "MATMUL": {
+          "used_slots": 1922,
+          "capacity": 2,
+          "active_rows": 1066,
+          "peak_slots": 2,
+          "saturated_rows": 856
+        },
+        "MATPUSH": {
+          "used_slots": 712,
+          "capacity": 2,
+          "active_rows": 414,
+          "peak_slots": 2,
+          "saturated_rows": 298
+        },
+        "XLU": {
+          "used_slots": 756,
+          "capacity": 2,
+          "active_rows": 579,
+          "peak_slots": 2,
+          "saturated_rows": 177
+        },
+        "VALU": {
+          "used_slots": 5994,
+          "capacity": 4,
+          "active_rows": 1861,
+          "peak_slots": 4,
+          "saturated_rows": 1075
+        },
+        "VPOP": {
+          "used_slots": 1856,
+          "capacity": 2,
+          "active_rows": 1339,
+          "peak_slots": 2,
+          "saturated_rows": 517
+        },
+        "EUP": {
+          "used_slots": 640,
+          "capacity": 1,
+          "active_rows": 640,
+          "peak_slots": 1,
+          "saturated_rows": 640
+        },
+        "VLOAD": {
+          "used_slots": 2748,
+          "capacity": 3,
+          "active_rows": 1542,
+          "peak_slots": 3,
+          "saturated_rows": 294
+        },
+        "VLOAD:FILL": {
+          "used_slots": 2456,
+          "capacity": 3,
+          "active_rows": 1399,
+          "peak_slots": 3,
+          "saturated_rows": 251
+        },
+        "VSTORE": {
+          "used_slots": 2255,
+          "capacity": 2,
+          "active_rows": 1425,
+          "peak_slots": 2,
+          "saturated_rows": 830
+        },
+        "VSTORE:SPILL": {
+          "used_slots": 2223,
+          "capacity": 2,
+          "active_rows": 1394,
+          "peak_slots": 2,
+          "saturated_rows": 829
+        },
+        "SALU": {
+          "used_slots": 237,
+          "capacity": 2,
+          "active_rows": 144,
+          "peak_slots": 2,
+          "saturated_rows": 93
+        }
+      },
+      "dma_counts": {
+        "hbm_to_vmem": 3,
+        "vmem_to_hbm": 1,
+        "done_wait": 3,
+        "general": 0,
+        "remote": 0,
+        "other": 0
+      },
+      "gap_analysis": {
+        "register_pressure": {
+          "vreg_distinct": 64,
+          "vreg_max_index": 63,
+          "vmreg_distinct": 16,
+          "sreg_distinct": 31,
+          "preg_distinct": 14,
+          "liveness_status": "unavailable",
+          "peak_live_vreg": null,
+          "peak_live_vreg_address": null,
+          "peak_live_vreg_line": null,
+          "peak_live_vmreg": null,
+          "peak_live_sreg": null,
+          "peak_live_preg": null,
+          "liveness_note": "Unresolved branch target."
+        },
+        "dma_event_count": 7,
+        "unpaired_or_ambiguous_dma_ops": 7,
+        "exposed_dma_waits": null,
+        "vmem_window_bytes": 8912896,
+        "spill_slot_count": 910
+      },
+      "tool_roofline_status": {
+        "status": "unavailable",
+        "reason": "Missing independent resource columns: MXU.",
+        "track_min_cycles": {
+          "MATMUL": 961,
+          "MATPUSH": 356,
+          "XLU": 378,
+          "VALU": 1499,
+          "VPOP": 928,
+          "EUP": 640,
+          "VLOAD": 916,
+          "VLOAD:FILL": 819,
+          "VSTORE": 1128,
+          "VSTORE:SPILL": 1112,
+          "SALU": 119
+        },
+        "useful_min_cycles": {},
+        "intrinsic_bottlenecks": [],
+        "ideal_onchip_cycles": null,
+        "with_spills_min_cycles": null,
+        "mxu_theoretical_ceiling_pct": null,
+        "mxu_actual_slot_use_pct": null,
+        "mxu_relative_efficiency_pct": null,
+        "packing_efficiency_pct": null,
+        "schedule_stretch_bundles": null,
+        "vstore_spill_share_pct": null,
+        "vload_fill_share_pct": null
+      },
+      "supplementary_static_width_model": {
+        "formula": "max(ceil(used_slots / capacity)) over independent compiler columns; subtract spill/fill subset slots only for the no-spill version.",
+        "track_floor_with_spills": {
+          "MATMUL": 961,
+          "MATPUSH": 356,
+          "XLU": 378,
+          "VALU": 1499,
+          "VPOP": 928,
+          "EUP": 640,
+          "VLOAD": 916,
+          "VSTORE": 1128,
+          "SALU": 119
+        },
+        "track_floor_without_spills": {
+          "MATMUL": 961,
+          "MATPUSH": 356,
+          "XLU": 378,
+          "VALU": 1499,
+          "VPOP": 928,
+          "EUP": 640,
+          "VLOAD": 98,
+          "VSTORE": 16,
+          "SALU": 119
+        },
+        "minimum_bundles_with_spills": 1499,
+        "minimum_bundles_without_spills": 1499,
+        "limiting_columns_without_spills": [
+          "VALU"
+        ],
+        "packing_efficiency_pct": 63.705907352316196,
+        "schedule_minus_floor_bundles": 854,
+        "MATMUL_resource_slot_use_pct": 40.84147896302593,
+        "limitations": "Not dynamic cycles, measured utilization, stalls, speedup, or an upstream LLOscope roofline result."
+      },
+      "job102_comparison": {
+        "raw_text_equal_to_job102": false,
+        "vtrace_normalized_text_equal_to_job102": false,
+        "sha256": "01a03bba9828a39ddab7d3747eaab6c55efef02749b0e82d8c3e5ba675ee30cc",
+        "job102_sha256": "fc3198fbbe4ea3f60f772ea87334735fbb8b6ebb243058c169aa098478bfcfdb",
+        "normalization": "Only decimal immediate after vtrace replaced; all other text preserved."
+      },
+      "warnings": []
+    }
+  ]
+}

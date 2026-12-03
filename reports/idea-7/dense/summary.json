@@ -1,0 +1,178 @@
+{
+  "source_diff": {
+    "before_sha256": "8e6bffcb41d2bfaa97a4faa08c9e6168b183fd64ef6ac312fc0968d82797b676",
+    "after_sha256": "33c79f4875d2c303d7325ba7eb07a5791d68b5a0f466dfe6ea0508048d81ced3",
+    "changed_lines": [
+      96,
+      99,
+      100
+    ]
+  },
+  "compiler_and_workload_contracts_equal": true,
+  "lloscope_version": "0.1.0",
+  "lloscope_commit": "8d2e85a9e3646341a0c59ff1892f2724f2ccf7b4",
+  "metrics": [
+    {
+      "metric": "log2e_vmul_sites",
+      "before": 576,
+      "after": 0,
+      "delta": -576,
+      "relative_change_percent": -100.0
+    },
+    {
+      "metric": "vmul_f32_sites",
+      "before": 1280,
+      "after": 704,
+      "delta": -576,
+      "relative_change_percent": -45.0
+    },
+    {
+      "metric": "exp2_sites",
+      "before": 576,
+      "after": 576,
+      "delta": 0,
+      "relative_change_percent": 0.0
+    },
+    {
+      "metric": "vmatmul_sites",
+      "before": 256,
+      "after": 256,
+      "delta": 0,
+      "relative_change_percent": 0.0
+    },
+    {
+      "metric": "scheduled_bundles",
+      "before": 2346,
+      "after": 2242,
+      "delta": -104,
+      "relative_change_percent": -4.43307757885763
+    },
+    {
+      "metric": "listed_vmem_fills",
+      "before": 2456,
+      "after": 2471,
+      "delta": 15,
+      "relative_change_percent": 0.6107491856677525
+    },
+    {
+      "metric": "listed_vmem_spills",
+      "before": 2223,
+      "after": 2267,
+      "delta": 44,
+      "relative_change_percent": 1.9793072424651372
+    },
+    {
+      "metric": "scoped_vmem_bytes",
+      "before": 12640256,
+      "after": 12591104,
+      "delta": -49152,
+      "relative_change_percent": -0.38885288399222295
+    },
+    {
+      "metric": "VALU_used_slots",
+      "before": 5994,
+      "after": 5411,
+      "delta": -583,
+      "relative_change_percent": -9.726393059726393
+    },
+    {
+      "metric": "EUP_used_slots",
+      "before": 640,
+      "after": 640,
+      "delta": 0,
+      "relative_change_percent": 0.0
+    },
+    {
+      "metric": "spill_fill_sum",
+      "before": 4679,
+      "after": 4738,
+      "delta": 59,
+      "relative_change_percent": 1.260953195127164
+    }
+  ],
+  "direct_listing_checks": [
+    {
+      "log2e_vmul_sites": 576,
+      "vmul_f32_sites": 1280,
+      "exp2_sites": 576,
+      "vmatmul_sites": 256,
+      "file": "before/dump/1796269487187927038-rpa_q_subchunks_full_kv_probe.1-03-final_bundles.txt",
+      "sha256": "fc3198fbbe4ea3f60f772ea87334735fbb8b6ebb243058c169aa098478bfcfdb"
+    },
+    {
+      "log2e_vmul_sites": 0,
+      "vmul_f32_sites": 704,
+      "exp2_sites": 576,
+      "vmatmul_sites": 256,
+      "file": "after/dump/1796269495866347793-rpa_q_subchunks_full_kv_probe.1-03-final_bundles.txt",
+      "sha256": "7cb7cdb23b3afb66598ccedd21eadb568d3766c4c0332e0ec8201277a57f0dbb"
+    }
+  ],
+  "native_diff_status": [
+    {
+      "name": "rpa_q_subchunks_full_kv_probe.1",
+      "status": "ambiguous",
+      "reason": "Unavailable comparison evidence: call_site."
+    }
+  ],
+  "roofline_status": [
+    {
+      "status": "unavailable",
+      "reason": "Missing independent resource columns: MXU.",
+      "track_min_cycles": {
+        "MATMUL": 961,
+        "MATPUSH": 356,
+        "XLU": 378,
+        "VALU": 1499,
+        "VPOP": 928,
+        "EUP": 640,
+        "VLOAD": 916,
+        "VLOAD:FILL": 819,
+        "VSTORE": 1128,
+        "VSTORE:SPILL": 1112,
+        "SALU": 110
+      },
+      "useful_min_cycles": {},
+      "intrinsic_bottlenecks": [],
+      "ideal_onchip_cycles": null,
+      "with_spills_min_cycles": null,
+      "mxu_theoretical_ceiling_pct": null,
+      "mxu_actual_slot_use_pct": null,
+      "mxu_relative_efficiency_pct": null,
+      "packing_efficiency_pct": null,
+      "schedule_stretch_bundles": null,
+      "vstore_spill_share_pct": null,
+      "vload_fill_share_pct": null
+    },
+    {
+      "status": "unavailable",
+      "reason": "Missing independent resource columns: MXU.",
+      "track_min_cycles": {
+        "MATMUL": 909,
+        "MATPUSH": 324,
+        "XLU": 371,
+        "VALU": 1353,
+        "VPOP": 928,
+        "EUP": 640,
+        "VLOAD": 920,
+        "VLOAD:FILL": 824,
+        "VSTORE": 1150,
+        "VSTORE:SPILL": 1134,
+        "SALU": 110
+      },
+      "useful_min_cycles": {},
+      "intrinsic_bottlenecks": [],
+      "ideal_onchip_cycles": null,
+      "with_spills_min_cycles": null,
+      "mxu_theoretical_ceiling_pct": null,
+      "mxu_actual_slot_use_pct": null,
+      "mxu_relative_efficiency_pct": null,
+      "packing_efficiency_pct": null,
+      "schedule_stretch_bundles": null,
+      "vstore_spill_share_pct": null,
+      "vload_fill_share_pct": null
+    }
+  ],
+  "interpretation": "Analyst side-by-side arithmetic on two same-contract scans; native diff remains ambiguous, not a formal comparable delta or CI pass.",
+  "scope": "All counts are static and unweighted by runtime loop iterations. No kernel execution, numerical correctness test, measured cycles, speedup or MFU in this run."
+}

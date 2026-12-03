@@ -1,0 +1,204 @@
+{
+  "commit": "8d2e85a9e3646341a0c59ff1892f2724f2ccf7b4",
+  "remote_head_verified_this_task": "8d2e85a9e3646341a0c59ff1892f2724f2ccf7b4",
+  "distribution_version": "0.1.0",
+  "tool_module_root": "/mnt/c/Users/xiaoyu/Documents/ChatGPT/flex_attn\u4f18\u5316/artifacts/lloscope_base2_ab_20261203/tool_site",
+  "source_installation_checks": [
+    {
+      "path": "__init__.py",
+      "sha256": "d5197a531e7bfb32885ce4fa78cfd3ab43e8fb266161e0ddc8ca08e329cdb4ba"
+    },
+    {
+      "path": "__main__.py",
+      "sha256": "a6e86727b6713909e5886e22db9d649aed1de311d34d71e2fd9cda7909ed1f96"
+    },
+    {
+      "path": "analysis/ab.py",
+      "sha256": "05bf09552bbebcb3d89f1c249113d36b6b87474efdda91a7b1cbd3f6d78d5b13"
+    },
+    {
+      "path": "analysis/cfg.py",
+      "sha256": "e6f5ea192d0b16d4774dfe6fa94e910223f382bbe32795f3aa176db82904276a"
+    },
+    {
+      "path": "analysis/diagnose.py",
+      "sha256": "3f13b97906fb384bad3e61adef8c50eb669cdb51b2b7fa9abeb1842cc6e8e960"
+    },
+    {
+      "path": "analysis/diff.py",
+      "sha256": "594f96dcbf5c07a8acc28bfa7a9971cf0fa7d687b0fab9b6ccad59229e17c054"
+    },
+    {
+      "path": "analysis/evidence.py",
+      "sha256": "188e031b6c5703a9d7e3f37e18704f9800116f5876b11f11a6f98c8dcba7c67a"
+    },
+    {
+      "path": "analysis/gap.py",
+      "sha256": "fdeff54e769f7cda4fe33aa2b6ded682e8a0985701c7566a9d2a6a7677bde86b"
+    },
+    {
+      "path": "analysis/gap_dma.py",
+      "sha256": "cc1da8e01dfe855b9d7db38bbe51d936bfa93e00b3b68404ac6c61b50589eddc"
+    },
+    {
+      "path": "analysis/gap_inputs.py",
+      "sha256": "284bc275a3336dd95dcf02859d3dd0bca7d336109f70555b43ea4d2d427df783"
+    },
+    {
+      "path": "analysis/liveness.py",
+      "sha256": "4d907157a75583447f009cd341a513fe9d6c0df95c9775a2bdbde5909d835309"
+    },
+    {
+      "path": "analysis/pareto.py",
+      "sha256": "56300f63af2d5dd422fda1dca76e8dbddf5746de3c24a96d971dbfaa9bbe935d"
+    },
+    {
+      "path": "analysis/policy.py",
+      "sha256": "5c5df4fd84048391cb5a6b3530fdef8f4ee56dd267e424b41903332a11beeabf"
+    },
+    {
+      "path": "analysis/roofline.py",
+      "sha256": "599dbf34acae770bf058d20ddb267ba7aa543d5a9968e0474e9d67280db460df"
+    },
+    {
+      "path": "analysis/snippets.py",
+      "sha256": "8fab1919866131eac7367c058e9a47b03f34d413358eabb2caecd888fca71239"
+    },
+    {
+      "path": "backends/base.py",
+      "sha256": "53b9f6fc1e2c41ecdc6dda032fe6690439716fa657b464bed46c792adfb0decf"
+    },
+    {
+      "path": "backends/google_tpu/__init__.py",
+      "sha256": "6b9621245ce3f8690f9d4f2f3fab693386acaf6786e0b942ffb79eccfbb87c1a"
+    },
+    {
+      "path": "backends/google_tpu/association.py",
+      "sha256": "30281272e7c0c69e6b05eee992ff886b795408e700443f0bc3a7c02638799b93"
+    },
+    {
+      "path": "backends/google_tpu/cost_model.py",
+      "sha256": "840d06b03fee7cbe546574389f03edf3b7fd9f125d5078dec229b06b788c4df7"
+    },
+    {
+      "path": "backends/google_tpu/dialects.py",
+      "sha256": "95f229ed6e4a8c93edc9f73139049885ea413ca9bdee263e6fc6cf0fa22177c3"
+    },
+    {
+      "path": "backends/google_tpu/filenames.py",
+      "sha256": "df47c67fb4af17301aa4874d4339a3f9e36f99ef57996dfefe4ee3ae1bf765f7"
+    },
+    {
+      "path": "backends/google_tpu/gap_dma.py",
+      "sha256": "388255db1e0757a058c44e3d7b4a29f9b3f5d81a50e97fe291b6e50d08384de3"
+    },
+    {
+      "path": "backends/google_tpu/gap_lex.py",
+      "sha256": "8c0a9b1e42d28ad7543de1d5fe1ff6662f4e2ecce7ae1a6872a2050bbea45269"
+    },
+    {
+      "path": "backends/google_tpu/hlo_parser.py",
+      "sha256": "c50d189003085e4a98ea88098aaef3d6a9a517adf761a90575efc65e1815d97f"
+    },
+    {
+      "path": "backends/google_tpu/manifest.py",
+      "sha256": "f381bd8c08ee2d91cfd831827b595a1d89ee07353d3d72fce813aa5f3d0ceb26"
+    },
+    {
+      "path": "backends/google_tpu/metrics.py",
+      "sha256": "e6bf93f51f731cf86695d9a2946596384bac5fe5203c9fcf50471257130a0b48"
+    },
+    {
+      "path": "backends/google_tpu/parallel.py",
+      "sha256": "7c8543d87c077fe287ece3fb8b0f066d12c1909afbf5b87996b26eaab5c39f8a"
+    },
+    {
+      "path": "backends/google_tpu/passes.py",
+      "sha256": "2937301491513f604d57135045d14f6f127790df10ef081cf14be41a50eacbbf"
+    },
+    {
+      "path": "backends/google_tpu/topology.py",
+      "sha256": "9f070c4ad7d83c4b124ce7293c9f5222234af37ff9851adee0be0428ca930c65"
+    },
+    {
+      "path": "cli.py",
+      "sha256": "6594999d3f466dd04b7860b2d250c6d0bf135de5a24bb043a3032ab95c981521"
+    },
+    {
+      "path": "ingest/aot_bridge.py",
+      "sha256": "040f38948e580d88f9527016f73e79fe1b66917f83cc03720976079d00c4d46c"
+    },
+    {
+      "path": "ingest/capture.py",
+      "sha256": "b570a6e1e02c8005bce97fee6618397f2c8730d359610002405c646e571ca825"
+    },
+    {
+      "path": "ingest/config_diff.py",
+      "sha256": "2e8b9a881d87f2d2cee94e7370ec3926a97ec44cd8de9f261c34e1b2a04d6d39"
+    },
+    {
+      "path": "ingest/native.py",
+      "sha256": "8b1f97d2ff98d4d0b7d9f168cc1a0fcf5a4c264ad74024d68ac6dd96fa8cec24"
+    },
+    {
+      "path": "ingest/pallas_worker.py",
+      "sha256": "95703b561620de638e04b9988c11d7d8362e3905dc852200fd7f38131de8b500"
+    },
+    {
+      "path": "ingest/scanner.py",
+      "sha256": "72cb7f77a577854e27bec7af39a3c865c5e16eb17b0bba7101823b5aae4079ee"
+    },
+    {
+      "path": "ingest/tiling.py",
+      "sha256": "ed26206040280831c6c5f61bfe991a190a7d7fed7d96ec89e67ffb0249fd91e9"
+    },
+    {
+      "path": "ingest/tokamax_worker.py",
+      "sha256": "fc68a6bddcb10285650defc720c328c7d76736540cd51a3de4edb4460533ad27"
+    },
+    {
+      "path": "ingest/toolchain.py",
+      "sha256": "b8a95b7e9041e8d7e3a6ca6ffa3a1d755b1068d362abfe426783c7caf4cf172d"
+    },
+    {
+      "path": "ingest/worker.py",
+      "sha256": "37865b76a59de4208c3fa220a5e588f9590af634ab2014485165444566ff68c4"
+    },
+    {
+      "path": "ingest/workloads.py",
+      "sha256": "1dbfb72c0b4b583d8ee05cc4f79d57162814fe04e8a560483cae7d4da8716707"
+    },
+    {
+      "path": "ir/hardware.py",
+      "sha256": "b3241d615d4bc7e2ec61e34ae7601f242775c04b750cb5c48d9710f80ba89d03"
+    },
+    {
+      "path": "ir/schema.py",
+      "sha256": "863624989b3434ea9a8effb8bdc21c3c12e616df23932c7e36da3c79700cef57"
+    },
+    {
+      "path": "render/comparison.py",
+      "sha256": "20cebc241d0b5f380794029d7be3865d09c557309393057f9dbaace0e135007f"
+    },
+    {
+      "path": "render/formatters.py",
+      "sha256": "1b881cb7ae4f2ccc7fe5130bb633e5da7ad01d58408fc9e8c54a0ab80a310840"
+    },
+    {
+      "path": "render/html.py",
+      "sha256": "74571ed749285ec5a27724badf07fbaf56efb2b8ff80b627eecb849f0c9cb713"
+    },
+    {
+      "path": "render/terminal.py",
+      "sha256": "2e8cda6a7bdd6f71e30f2d97b166d58b7768fd4f8911b71c58fb6caf859a10f5"
+    },
+    {
+      "path": "render/tiling.py",
+      "sha256": "985d886d59965bebcacb7f7f4bfffb83bb037b2af7b12bc18c05b198ac7a3ed4"
+    },
+    {
+      "path": "render/tracks.py",
+      "sha256": "b6407783c40aea2dd717dcc643f8f36c8270c76a6f0af9d6e2dacec10ea516fe"
+    }
+  ]
+}

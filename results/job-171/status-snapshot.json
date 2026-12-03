@@ -1,0 +1,13 @@
+{
+  "scope": "Previously saved local status snapshot; not a live queue query",
+  "source": "artifacts/base2_tpu_ab_20261203/activity_status.json",
+  "as_of": 1796281837.90231,
+  "job": {
+    "id": 171,
+    "name": "xiaoyu-base2-three-lines-ab-20261203-r1",
+    "status": "STARTING",
+    "start_at": null,
+    "end_at": null,
+    "runtime_seconds": 0
+  }
+}

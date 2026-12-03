@@ -1,0 +1,13 @@
+{
+  "source_revisions": {
+    "baseline": {
+      "revision": "kernel-file-sha256:8e6bffcb41d2bfaa97a4faa08c9e6168b183fd64ef6ac312fc0968d82797b676",
+      "manifest_sha256": "dd9b5c1072930745c5b715b4f43b61a9ad63a69a2d4931e26d159486a8f482cf"
+    },
+    "candidate": {
+      "revision": "kernel-file-sha256:c91154eebc5a7c60ab131b316ceb3db940f0664d0a9f8e05f70fdc6d98dda0f2",
+      "manifest_sha256": "691f58cd1270982cd83b9fbfcc21a33addce4372353b679ff671fabd3523f27e"
+    }
+  },
+  "workload_evidence": "Same tensor shapes, dtype, target, causal semantics, Q512/K1024/full-KV8192, static arguments and compiler. Exact source snapshots and diff retained. Candidate changes score/P orientation and accumulator layout; runtime equivalence is checked separately with CPU Pallas interpretation. Kernel labels differ and are not forged into a call-site match."
+}

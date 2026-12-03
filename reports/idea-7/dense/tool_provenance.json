@@ -1,0 +1,14 @@
+{
+  "Repository": "https://github.com/IS-Model-Framework/lloscope",
+  "RemoteHEADVerified": "8d2e85a9e3646341a0c59ff1892f2724f2ccf7b4",
+  "CheckoutCommit": "8d2e85a9e3646341a0c59ff1892f2724f2ccf7b4",
+  "CheckoutStatus": [],
+  "DistributionVersion": "0.1.0",
+  "ToolInstallation": "artifacts/lloscope_base2_ab_20261203/tool_site",
+  "Compiler": {
+    "libtpu": "0.0.53.2",
+    "jaxlib": "0.12.1",
+    "jax": "0.12.1"
+  },
+  "Method": "Downloaded latest official Git HEAD into isolated task directory; no existing environment upgraded"
+}

@@ -1,0 +1,83 @@
+{
+  "job": 88,
+  "kernel_python_changed": false,
+  "changed_parameter": {
+    "name": "block_k_major",
+    "baseline": 2048,
+    "candidate": 8192
+  },
+  "measurements": {
+    "baseline": {
+      "host_median_ms": 10.474059999978635,
+      "device_median_ms": 10.249915,
+      "useful_flops": 1649468768256,
+      "issued_flops": 1855425871872,
+      "logical_main_read_mib_per_call": 3648.0,
+      "capture_read_bytes_for_five_calls": 19126028960,
+      "capture_read_residual_vs_model_bytes": 2720,
+      "strided_dma_instructions_for_five_calls": 49920,
+      "correctness": {
+        "finite": true,
+        "max_abs_diff": 1.6580335795879364e-05,
+        "mean_abs_diff": 6.207500291566248e-07,
+        "atol": 0.01,
+        "rtol": 0.01,
+        "pass": true,
+        "cosine_similarity": 0.9999999810745369,
+        "relative_l2_error": 0.00019475960451658078
+      },
+      "production_reference_rows": 17
+    },
+    "candidate": {
+      "host_median_ms": 10.12596499913343,
+      "device_median_ms": 9.90774,
+      "useful_flops": 1649468768256,
+      "issued_flops": 1855425871872,
+      "logical_main_read_mib_per_call": 576.0,
+      "capture_read_bytes_for_five_calls": 3019904160,
+      "capture_read_residual_vs_model_bytes": 5280,
+      "strided_dma_instructions_for_five_calls": 16320,
+      "correctness": {
+        "finite": true,
+        "max_abs_diff": 1.6580335795879364e-05,
+        "mean_abs_diff": 6.207500291566248e-07,
+        "atol": 0.01,
+        "rtol": 0.01,
+        "pass": true,
+        "cosine_similarity": 0.9999999810745369,
+        "relative_l2_error": 0.00019475960451658078
+      },
+      "production_reference_rows": 17
+    }
+  },
+  "checks": {
+    "baseline_dma_count_matches": true,
+    "baseline_output_bytes_match": true,
+    "baseline_mxu_counts_match": true,
+    "candidate_dma_count_matches": true,
+    "candidate_output_bytes_match": true,
+    "candidate_mxu_counts_match": true,
+    "same_useful_and_issued_flops": true,
+    "full_h2_stress_pass": true
+  },
+  "device_latency_reduction_percent": 3.3383203665591332,
+  "host_latency_reduction_percent": 3.3234008669600468,
+  "stress": {
+    "shape": [
+      1,
+      2,
+      8192,
+      128
+    ],
+    "scale": 1,
+    "rows": 8192,
+    "finite": true,
+    "max_abs_diff": 0.007252931594848633,
+    "mean_abs_diff": 6.279766967054456e-05,
+    "atol": 0.01,
+    "rtol": 0.01,
+    "pass": true,
+    "cosine_similarity": 0.9999978662992981,
+    "relative_l2_error": 0.0020658510667665468
+  }
+}

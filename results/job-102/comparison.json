@@ -1,0 +1,740 @@
+{
+  "candidate_is_existing_combination": true,
+  "measurements": [
+    {
+      "report": "bench_flex_dense_b1_save-ir_53142a9978.json",
+      "case": {
+        "variant": "flex",
+        "shape_bhsd": [
+          1,
+          96,
+          8192,
+          128
+        ],
+        "dtype": "bfloat16",
+        "causal": true,
+        "tiling": {
+          "block_b": 1,
+          "block_q": 512,
+          "block_k_major": 2048,
+          "block_k": 1024
+        },
+        "status": "pass",
+        "segment_mode": "dense",
+        "host_sync_issued_mfu_percent": 19.268871627987025,
+        "useful_matmul_flops": 1649468768256,
+        "issued_matmul_flops": 1855425871872,
+        "issued_inner_tiles_across_batch_per_head": 72,
+        "issued_flops_evidence": "non-Empty schedule inner tiles; scalar batch encoded by worklist",
+        "issued_mfu_unavailable_reason": null,
+        "api": "get_kernel:flex_attention",
+        "schedule_timing_boundary": "prebuilt outside timed region, passed as runtime arguments",
+        "lowered_stablehlo_path": "/models/skypilot-results/74ddb98cd648466a88328a4018a78fac/results/20261201T084536Z_combined_c63b2f/bench_flex_dense_b1_save-ir_53142a9978_flex_b1.stablehlo.mlir",
+        "lowered_hlo_path": "/models/skypilot-results/74ddb98cd648466a88328a4018a78fac/results/20261201T084536Z_combined_c63b2f/bench_flex_dense_b1_save-ir_53142a9978_flex_b1.stablehlo.hlo.txt",
+        "compile_plus_first_call_seconds": 3.055710917000397,
+        "correctness": {
+          "finite": true,
+          "reference_q_rows": [
+            0,
+            511,
+            1023,
+            1535,
+            2047,
+            2559,
+            3071,
+            3583,
+            4095,
+            4607,
+            5119,
+            5631,
+            6143,
+            6655,
+            7167,
+            7679,
+            8191
+          ],
+          "max_abs_diff": 1.6580335795879364e-05,
+          "mean_abs_diff": 6.207500291566248e-07,
+          "atol": 0.01,
+          "rtol": 0.01,
+          "pass": true,
+          "cosine_similarity": 0.9999999810745369,
+          "relative_l2_error": 0.00019475960451658078
+        },
+        "correctness_scope": "selected production Q rows, all B/H; finite over full output",
+        "host_sync_seconds_raw": [
+          0.01049704999968526,
+          0.010495909002202097,
+          0.010500480002519907,
+          0.010475710001628613,
+          0.010487809999176534,
+          0.01048107999667991,
+          0.010497618997760583,
+          0.010490410000784323,
+          0.010483260000910377,
+          0.010488099997019162
+        ],
+        "host_sync_seconds": {
+          "mean": 0.010489742799836676,
+          "median": 0.010489254998901743,
+          "min": 0.010475710001628613,
+          "max": 0.010500480002519907,
+          "std": 7.678601298604758e-06,
+          "p5": 0.010478126499401696,
+          "p95": 0.010499192550378211
+        },
+        "host_sync_useful_mfu_percent": 17.129976697927265,
+        "host_sync_mfu_percent_by_latency_stat": {
+          "mean": {
+            "useful": 17.129180108458097,
+            "issued": 19.26797557421577
+          },
+          "median": {
+            "useful": 17.129976697927265,
+            "issued": 19.268871627987025
+          }
+        },
+        "mfu_reporting_note": "Top-level host_sync MFU uses median latency; historical mean-latency MFU is also provided explicitly. Neither uses device-only duration."
+      }
+    },
+    {
+      "report": "bench_rpa_subchunks_dense_b1_save-ir_7671648ed2.json",
+      "case": {
+        "variant": "rpa_subchunks",
+        "shape_bhsd": [
+          1,
+          96,
+          8192,
+          128
+        ],
+        "dtype": "bfloat16",
+        "causal": true,
+        "tiling": {
+          "block_b": 1,
+          "block_q": 512,
+          "block_k_major": 2048,
+          "block_k": 1024
+        },
+        "status": "pass",
+        "segment_mode": "dense",
+        "host_sync_issued_mfu_percent": 21.959260515439293,
+        "useful_matmul_flops": 1649468768256,
+        "issued_matmul_flops": 1855425871872,
+        "issued_inner_tiles_across_batch_per_head": 144,
+        "issued_flops_evidence": "two Q-subchunk matmuls per KV prefix; source-level count, emitted overlap unverified",
+        "issued_mfu_unavailable_reason": null,
+        "api": "experiment:rpa_q_subchunks_probe",
+        "overlap_status": "source interleaving only; actual hardware overlap unverified",
+        "lowered_stablehlo_path": "/models/skypilot-results/74ddb98cd648466a88328a4018a78fac/results/20261201T084536Z_combined_c63b2f/bench_rpa_subchunks_dense_b1_save-ir_7671648ed2_rpa_subchunks_b1.stablehlo.mlir",
+        "lowered_hlo_path": "/models/skypilot-results/74ddb98cd648466a88328a4018a78fac/results/20261201T084536Z_combined_c63b2f/bench_rpa_subchunks_dense_b1_save-ir_7671648ed2_rpa_subchunks_b1.stablehlo.hlo.txt",
+        "compile_plus_first_call_seconds": 1.0432488619990181,
+        "correctness": {
+          "finite": true,
+          "reference_q_rows": [
+            0,
+            511,
+            1023,
+            1535,
+            2047,
+            2559,
+            3071,
+            3583,
+            4095,
+            4607,
+            5119,
+            5631,
+            6143,
+            6655,
+            7167,
+            7679,
+            8191
+          ],
+          "max_abs_diff": 1.6580335795879364e-05,
+          "mean_abs_diff": 6.207501996868814e-07,
+          "atol": 0.01,
+          "rtol": 0.01,
+          "pass": true,
+          "cosine_similarity": 0.9999999810745266,
+          "relative_l2_error": 0.00019475965676829407
+        },
+        "correctness_scope": "selected production Q rows, all B/H; finite over full output",
+        "host_sync_seconds_raw": [
+          0.00920996000058949,
+          0.009204399997543078,
+          0.009224499997799285,
+          0.009193390000291402,
+          0.009193030000460567,
+          0.009205689999362221,
+          0.00919973000054597,
+          0.009219879000738729,
+          0.009203879999404307,
+          0.009186650000629015
+        ],
+        "host_sync_seconds": {
+          "mean": 0.009204110899736407,
+          "median": 0.009204139998473693,
+          "min": 0.009186650000629015,
+          "max": 0.009224499997799285,
+          "std": 1.1238282996021043e-05,
+          "p5": 0.009189521000553213,
+          "p95": 0.009222420549122035
+        },
+        "host_sync_useful_mfu_percent": 19.52172541265127,
+        "host_sync_mfu_percent_by_latency_stat": {
+          "mean": {
+            "useful": 19.52178713046034,
+            "issued": 21.959329939499877
+          },
+          "median": {
+            "useful": 19.52172541265127,
+            "issued": 21.959260515439293
+          }
+        },
+        "mfu_reporting_note": "Top-level host_sync MFU uses median latency; historical mean-latency MFU is also provided explicitly. Neither uses device-only duration."
+      }
+    },
+    {
+      "report": "bench_flex_dense_b2_13d094fa8d.json",
+      "case": {
+        "variant": "flex",
+        "shape_bhsd": [
+          2,
+          96,
+          8192,
+          128
+        ],
+        "dtype": "bfloat16",
+        "causal": true,
+        "tiling": {
+          "block_b": 1,
+          "block_q": 512,
+          "block_k_major": 2048,
+          "block_k": 1024
+        },
+        "status": "pass",
+        "segment_mode": "dense",
+        "host_sync_issued_mfu_percent": 19.44941824881557,
+        "useful_matmul_flops": 3298937536512,
+        "issued_matmul_flops": 3710851743744,
+        "issued_inner_tiles_across_batch_per_head": 144,
+        "issued_flops_evidence": "non-Empty schedule inner tiles; scalar batch encoded by worklist",
+        "issued_mfu_unavailable_reason": null,
+        "api": "get_kernel:flex_attention",
+        "schedule_timing_boundary": "prebuilt outside timed region, passed as runtime arguments",
+        "compile_plus_first_call_seconds": 3.110166226000729,
+        "correctness": {
+          "finite": true,
+          "reference_q_rows": [
+            0,
+            511,
+            1023,
+            1535,
+            2047,
+            2559,
+            3071,
+            3583,
+            4095,
+            4607,
+            5119,
+            5631,
+            6143,
+            6655,
+            7167,
+            7679,
+            8191
+          ],
+          "max_abs_diff": 1.6580335795879364e-05,
+          "mean_abs_diff": 6.214741574694926e-07,
+          "atol": 0.01,
+          "rtol": 0.01,
+          "pass": true,
+          "cosine_similarity": 0.9999999808273101,
+          "relative_l2_error": 0.00019603072145076957
+        },
+        "correctness_scope": "selected production Q rows, all B/H; finite over full output",
+        "host_sync_seconds_raw": [
+          0.020794119998754468,
+          0.020819028999540024,
+          0.02077588999964064,
+          0.0207635599981586,
+          0.020775638997292845,
+          0.020813159997487674,
+          0.02078072900258121,
+          0.020754029999807244,
+          0.02078891999917687,
+          0.020786809000128414
+        ],
+        "host_sync_seconds": {
+          "mean": 0.0207851885992568,
+          "median": 0.020783769001354813,
+          "min": 0.020754029999807244,
+          "max": 0.020819028999540024,
+          "std": 1.913136772888343e-05,
+          "p5": 0.020758318499065353,
+          "p95": 0.020816387948616465
+        },
+        "host_sync_useful_mfu_percent": 17.290482173670352,
+        "host_sync_mfu_percent_by_latency_stat": {
+          "mean": {
+            "useful": 17.289301259092603,
+            "issued": 19.44808988206975
+          },
+          "median": {
+            "useful": 17.290482173670352,
+            "issued": 19.44941824881557
+          }
+        },
+        "mfu_reporting_note": "Top-level host_sync MFU uses median latency; historical mean-latency MFU is also provided explicitly. Neither uses device-only duration."
+      }
+    },
+    {
+      "report": "bench_rpa_subchunks_dense_b2_02728f57c9.json",
+      "case": {
+        "variant": "rpa_subchunks",
+        "shape_bhsd": [
+          2,
+          96,
+          8192,
+          128
+        ],
+        "dtype": "bfloat16",
+        "causal": true,
+        "tiling": {
+          "block_b": 1,
+          "block_q": 512,
+          "block_k_major": 2048,
+          "block_k": 1024
+        },
+        "status": "pass",
+        "segment_mode": "dense",
+        "host_sync_issued_mfu_percent": 22.196389781173856,
+        "useful_matmul_flops": 3298937536512,
+        "issued_matmul_flops": 3710851743744,
+        "issued_inner_tiles_across_batch_per_head": 288,
+        "issued_flops_evidence": "two Q-subchunk matmuls per KV prefix; source-level count, emitted overlap unverified",
+        "issued_mfu_unavailable_reason": null,
+        "api": "experiment:rpa_q_subchunks_probe",
+        "overlap_status": "source interleaving only; actual hardware overlap unverified",
+        "compile_plus_first_call_seconds": 1.0711725109977124,
+        "correctness": {
+          "finite": true,
+          "reference_q_rows": [
+            0,
+            511,
+            1023,
+            1535,
+            2047,
+            2559,
+            3071,
+            3583,
+            4095,
+            4607,
+            5119,
+            5631,
+            6143,
+            6655,
+            7167,
+            7679,
+            8191
+          ],
+          "max_abs_diff": 1.6580335795879364e-05,
+          "mean_abs_diff": 6.214748964339378e-07,
+          "atol": 0.01,
+          "rtol": 0.01,
+          "pass": true,
+          "cosine_similarity": 0.9999999808272942,
+          "relative_l2_error": 0.00019603080339488792
+        },
+        "correctness_scope": "selected production Q rows, all B/H; finite over full output",
+        "host_sync_seconds_raw": [
+          0.018242639001982752,
+          0.018223979997856077,
+          0.018220660000224598,
+          0.018206359000032535,
+          0.018208960002084495,
+          0.01821465000102762,
+          0.018214280000393046,
+          0.018204678999609314,
+          0.018200799997430295,
+          0.018193590000009863
+        ],
+        "host_sync_seconds": {
+          "mean": 0.018213059700065058,
+          "median": 0.01821162000123877,
+          "min": 0.018193590000009863,
+          "max": 0.018242639001982752,
+          "std": 1.3104515755488426e-05,
+          "p5": 0.018196834498849058,
+          "p95": 0.018234242450125747
+        },
+        "host_sync_useful_mfu_percent": 19.73253271236517,
+        "host_sync_mfu_percent_by_latency_stat": {
+          "mean": {
+            "useful": 19.73097290282995,
+            "issued": 22.194635209627833
+          },
+          "median": {
+            "useful": 19.73253271236517,
+            "issued": 22.196389781173856
+          }
+        },
+        "mfu_reporting_note": "Top-level host_sync MFU uses median latency; historical mean-latency MFU is also provided explicitly. Neither uses device-only duration."
+      }
+    },
+    {
+      "report": "bench_flex_dense_b4_1ef0eb90c3.json",
+      "case": {
+        "variant": "flex",
+        "shape_bhsd": [
+          4,
+          96,
+          8192,
+          128
+        ],
+        "dtype": "bfloat16",
+        "causal": true,
+        "tiling": {
+          "block_b": 1,
+          "block_q": 512,
+          "block_k_major": 2048,
+          "block_k": 1024
+        },
+        "status": "pass",
+        "segment_mode": "dense",
+        "host_sync_issued_mfu_percent": 19.56570576899223,
+        "useful_matmul_flops": 6597875073024,
+        "issued_matmul_flops": 7421703487488,
+        "issued_inner_tiles_across_batch_per_head": 288,
+        "issued_flops_evidence": "non-Empty schedule inner tiles; scalar batch encoded by worklist",
+        "issued_mfu_unavailable_reason": null,
+        "api": "get_kernel:flex_attention",
+        "schedule_timing_boundary": "prebuilt outside timed region, passed as runtime arguments",
+        "compile_plus_first_call_seconds": 2.684042803997727,
+        "correctness": {
+          "finite": true,
+          "reference_q_rows": [
+            0,
+            511,
+            1023,
+            1535,
+            2047,
+            2559,
+            3071,
+            3583,
+            4095,
+            4607,
+            5119,
+            5631,
+            6143,
+            6655,
+            7167,
+            7679,
+            8191
+          ],
+          "max_abs_diff": 1.6580335795879364e-05,
+          "mean_abs_diff": 6.2447315940517e-07,
+          "atol": 0.01,
+          "rtol": 0.01,
+          "pass": true,
+          "cosine_similarity": 0.9999999804423713,
+          "relative_l2_error": 0.00019799426411610358
+        },
+        "correctness_scope": "selected production Q rows, all B/H; finite over full output",
+        "host_sync_seconds_raw": [
+          0.04132855900024879,
+          0.041349060000356985,
+          0.041334059002110735,
+          0.041312409000966,
+          0.041331248998176306,
+          0.041332169999805046,
+          0.04129981900041457,
+          0.04128684899842483,
+          0.041297420000773855,
+          0.04129000899774837
+        ],
+        "host_sync_seconds": {
+          "mean": 0.04131616029990255,
+          "median": 0.041320484000607394,
+          "min": 0.04128684899842483,
+          "max": 0.041349060000356985,
+          "std": 2.0532445130441874e-05,
+          "p5": 0.04128827099812042,
+          "p95": 0.04134230955114617
+        },
+        "host_sync_useful_mfu_percent": 17.393861476275323,
+        "host_sync_mfu_percent_by_latency_stat": {
+          "mean": {
+            "useful": 17.395681728945924,
+            "issued": 19.56775330330351
+          },
+          "median": {
+            "useful": 17.393861476275323,
+            "issued": 19.56570576899223
+          }
+        },
+        "mfu_reporting_note": "Top-level host_sync MFU uses median latency; historical mean-latency MFU is also provided explicitly. Neither uses device-only duration."
+      }
+    },
+    {
+      "report": "bench_rpa_subchunks_dense_b4_b02fe7f5f4.json",
+      "case": {
+        "variant": "rpa_subchunks",
+        "shape_bhsd": [
+          4,
+          96,
+          8192,
+          128
+        ],
+        "dtype": "bfloat16",
+        "causal": true,
+        "tiling": {
+          "block_b": 1,
+          "block_q": 512,
+          "block_k_major": 2048,
+          "block_k": 1024
+        },
+        "status": "pass",
+        "segment_mode": "dense",
+        "host_sync_issued_mfu_percent": 22.36009167309841,
+        "useful_matmul_flops": 6597875073024,
+        "issued_matmul_flops": 7421703487488,
+        "issued_inner_tiles_across_batch_per_head": 576,
+        "issued_flops_evidence": "two Q-subchunk matmuls per KV prefix; source-level count, emitted overlap unverified",
+        "issued_mfu_unavailable_reason": null,
+        "api": "experiment:rpa_q_subchunks_probe",
+        "overlap_status": "source interleaving only; actual hardware overlap unverified",
+        "compile_plus_first_call_seconds": 0.7702063470023859,
+        "correctness": {
+          "finite": true,
+          "reference_q_rows": [
+            0,
+            511,
+            1023,
+            1535,
+            2047,
+            2559,
+            3071,
+            3583,
+            4095,
+            4607,
+            5119,
+            5631,
+            6143,
+            6655,
+            7167,
+            7679,
+            8191
+          ],
+          "max_abs_diff": 1.6580335795879364e-05,
+          "mean_abs_diff": 6.24475205768249e-07,
+          "atol": 0.01,
+          "rtol": 0.01,
+          "pass": true,
+          "cosine_similarity": 0.9999999804423084,
+          "relative_l2_error": 0.00019799458293190205
+        },
+        "correctness_scope": "selected production Q rows, all B/H; finite over full output",
+        "host_sync_seconds_raw": [
+          0.0362554800012731,
+          0.036222898997948505,
+          0.036185878998367116,
+          0.03615275999982259,
+          0.036146868998912396,
+          0.03615091999745346,
+          0.03616039899861789,
+          0.03614639899751637,
+          0.03639924000162864,
+          0.03610519899666542
+        ],
+        "host_sync_seconds": {
+          "mean": 0.03619260439882055,
+          "median": 0.03615657949922024,
+          "min": 0.03610519899666542,
+          "max": 0.03639924000162864,
+          "std": 7.990202185840484e-05,
+          "p5": 0.03612373899704835,
+          "p95": 0.036334548001468646
+        },
+        "host_sync_useful_mfu_percent": 19.87806326797909,
+        "host_sync_mfu_percent_by_latency_stat": {
+          "mean": {
+            "useful": 19.858277313213677,
+            "issued": 22.337835190843066
+          },
+          "median": {
+            "useful": 19.87806326797909,
+            "issued": 22.36009167309841
+          }
+        },
+        "mfu_reporting_note": "Top-level host_sync MFU uses median latency; historical mean-latency MFU is also provided explicitly. Neither uses device-only duration."
+      }
+    }
+  ],
+  "device_measurements": [
+    {
+      "variant": "flex",
+      "batch": 1,
+      "trace": "/models/skypilot-results/74ddb98cd648466a88328a4018a78fac/results/20261201T084536Z_combined_c63b2f/ir_flex/profile/plugins/profile/2026_12_01_08_54_54/t1v-n-40aaff35-w-0.xplane.pb",
+      "selected_group": {
+        "plane_index": 1,
+        "plane": "/device:TPU:0",
+        "line_id": 3,
+        "line": "XLA Ops",
+        "name": "%flex_attention_fwd.1 = bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} custom-call(s32[]{:T(128)S(6)} %copy.1, s8[64]{0:T(512)(128)(4,1)} %args_0_.1, s8[64]{0:T(512)(128)(4,1)} %args_1_.1, s8[64]{0:T(512)(128)(4,1)} %args_2_.1, s8[64,2]{1,0:T(8,128)(4,1)S(1)} %copy.args_3_, s8[64]{0:T(512)(128)(4,1)} %args_4_.1, s8[64]{0:T(512)(128)(4,1)} %args_5_.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %args_6_.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %args_7_.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %args_8_.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={s32[], s8[64]{0}, s8[64]{0}, s8[64]{0}, s8[64,2]{1,0}, s8[64]{0}, s8[64]{0}, bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}}, frontend_attributes={kernel_metadata={}}",
+        "program_id": "2157161523228552169",
+        "hlo_category": "custom-call",
+        "event_count": 5,
+        "missing_or_invalid_device_duration_count": 0,
+        "events_per_requested_call": 1.0,
+        "aggregated_occurrence_event_count": 0,
+        "device_duration": {
+          "count": 5,
+          "min_ps": 10242687500,
+          "max_ps": 10256481250,
+          "mean_ps": 10251103750,
+          "median_ps": 10251203750,
+          "p5_ps": 10243988250.0,
+          "p95_ps": 10256376000.0,
+          "median_ms": 10.25120375
+        },
+        "engine_hints": [],
+        "samples": [
+          {
+            "device_duration_ps": 10242687500,
+            "device_offset_ps": 12341078750,
+            "num_occurrences": 0,
+            "program_id": 2157161523228552169,
+            "step_num": null,
+            "run_id": null,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 10249191250,
+            "device_offset_ps": 22881048750,
+            "num_occurrences": 0,
+            "program_id": 2157161523228552169,
+            "step_num": null,
+            "run_id": null,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 10251203750,
+            "device_offset_ps": 33385573750,
+            "num_occurrences": 0,
+            "program_id": 2157161523228552169,
+            "step_num": null,
+            "run_id": null,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 10255955000,
+            "device_offset_ps": 43901271250,
+            "num_occurrences": 0,
+            "program_id": 2157161523228552169,
+            "step_num": null,
+            "run_id": null,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 10256481250,
+            "device_offset_ps": 54430181250,
+            "num_occurrences": 0,
+            "program_id": 2157161523228552169,
+            "step_num": null,
+            "run_id": null,
+            "group_id": null
+          }
+        ]
+      },
+      "device_median_ms": 10.25120375,
+      "issued_matmul_flops": 1855425871872,
+      "useful_matmul_flops": 1649468768256,
+      "device_issued_mfu_percent": 19.71632922104966,
+      "device_useful_mfu_percent": 17.527765332905798,
+      "scope": "One complete Pallas custom-call per invocation; no nested-event sum"
+    },
+    {
+      "variant": "rpa_subchunks",
+      "batch": 1,
+      "trace": "/models/skypilot-results/74ddb98cd648466a88328a4018a78fac/results/20261201T084536Z_combined_c63b2f/ir_rpa_subchunks/profile/plugins/profile/2026_12_01_08_56_52/t1v-n-40aaff35-w-0.xplane.pb",
+      "selected_group": {
+        "plane_index": 1,
+        "plane": "/device:TPU:0",
+        "line_id": 3,
+        "line": "XLA Ops",
+        "name": "%rpa_q_subchunks_full_kv_probe.1 = bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} custom-call(bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %q_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %k_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %v_ref.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}}, frontend_attributes={kernel_metadata={}}",
+        "program_id": "149770524827620897",
+        "hlo_category": "custom-call",
+        "event_count": 5,
+        "missing_or_invalid_device_duration_count": 0,
+        "events_per_requested_call": 1.0,
+        "aggregated_occurrence_event_count": 0,
+        "device_duration": {
+          "count": 5,
+          "min_ps": 8977587500,
+          "max_ps": 8984712500,
+          "mean_ps": 8981456250,
+          "median_ps": 8981201250,
+          "p5_ps": 8978046250.0,
+          "p95_ps": 8984549750.0,
+          "median_ms": 8.98120125
+        },
+        "engine_hints": [],
+        "samples": [
+          {
+            "device_duration_ps": 8984712500,
+            "device_offset_ps": 13701138750,
+            "num_occurrences": 0,
+            "program_id": 149770524827620897,
+            "step_num": null,
+            "run_id": null,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 8983898750,
+            "device_offset_ps": 22949185000,
+            "num_occurrences": 0,
+            "program_id": 149770524827620897,
+            "step_num": null,
+            "run_id": null,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 8981201250,
+            "device_offset_ps": 32159761250,
+            "num_occurrences": 0,
+            "program_id": 149770524827620897,
+            "step_num": null,
+            "run_id": null,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 8979881250,
+            "device_offset_ps": 41378597500,
+            "num_occurrences": 0,
+            "program_id": 149770524827620897,
+            "step_num": null,
+            "run_id": null,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 8977587500,
+            "device_offset_ps": 50605061250,
+            "num_occurrences": 0,
+            "program_id": 149770524827620897,
+            "step_num": null,
+            "run_id": null,
+            "group_id": null
+          }
+        ]
+      },
+      "device_median_ms": 8.98120125,
+      "issued_matmul_flops": 1855425871872,
+      "useful_matmul_flops": 1649468768256,
+      "device_issued_mfu_percent": 22.504351302344865,
+      "device_useful_mfu_percent": 20.00630970270307,
+      "scope": "One complete Pallas custom-call per invocation; no nested-event sum"
+    }
+  ],
+  "peak_flops_per_second": 918000000000000.0
+}

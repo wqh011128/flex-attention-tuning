@@ -1,0 +1,13 @@
+{
+  "source_revisions": {
+    "baseline": {
+      "revision": "kernel-file-sha256:8e6bffcb41d2bfaa97a4faa08c9e6168b183fd64ef6ac312fc0968d82797b676",
+      "manifest_sha256": "d7eac0cfc52daaaa98f305d0fe046bd74002060f887005f78b16619b357bbf60"
+    },
+    "candidate": {
+      "revision": "kernel-file-sha256:33c79f4875d2c303d7325ba7eb07a5791d68b5a0f466dfe6ea0508048d81ced3",
+      "manifest_sha256": "27a3c8087500cbde8a91353d2015611f677e292c3619d43f0335954ca254679c"
+    }
+  },
+  "workload_evidence": "Exact source diff is three_line_change.diff; same B1/H96/S8192/D128 BF16 causal forward, Q512/K1024/full KV8192, sm_scale=1/sqrt(128), return_lse=False, debug=False, compiler and target. Revision labels are kernel file content hashes, not Git revisions. Only score/m exponent domain changes. No runtime numerical equivalence or speedup is claimed by this static comparison."
+}

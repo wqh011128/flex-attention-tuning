@@ -1,0 +1,71 @@
+{
+  "status": "pass",
+  "mode": "Actual Pallas kernels with interpret=True on CPU",
+  "shape_bhsd": [
+    1,
+    2,
+    2048,
+    128
+  ],
+  "block_q": 512,
+  "block_k": 1024,
+  "checks": [
+    {
+      "input_scale": 0.02,
+      "results": [
+        {
+          "output": "O",
+          "shape": [
+            1,
+            2,
+            2048,
+            128
+          ],
+          "finite": true,
+          "max_abs_difference": 1.9073486328125e-06,
+          "pass": true
+        },
+        {
+          "output": "LSE",
+          "shape": [
+            1,
+            2,
+            2048
+          ],
+          "finite": true,
+          "max_abs_difference": 4.76837158203125e-07,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "input_scale": 1.0,
+      "results": [
+        {
+          "output": "O",
+          "shape": [
+            1,
+            2,
+            2048,
+            128
+          ],
+          "finite": true,
+          "max_abs_difference": 0.0001220703125,
+          "pass": true
+        },
+        {
+          "output": "LSE",
+          "shape": [
+            1,
+            2,
+            2048
+          ],
+          "finite": true,
+          "max_abs_difference": 9.5367431640625e-07,
+          "pass": true
+        }
+      ]
+    }
+  ],
+  "scope": "Full CPU interpreter output comparison, not TPU numerical or performance validation."
+}

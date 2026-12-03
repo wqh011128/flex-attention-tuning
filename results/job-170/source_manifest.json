@@ -1,0 +1,35 @@
+{
+  "experiment": "Original vs complete transposed flow, real TPU",
+  "supersedes_job": 166,
+  "supersedes_reason": "Benchmark wrapper JIT entry fixed before timing",
+  "shape": [
+    1,
+    96,
+    8192,
+    128
+  ],
+  "round_order": [
+    "before,after",
+    "after,before",
+    "before,after"
+  ],
+  "correctness": "Full independent FP32 reference, small and production shapes, scales0.02/1.0",
+  "files": [
+    {
+      "path": "experiments/benchmark_transposed_flow_tpu.py",
+      "sha256": "3271cddc35b9373268effac1f8d9dcce2a145bc77000ea856ad5d01609bd2d74"
+    },
+    {
+      "path": "experiments/rpa_q_subchunks_probe.py",
+      "sha256": "8e6bffcb41d2bfaa97a4faa08c9e6168b183fd64ef6ac312fc0968d82797b676"
+    },
+    {
+      "path": "experiments/rpa_q_subchunks_transposed_flow_probe.py",
+      "sha256": "c91154eebc5a7c60ab131b316ceb3db940f0664d0a9f8e05f70fdc6d98dda0f2"
+    },
+    {
+      "path": "experiments/xplane.proto",
+      "sha256": "1491efbb71b645598bda8f7af7d9d1d483eb2be31bdd9465b76ff0ac983c5919"
+    }
+  ]
+}

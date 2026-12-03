@@ -1,0 +1,452 @@
+{
+  "rows": [
+    {
+      "name": "flex_attention_fwd.1",
+      "folder": ".",
+      "status": "matched",
+      "before_ids": [
+        "1796215002030557534"
+      ],
+      "after_ids": [
+        "1796215016863960569"
+      ],
+      "before": {
+        "bundles": 11602,
+        "spills": 15074,
+        "loop_spills": 15074,
+        "vmem": 5611520,
+        "stretch": 3270
+      },
+      "after": {
+        "bundles": 8336,
+        "spills": 10910,
+        "loop_spills": 10910,
+        "vmem": 5779456,
+        "stretch": 2757
+      },
+      "deltas": {
+        "bundles": -3266,
+        "spills": -4164,
+        "loop_spills": -4164,
+        "vmem": 167936,
+        "stretch": -513
+      },
+      "reason": null,
+      "roofline_deltas": {
+        "mxu_ceiling_pct": {
+          "before": 44.16706673067691,
+          "after": 67.10880086036924,
+          "delta_pp": 22.941734129692335
+        },
+        "mxu_relative_efficiency_pct": {
+          "before": 71.81520427512498,
+          "after": 66.92658349328215,
+          "delta_pp": -4.888620781842832
+        },
+        "mxu_slot_use_pct": {
+          "before": 31.718669194966385,
+          "after": 44.91362763915547,
+          "delta_pp": 13.194958444189087
+        },
+        "packing_efficiency_pct": {
+          "before": 71.81520427512498,
+          "after": 66.92658349328215,
+          "delta_pp": -4.888620781842832
+        },
+        "vstore_spill_share_pct": {
+          "before": 95.17719158006928,
+          "after": 83.86467143786598,
+          "delta_pp": -11.312520142203297
+        }
+      },
+      "track_deltas": {
+        "EUP": {
+          "before": {
+            "slots": 2053,
+            "slot_use_pct": 17.695224961213583,
+            "saturation_pct": 17.695224961213583
+          },
+          "after": {
+            "slots": 2368,
+            "slot_use_pct": 28.406909788867562,
+            "saturation_pct": 28.406909788867562
+          }
+        },
+        "MXU": {
+          "before": {
+            "slots": 7360,
+            "slot_use_pct": 31.718669194966385,
+            "saturation_pct": 28.477848646785038
+          },
+          "after": {
+            "slots": 7488,
+            "slot_use_pct": 44.91362763915547,
+            "saturation_pct": 40.16314779270633
+          }
+        },
+        "SALU": {
+          "before": {
+            "slots": 643,
+            "slot_use_pct": 2.7710739527667645,
+            "saturation_pct": 2.0255128426133426
+          },
+          "after": {
+            "slots": 643,
+            "slot_use_pct": 3.8567658349328213,
+            "saturation_pct": 2.831094049904031
+          }
+        },
+        "VALU": {
+          "before": {
+            "slots": 33325,
+            "slot_use_pct": 71.8087398724358,
+            "saturation_pct": 59.00706774694018
+          },
+          "after": {
+            "slots": 22314,
+            "slot_use_pct": 66.92058541266795,
+            "saturation_pct": 55.074376199616125
+          }
+        },
+        "VLOAD": {
+          "before": {
+            "slots": 9553,
+            "slot_use_pct": 27.446417284376256,
+            "saturation_pct": 9.110498189967247
+          },
+          "after": {
+            "slots": 8276,
+            "slot_use_pct": 33.0934101087652,
+            "saturation_pct": 9.824856046065259
+          }
+        },
+        "VLOAD:FILL": {
+          "before": {
+            "slots": 7930,
+            "slot_use_pct": 22.783428144572774,
+            "saturation_pct": 4.568177900362007
+          },
+          "after": {
+            "slots": 5754,
+            "slot_use_pct": 23.008637236084454,
+            "saturation_pct": 2.495201535508637
+          }
+        },
+        "VSTORE": {
+          "before": {
+            "slots": 7506,
+            "slot_use_pct": 32.34787105671436,
+            "saturation_pct": 16.841923806240302
+          },
+          "after": {
+            "slots": 6148,
+            "slot_use_pct": 36.87619961612284,
+            "saturation_pct": 19.193857965451055
+          }
+        },
+        "VSTORE:SPILL": {
+          "before": {
+            "slots": 7144,
+            "slot_use_pct": 30.787795207722805,
+            "saturation_pct": 16.0834338907085
+          },
+          "after": {
+            "slots": 5156,
+            "slot_use_pct": 30.926103646833013,
+            "saturation_pct": 15.403071017274472
+          }
+        },
+        "XLU": {
+          "before": {
+            "slots": 6564,
+            "slot_use_pct": 28.288226167902085,
+            "saturation_pct": 13.152904671608344
+          },
+          "after": {
+            "slots": 2048,
+            "slot_use_pct": 12.284069097888676,
+            "saturation_pct": 0.16794625719769674
+          }
+        }
+      },
+      "opcode_deltas": [
+        {
+          "opcode": "vrot.slane",
+          "before": 7280,
+          "after": 0,
+          "delta": -7280
+        },
+        {
+          "opcode": "vcombine.low",
+          "before": 3096,
+          "after": 0,
+          "delta": -3096
+        },
+        {
+          "opcode": "vst",
+          "before": 7496,
+          "after": 6148,
+          "delta": -1348
+        },
+        {
+          "opcode": "vcombine.high",
+          "before": 1280,
+          "after": 0,
+          "delta": -1280
+        },
+        {
+          "opcode": "vld",
+          "before": 8975,
+          "after": 7742,
+          "delta": -1233
+        },
+        {
+          "opcode": "vpop.permute.xlu1",
+          "before": 684,
+          "after": 0,
+          "delta": -684
+        },
+        {
+          "opcode": "vpop.permute.xlu0",
+          "before": 660,
+          "after": 0,
+          "delta": -660
+        },
+        {
+          "opcode": "vmul.f32",
+          "before": 4424,
+          "after": 4928,
+          "delta": 504
+        },
+        {
+          "opcode": "vsel",
+          "before": 2533,
+          "after": 2112,
+          "delta": -421
+        },
+        {
+          "opcode": "vbcast.lane.b32.xlu0",
+          "before": 416,
+          "after": 0,
+          "delta": -416
+        },
+        {
+          "opcode": "vbcast.lane.b32.xlu1",
+          "before": 416,
+          "after": 0,
+          "delta": -416
+        },
+        {
+          "opcode": "vpop.eup",
+          "before": 2053,
+          "after": 2368,
+          "delta": 315
+        },
+        {
+          "opcode": "vperm.xlu1",
+          "before": 268,
+          "after": 0,
+          "delta": -268
+        },
+        {
+          "opcode": "vmax.f32",
+          "before": 1796,
+          "after": 2048,
+          "delta": 252
+        },
+        {
+          "opcode": "vpow2.f32",
+          "before": 2052,
+          "after": 2304,
+          "delta": 252
+        },
+        {
+          "opcode": "vsub.f32",
+          "before": 2052,
+          "after": 2304,
+          "delta": 252
+        },
+        {
+          "opcode": "vperm.xlu0",
+          "before": 244,
+          "after": 0,
+          "delta": -244
+        },
+        {
+          "opcode": "vsub.s32",
+          "before": 104,
+          "after": 0,
+          "delta": -104
+        },
+        {
+          "opcode": "vcmask",
+          "before": 96,
+          "after": 0,
+          "delta": -96
+        },
+        {
+          "opcode": "vcmp.le.f32.partialorder",
+          "before": 1,
+          "after": 64,
+          "delta": 63
+        },
+        {
+          "opcode": "vrcp.f32",
+          "before": 1,
+          "after": 64,
+          "delta": 63
+        },
+        {
+          "opcode": "vadd.s32",
+          "before": 344,
+          "after": 284,
+          "delta": -60
+        },
+        {
+          "opcode": "vmmov",
+          "before": 44,
+          "after": 0,
+          "delta": -44
+        },
+        {
+          "opcode": "vcmp.le.s32.totalorder",
+          "before": 3052,
+          "after": 3024,
+          "delta": -28
+        },
+        {
+          "opcode": "vlaneseq",
+          "before": 12,
+          "after": 2,
+          "delta": -10
+        },
+        {
+          "opcode": "vst.msk",
+          "before": 10,
+          "after": 0,
+          "delta": -10
+        },
+        {
+          "opcode": "vcmp.lt.s32.totalorder",
+          "before": 5,
+          "after": 0,
+          "delta": -5
+        },
+        {
+          "opcode": "vmov",
+          "before": 24,
+          "after": 20,
+          "delta": -4
+        },
+        {
+          "opcode": "vset.pattern.permute.xlu0",
+          "before": 4,
+          "after": 0,
+          "delta": -4
+        },
+        {
+          "opcode": "vset.pattern.permute.xlu1",
+          "before": 4,
+          "after": 0,
+          "delta": -4
+        },
+        {
+          "opcode": "vunpack.c.0.s8",
+          "before": 4,
+          "after": 0,
+          "delta": -4
+        },
+        {
+          "opcode": "vunpack.c.l.s4",
+          "before": 4,
+          "after": 0,
+          "delta": -4
+        },
+        {
+          "opcode": "vshrl.u32",
+          "before": 5,
+          "after": 2,
+          "delta": -3
+        },
+        {
+          "opcode": "vand.u32",
+          "before": 4,
+          "after": 2,
+          "delta": -2
+        }
+      ],
+      "schedule_context": [
+        {
+          "status": "available",
+          "floor": 8332,
+          "floor_tracks": [
+            "VALU"
+          ],
+          "in_loop_bundles": 11494,
+          "headroom": null,
+          "spill_allocation_bytes": 10174464
+        },
+        {
+          "status": "available",
+          "floor": 5579,
+          "floor_tracks": [
+            "VALU"
+          ],
+          "in_loop_bundles": 8228,
+          "headroom": null,
+          "spill_allocation_bytes": 8830976
+        }
+      ],
+      "gap_deltas": {
+        "exposed_dma_waits": {
+          "before": null,
+          "after": null,
+          "delta": null
+        },
+        "xlu_compute_share_pct": {
+          "before": 13.313861506632591,
+          "after": 5.985154012508037,
+          "delta": -7.328707494124554
+        },
+        "pack_op_share_pct": {
+          "before": 8.536547092238647,
+          "after": 2.2138828906266377,
+          "delta": -6.32266420161201
+        },
+        "innermost_ops_per_bundle": {
+          "before": 5.521916500303793,
+          "after": 5.76511205330103,
+          "delta": 0.2431955529972365
+        }
+      },
+      "trace": "flex_attention",
+      "candidate_name": null,
+      "candidate_folder": null,
+      "call_site": "pallas_kernels.kernels.flex_attention:_flex_attention_fwd_pallas -> kernel [Mosaic:flex_attention_fwd]"
+    }
+  ],
+  "banner": null,
+  "changes": [
+    {
+      "field": "params.row_state_lanes",
+      "axis": "Implementation",
+      "source": "/home/wqh/projects/PallasKernels/out/flex-489-latest/idea-1/dense/axes.json: Selects the row-state register layout; unchanged attention inputs, mask and tiles.",
+      "after": true
+    },
+    {
+      "field": "requested.name",
+      "axis": "Label",
+      "source": "Native config request",
+      "before": "flex_attention_8k",
+      "after": "flex_attention_8k_row_lanes"
+    }
+  ],
+  "dumps": {
+    "baseline": "/home/wqh/projects/PallasKernels/out/flex-489-latest/idea-1/dense/control/dump",
+    "candidate": "/home/wqh/projects/PallasKernels/out/flex-489-latest/idea-1/dense/row-lanes/dump"
+  },
+  "declaration": "/home/wqh/projects/PallasKernels/out/flex-489-latest/idea-1/dense/axes.json",
+  "workload_evidence": null,
+  "selected_pair": null,
+  "scope_totals": {}
+}

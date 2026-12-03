@@ -1,0 +1,5 @@
+{
+  "implementation_params": {
+    "row_state_lanes": "Selects the row-state register layout; unchanged attention inputs, mask and tiles."
+  }
+}

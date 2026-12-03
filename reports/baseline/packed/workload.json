@@ -1,0 +1,36 @@
+{
+  "revision": "2151855eaf7d5eca3760ae2e18b9e71912b94965",
+  "mode": "packed",
+  "shape": [
+    1,
+    96,
+    8192,
+    128
+  ],
+  "dtype": "bfloat16",
+  "causal": true,
+  "tiling": {
+    "block_q": 512,
+    "block_k_major": 2048,
+    "block_k": 1024,
+    "block_b": 1
+  },
+  "segment_lengths": [
+    257,
+    383,
+    509,
+    641,
+    769,
+    421,
+    557,
+    559,
+    263,
+    389,
+    521,
+    647,
+    773,
+    431,
+    563,
+    509
+  ]
+}

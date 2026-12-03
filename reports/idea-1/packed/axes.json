@@ -1,0 +1,6 @@
+{
+  "implementation_params": {
+    "row_state_lanes": "Replicate online softmax row state across lanes; kernel, shape, tiling, and prebuilt packed schedule are unchanged."
+  },
+  "workload_evidence": "B1/H96/S8192/D128 BF16 causal, v6e:1x1, tile 512/2048/1024; historical 2151855 packed fixture. Both AOT inputs use the ABI of the same prebuilt schedule; its concrete contents are saved separately in schedule.npz."
+}

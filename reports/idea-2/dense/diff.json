@@ -1,0 +1,591 @@
+{
+  "rows": [
+    {
+      "name": "flex_attention_fwd.1",
+      "folder": ".",
+      "status": "matched",
+      "before_ids": [
+        "1796215265615199641"
+      ],
+      "after_ids": [
+        "1796215035601899297"
+      ],
+      "before": {
+        "bundles": 7265,
+        "spills": 1448,
+        "loop_spills": 1448,
+        "vmem": 1173504,
+        "stretch": 3339
+      },
+      "after": {
+        "bundles": 4354,
+        "spills": 1198,
+        "loop_spills": 1198,
+        "vmem": 1320960,
+        "stretch": 2049
+      },
+      "deltas": {
+        "bundles": -2911,
+        "spills": -250,
+        "loop_spills": -250,
+        "vmem": 147456,
+        "stretch": -1290
+      },
+      "reason": null,
+      "roofline_deltas": {
+        "mxu_ceiling_pct": {
+          "before": 8.91492613346918,
+          "after": 14.316702819956616,
+          "delta_pp": 5.401776686487436
+        },
+        "mxu_relative_efficiency_pct": {
+          "before": 54.03991741225052,
+          "after": 52.93982544786403,
+          "delta_pp": -1.1000919643864862
+        },
+        "mxu_slot_use_pct": {
+          "before": 4.817618719889883,
+          "after": 7.57923748277446,
+          "delta_pp": 2.761618762884577
+        },
+        "packing_efficiency_pct": {
+          "before": 54.03991741225052,
+          "after": 52.93982544786403,
+          "delta_pp": -1.1000919643864862
+        },
+        "vstore_spill_share_pct": {
+          "before": 69.0978886756238,
+          "after": 76.39593908629442,
+          "delta_pp": 7.298050410670612
+        }
+      },
+      "track_deltas": {
+        "EUP": {
+          "before": {
+            "slots": 265,
+            "slot_use_pct": 3.64762560220234,
+            "saturation_pct": 3.64762560220234
+          },
+          "after": {
+            "slots": 261,
+            "slot_use_pct": 5.994487827285255,
+            "saturation_pct": 5.994487827285255
+          }
+        },
+        "MXU": {
+          "before": {
+            "slots": 700,
+            "slot_use_pct": 4.817618719889883,
+            "saturation_pct": 0.0
+          },
+          "after": {
+            "slots": 660,
+            "slot_use_pct": 7.57923748277446,
+            "saturation_pct": 0.0
+          }
+        },
+        "SALU": {
+          "before": {
+            "slots": 671,
+            "slot_use_pct": 4.618031658637302,
+            "saturation_pct": 3.2622161046111495
+          },
+          "after": {
+            "slots": 643,
+            "slot_use_pct": 7.384014699127239,
+            "saturation_pct": 5.397335783187874
+          }
+        },
+        "VALU": {
+          "before": {
+            "slots": 15703,
+            "slot_use_pct": 54.03647625602202,
+            "saturation_pct": 42.11975223675155
+          },
+          "after": {
+            "slots": 9217,
+            "slot_use_pct": 52.92259990813046,
+            "saturation_pct": 39.779513091410195
+          }
+        },
+        "VLOAD": {
+          "before": {
+            "slots": 1435,
+            "slot_use_pct": 6.58407891718284,
+            "saturation_pct": 1.2250516173434274
+          },
+          "after": {
+            "slots": 1079,
+            "slot_use_pct": 8.260603276680447,
+            "saturation_pct": 2.1359669269637114
+          }
+        },
+        "VLOAD:FILL": {
+          "before": {
+            "slots": 728,
+            "slot_use_pct": 3.3402156457903187,
+            "saturation_pct": 0.11011699931176876
+          },
+          "after": {
+            "slots": 596,
+            "slot_use_pct": 4.562854080538968,
+            "saturation_pct": 0.5052824988516307
+          }
+        },
+        "VSTORE": {
+          "before": {
+            "slots": 1042,
+            "slot_use_pct": 7.17136958017894,
+            "saturation_pct": 2.0096352374397797
+          },
+          "after": {
+            "slots": 788,
+            "slot_use_pct": 9.049150206706477,
+            "saturation_pct": 2.480477721635278
+          }
+        },
+        "VSTORE:SPILL": {
+          "before": {
+            "slots": 720,
+            "slot_use_pct": 4.955264969029594,
+            "saturation_pct": 1.5416379903647626
+          },
+          "after": {
+            "slots": 602,
+            "slot_use_pct": 6.913183279742765,
+            "saturation_pct": 1.7914561322921452
+          }
+        },
+        "XLU": {
+          "before": {
+            "slots": 5562,
+            "slot_use_pct": 38.279421885753614,
+            "saturation_pct": 26.964900206469373
+          },
+          "after": {
+            "slots": 2878,
+            "slot_use_pct": 33.050068902158934,
+            "saturation_pct": 18.075333027101514
+          }
+        }
+      },
+      "opcode_deltas": [
+        {
+          "opcode": "vrot.slane",
+          "before": 7284,
+          "after": 3644,
+          "delta": -3640
+        },
+        {
+          "opcode": "vcombine.low",
+          "before": 3088,
+          "after": 1544,
+          "delta": -1544
+        },
+        {
+          "opcode": "vcombine.high",
+          "before": 1280,
+          "after": 640,
+          "delta": -640
+        },
+        {
+          "opcode": "vld",
+          "before": 1289,
+          "after": 957,
+          "delta": -332
+        },
+        {
+          "opcode": "vpop.permute.xlu1",
+          "before": 680,
+          "after": 348,
+          "delta": -332
+        },
+        {
+          "opcode": "vpop.permute.xlu0",
+          "before": 632,
+          "after": 324,
+          "delta": -308
+        },
+        {
+          "opcode": "vst",
+          "before": 1024,
+          "after": 778,
+          "delta": -246
+        },
+        {
+          "opcode": "vsel",
+          "before": 745,
+          "after": 501,
+          "delta": -244
+        },
+        {
+          "opcode": "vbcast.lane.b32.xlu0",
+          "before": 400,
+          "after": 208,
+          "delta": -192
+        },
+        {
+          "opcode": "vbcast.lane.b32.xlu1",
+          "before": 400,
+          "after": 208,
+          "delta": -192
+        },
+        {
+          "opcode": "vadd.s32",
+          "before": 376,
+          "after": 192,
+          "delta": -184
+        },
+        {
+          "opcode": "vperm.xlu1",
+          "before": 280,
+          "after": 140,
+          "delta": -140
+        },
+        {
+          "opcode": "vmul.f32",
+          "before": 816,
+          "after": 680,
+          "delta": -136
+        },
+        {
+          "opcode": "vpop.xlane.xlu0",
+          "before": 256,
+          "after": 128,
+          "delta": -128
+        },
+        {
+          "opcode": "vpop.xlane.xlu1",
+          "before": 256,
+          "after": 128,
+          "delta": -128
+        },
+        {
+          "opcode": "vmax.f32",
+          "before": 8,
+          "after": 132,
+          "delta": 124
+        },
+        {
+          "opcode": "vperm.xlu0",
+          "before": 232,
+          "after": 116,
+          "delta": -116
+        },
+        {
+          "opcode": "vcmask",
+          "before": 180,
+          "after": 76,
+          "delta": -104
+        },
+        {
+          "opcode": "vsub.s32",
+          "before": 202,
+          "after": 102,
+          "delta": -100
+        },
+        {
+          "opcode": "vadd.xlane.f32.xlu0",
+          "before": 128,
+          "after": 64,
+          "delta": -64
+        },
+        {
+          "opcode": "vadd.xlane.f32.xlu1",
+          "before": 128,
+          "after": 64,
+          "delta": -64
+        },
+        {
+          "opcode": "vmax.xlane.f32.xlu0",
+          "before": 128,
+          "after": 64,
+          "delta": -64
+        },
+        {
+          "opcode": "vmax.xlane.f32.xlu1",
+          "before": 128,
+          "after": 64,
+          "delta": -64
+        },
+        {
+          "opcode": "vcmp.le.s32.totalorder",
+          "before": 308,
+          "after": 346,
+          "delta": 38
+        },
+        {
+          "opcode": "vmatprep.subr.bf16.mxu0",
+          "before": 64,
+          "after": 32,
+          "delta": -32
+        },
+        {
+          "opcode": "vmatprep.subr.bf16.mxu1",
+          "before": 64,
+          "after": 32,
+          "delta": -32
+        },
+        {
+          "opcode": "vmatpush3.bf16.msra.mxu1",
+          "before": 64,
+          "after": 32,
+          "delta": -32
+        },
+        {
+          "opcode": "vmatpush3.bf16.xpose.msra.mxu0",
+          "before": 64,
+          "after": 32,
+          "delta": -32
+        },
+        {
+          "opcode": "vmmov",
+          "before": 60,
+          "after": 36,
+          "delta": -24
+        },
+        {
+          "opcode": "vmov",
+          "before": 34,
+          "after": 18,
+          "delta": -16
+        },
+        {
+          "opcode": "vlaneseq",
+          "before": 18,
+          "after": 10,
+          "delta": -8
+        },
+        {
+          "opcode": "vst.msk",
+          "before": 18,
+          "after": 10,
+          "delta": -8
+        },
+        {
+          "opcode": "sadd.s32",
+          "before": 34,
+          "after": 28,
+          "delta": -6
+        },
+        {
+          "opcode": "sshll.u32",
+          "before": 80,
+          "after": 74,
+          "delta": -6
+        },
+        {
+          "opcode": "sbr.rel",
+          "before": 13,
+          "after": 9,
+          "delta": -4
+        },
+        {
+          "opcode": "scmp.ne.s32.totalorder",
+          "before": 40,
+          "after": 36,
+          "delta": -4
+        },
+        {
+          "opcode": "vand.u32",
+          "before": 8,
+          "after": 4,
+          "delta": -4
+        },
+        {
+          "opcode": "vcmp.lt.s32.totalorder",
+          "before": 9,
+          "after": 5,
+          "delta": -4
+        },
+        {
+          "opcode": "vmatmul.mubr.bf16.gmra.mxu0",
+          "before": 56,
+          "after": 60,
+          "delta": 4
+        },
+        {
+          "opcode": "vmatmul.mubr.bf16.vlgmr.msra.gmra.mxu0",
+          "before": 8,
+          "after": 4,
+          "delta": -4
+        },
+        {
+          "opcode": "vpop.eup",
+          "before": 265,
+          "after": 261,
+          "delta": -4
+        },
+        {
+          "opcode": "vpow2.f32",
+          "before": 264,
+          "after": 260,
+          "delta": -4
+        },
+        {
+          "opcode": "vset.pattern.permute.xlu0",
+          "before": 8,
+          "after": 4,
+          "delta": -4
+        },
+        {
+          "opcode": "vset.pattern.permute.xlu1",
+          "before": 8,
+          "after": 4,
+          "delta": -4
+        },
+        {
+          "opcode": "vshrl.u32",
+          "before": 9,
+          "after": 5,
+          "delta": -4
+        },
+        {
+          "opcode": "vstv",
+          "before": 8,
+          "after": 4,
+          "delta": -4
+        },
+        {
+          "opcode": "vsub.f32",
+          "before": 264,
+          "after": 260,
+          "delta": -4
+        },
+        {
+          "opcode": "vunpack.c.0.s8",
+          "before": 8,
+          "after": 4,
+          "delta": -4
+        },
+        {
+          "opcode": "vunpack.c.l.s4",
+          "before": 8,
+          "after": 4,
+          "delta": -4
+        },
+        {
+          "opcode": "sand.u32",
+          "before": 52,
+          "after": 50,
+          "delta": -2
+        },
+        {
+          "opcode": "sld",
+          "before": 82,
+          "after": 80,
+          "delta": -2
+        },
+        {
+          "opcode": "sshra.s32",
+          "before": 40,
+          "after": 38,
+          "delta": -2
+        },
+        {
+          "opcode": "sshrl.u32",
+          "before": 32,
+          "after": 30,
+          "delta": -2
+        },
+        {
+          "opcode": "vmatmul.mubr.bf16.gmra.mxu1",
+          "before": 28,
+          "after": 30,
+          "delta": 2
+        },
+        {
+          "opcode": "vmatmul.mubr.bf16.vlgmr.msra.gmra.mxu1",
+          "before": 4,
+          "after": 2,
+          "delta": -2
+        },
+        {
+          "opcode": "vmatmul.mubr.msk.bf16.gmra.mxu1",
+          "before": 28,
+          "after": 30,
+          "delta": 2
+        },
+        {
+          "opcode": "vmatmul.mubr.msk.bf16.vlgmr.msra.gmra.mxu1",
+          "before": 4,
+          "after": 2,
+          "delta": -2
+        }
+      ],
+      "schedule_context": [
+        {
+          "status": "available",
+          "floor": 3926,
+          "floor_tracks": [
+            "VALU"
+          ],
+          "in_loop_bundles": 7141,
+          "headroom": null,
+          "spill_allocation_bytes": 1753088
+        },
+        {
+          "status": "available",
+          "floor": 2305,
+          "floor_tracks": [
+            "VALU"
+          ],
+          "in_loop_bundles": 4246,
+          "headroom": null,
+          "spill_allocation_bytes": 1368064
+        }
+      ],
+      "gap_deltas": {
+        "exposed_dma_waits": {
+          "before": null,
+          "after": null,
+          "delta": null
+        },
+        "xlu_compute_share_pct": {
+          "before": 25.020242914979757,
+          "after": 22.11124769514444,
+          "delta": -2.908995219835319
+        },
+        "pack_op_share_pct": {
+          "before": 19.010832143756822,
+          "after": 15.824414036038478,
+          "delta": -3.186418107718344
+        },
+        "innermost_ops_per_bundle": {
+          "before": 3.300389755011136,
+          "after": 3.429440673999532,
+          "delta": 0.12905091898839594
+        }
+      },
+      "trace": "flex_attention",
+      "candidate_name": null,
+      "candidate_folder": null,
+      "call_site": "pallas_kernels.kernels.flex_attention:_flex_attention_fwd_pallas -> kernel [Mosaic:flex_attention_fwd]"
+    }
+  ],
+  "banner": null,
+  "changes": [
+    {
+      "field": "tiling.block_k",
+      "axis": "Tile",
+      "source": "Native config request",
+      "before": 128,
+      "after": 256
+    },
+    {
+      "field": "requested.name",
+      "axis": "Label",
+      "source": "Native config request",
+      "before": "flex_attention_8k_k128",
+      "after": "flex_attention_8k_k256"
+    }
+  ],
+  "dumps": {
+    "baseline": "/home/wqh/projects/PallasKernels/out/flex-489-latest/idea-2/dense/k128/dump",
+    "candidate": "/home/wqh/projects/PallasKernels/out/flex-489-latest/idea-2/dense/k256/dump"
+  },
+  "declaration": null,
+  "workload_evidence": null,
+  "selected_pair": null,
+  "scope_totals": {}
+}

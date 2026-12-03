@@ -1,0 +1,126 @@
+{
+  "shape": [
+    1,
+    96,
+    8192,
+    128
+  ],
+  "dtype": "bfloat16",
+  "causal": true,
+  "contiguous_segments": true,
+  "return_lse": false,
+  "topology": "v6e:1x1",
+  "tiling": {
+    "block_b": 1,
+    "block_q": 512,
+    "block_k_major": 2048,
+    "block_k": 1024
+  },
+  "segment_lengths": [
+    257,
+    383,
+    509,
+    641,
+    769,
+    421,
+    557,
+    559,
+    263,
+    389,
+    521,
+    647,
+    773,
+    431,
+    563,
+    509
+  ],
+  "fixture_revision": "2151855eaf7d5eca3760ae2e18b9e71912b94965",
+  "schedule_inputs": {
+    "q_blocks": {
+      "shape": [
+        64
+      ],
+      "dtype": "int8",
+      "sha256": "2b533a2b5bb6471b564133fd249d67cbb0736a25d0374155c2e1817316302b2e"
+    },
+    "kv_blocks": {
+      "shape": [
+        64
+      ],
+      "dtype": "int8",
+      "sha256": "31482ea4ffcaea312996ba24ea3139ddac54733fdf03786c80c80b48197649e2"
+    },
+    "inner_states": {
+      "shape": [
+        64,
+        2
+      ],
+      "dtype": "int8",
+      "sha256": "0842d7d3eb40993c3ddf5b7afe8ed5cb95d533b43b51765aeccb6715259f79c0"
+    },
+    "starts_row": {
+      "shape": [
+        64
+      ],
+      "dtype": "int8",
+      "sha256": "09f3e1eda4d7128446ee3d5da2a0807e34018db68b1b2fef7b2ecb0e53f2a4ea"
+    },
+    "ends_row": {
+      "shape": [
+        64
+      ],
+      "dtype": "int8",
+      "sha256": "fe370bd904cf7581cd419db67001be761ebdcae1852ffb57a1cde1ba5f6a4e78"
+    },
+    "num_active": {
+      "shape": [
+        1
+      ],
+      "dtype": "int32",
+      "sha256": "eba09f2f48f209cfa2dfbf19fc678d755d05559671eceda0164f3e080cb49765"
+    },
+    "max_active": {
+      "shape": [],
+      "dtype": "int32",
+      "sha256": "eba09f2f48f209cfa2dfbf19fc678d755d05559671eceda0164f3e080cb49765"
+    },
+    "q_segment_starts": {
+      "shape": [
+        1,
+        8192
+      ],
+      "dtype": "int32",
+      "sha256": "5dd6aea50d035783adf99a77c40a40bafbe170a1c6b72beef5f3db0721116c5d"
+    },
+    "q_segment_ends": {
+      "shape": [
+        1,
+        8192
+      ],
+      "dtype": "int32",
+      "sha256": "df8efe4f79a0b762ce2372915f9def67ce36c1eb28fb0feefac9ff15799c8d8e"
+    },
+    "batch_blocks": {
+      "shape": [
+        64
+      ],
+      "dtype": "int8",
+      "sha256": "f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b"
+    }
+  },
+  "active_major": 19,
+  "inner_state_counts": [
+    14,
+    24,
+    0
+  ],
+  "compiler": {
+    "jax": "0.8.1",
+    "jaxlib": "0.8.1",
+    "libtpu": "0.0.30",
+    "lloscope": "0.1.0a1"
+  },
+  "lloscope_module": "/home/wqh/project/PallasKernels/.venv/lib/python3.11/site-packages/lloscope/__init__.py",
+  "kernel_source": "/home/wqh/projects/PallasKernels/pallas_kernels/kernels/flex_attention.py",
+  "kernel_sha256": "ecbceab84faac16b47cef2dfb1854c61db79bc8f7238e3c5a6c381cfe04ed843"
+}

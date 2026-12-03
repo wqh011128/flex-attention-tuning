@@ -1,0 +1,997 @@
+{
+  "rows": [
+    {
+      "name": "<late-finalization>",
+      "folder": ".",
+      "status": "ambiguous",
+      "before_ids": [
+        "1796215686573299392"
+      ],
+      "after_ids": [
+        "1796215699110893922"
+      ],
+      "before": {
+        "bundles": 4,
+        "spills": 0,
+        "loop_spills": 0,
+        "vmem": null,
+        "stretch": 2
+      },
+      "after": {
+        "bundles": 4,
+        "spills": 0,
+        "loop_spills": 0,
+        "vmem": null,
+        "stretch": 2
+      },
+      "deltas": {
+        "bundles": null,
+        "spills": null,
+        "loop_spills": null,
+        "vmem": null,
+        "stretch": null
+      },
+      "reason": "Unavailable comparison evidence: HLO inputs, call flags, call_kind, call_site, inputs, op_name, trace, trace_settings.",
+      "roofline_deltas": {},
+      "track_deltas": {},
+      "opcode_deltas": null,
+      "schedule_context": null,
+      "gap_deltas": {},
+      "trace": null,
+      "candidate_name": null,
+      "candidate_folder": null,
+      "call_site": null
+    },
+    {
+      "name": "<late-initialization>",
+      "folder": ".",
+      "status": "ambiguous",
+      "before_ids": [
+        "1796215686573203428"
+      ],
+      "after_ids": [
+        "1796215699110808354"
+      ],
+      "before": {
+        "bundles": null,
+        "spills": 0,
+        "loop_spills": 0,
+        "vmem": null,
+        "stretch": null
+      },
+      "after": {
+        "bundles": null,
+        "spills": 0,
+        "loop_spills": 0,
+        "vmem": null,
+        "stretch": null
+      },
+      "deltas": {
+        "bundles": null,
+        "spills": null,
+        "loop_spills": null,
+        "vmem": null,
+        "stretch": null
+      },
+      "reason": "Unavailable comparison evidence: HLO inputs, call flags, call_kind, call_site, inputs, op_name, trace, trace_settings.",
+      "roofline_deltas": {},
+      "track_deltas": {},
+      "opcode_deltas": null,
+      "schedule_context": null,
+      "gap_deltas": {},
+      "trace": null,
+      "candidate_name": null,
+      "candidate_folder": null,
+      "call_site": null
+    },
+    {
+      "name": "TLP",
+      "folder": ".",
+      "status": "ambiguous",
+      "before_ids": [
+        "1796215685640548257"
+      ],
+      "after_ids": [
+        "1796215698519098807"
+      ],
+      "before": {
+        "bundles": 145,
+        "spills": 0,
+        "loop_spills": 0,
+        "vmem": null,
+        "stretch": 115
+      },
+      "after": {
+        "bundles": 145,
+        "spills": 0,
+        "loop_spills": 0,
+        "vmem": null,
+        "stretch": 115
+      },
+      "deltas": {
+        "bundles": null,
+        "spills": null,
+        "loop_spills": null,
+        "vmem": null,
+        "stretch": null
+      },
+      "reason": "Unavailable comparison evidence: HLO inputs, call flags, call_kind, call_site, inputs, op_name, trace, trace_settings.",
+      "roofline_deltas": {},
+      "track_deltas": {},
+      "opcode_deltas": null,
+      "schedule_context": null,
+      "gap_deltas": {},
+      "trace": null,
+      "candidate_name": null,
+      "candidate_folder": null,
+      "call_site": null
+    },
+    {
+      "name": "broadcast_in_dim.3",
+      "folder": ".",
+      "status": "matched",
+      "before_ids": [
+        "1796215685667562703"
+      ],
+      "after_ids": [
+        "1796215698542847547"
+      ],
+      "before": {
+        "bundles": 1549,
+        "spills": 0,
+        "loop_spills": 0,
+        "vmem": 32768,
+        "stretch": 66
+      },
+      "after": {
+        "bundles": 1549,
+        "spills": 0,
+        "loop_spills": 0,
+        "vmem": 32768,
+        "stretch": 66
+      },
+      "deltas": {
+        "bundles": 0,
+        "spills": 0,
+        "loop_spills": 0,
+        "vmem": 0,
+        "stretch": 0
+      },
+      "reason": null,
+      "roofline_deltas": {
+        "mxu_ceiling_pct": {
+          "before": 0.0,
+          "after": 0.0,
+          "delta_pp": 0.0
+        },
+        "mxu_relative_efficiency_pct": {
+          "before": null,
+          "after": null,
+          "delta_pp": null
+        },
+        "mxu_slot_use_pct": {
+          "before": 0.0,
+          "after": 0.0,
+          "delta_pp": 0.0
+        },
+        "packing_efficiency_pct": {
+          "before": 95.73918657198192,
+          "after": 95.73918657198192,
+          "delta_pp": 0.0
+        },
+        "vstore_spill_share_pct": {
+          "before": 0.0,
+          "after": 0.0,
+          "delta_pp": 0.0
+        }
+      },
+      "track_deltas": {
+        "EUP": {
+          "before": {
+            "slots": 0,
+            "slot_use_pct": 0.0,
+            "saturation_pct": 0.0
+          },
+          "after": {
+            "slots": 0,
+            "slot_use_pct": 0.0,
+            "saturation_pct": 0.0
+          }
+        },
+        "MXU": {
+          "before": {
+            "slots": 0,
+            "slot_use_pct": 0.0,
+            "saturation_pct": 0.0
+          },
+          "after": {
+            "slots": 0,
+            "slot_use_pct": 0.0,
+            "saturation_pct": 0.0
+          }
+        },
+        "SALU": {
+          "before": {
+            "slots": 10,
+            "slot_use_pct": 0.32278889606197547,
+            "saturation_pct": 0.1291155584247902
+          },
+          "after": {
+            "slots": 10,
+            "slot_use_pct": 0.32278889606197547,
+            "saturation_pct": 0.1291155584247902
+          }
+        },
+        "VALU": {
+          "before": {
+            "slots": 0,
+            "slot_use_pct": 0.0,
+            "saturation_pct": 0.0
+          },
+          "after": {
+            "slots": 0,
+            "slot_use_pct": 0.0,
+            "saturation_pct": 0.0
+          }
+        },
+        "VLOAD": {
+          "before": {
+            "slots": 68,
+            "slot_use_pct": 1.463309662147622,
+            "saturation_pct": 0.1291155584247902
+          },
+          "after": {
+            "slots": 68,
+            "slot_use_pct": 1.463309662147622,
+            "saturation_pct": 0.1291155584247902
+          }
+        },
+        "VLOAD:FILL": {
+          "before": {
+            "slots": 0,
+            "slot_use_pct": 0.0,
+            "saturation_pct": 0.0
+          },
+          "after": {
+            "slots": 0,
+            "slot_use_pct": 0.0,
+            "saturation_pct": 0.0
+          }
+        },
+        "VSTORE": {
+          "before": {
+            "slots": 1024,
+            "slot_use_pct": 33.05358295674629,
+            "saturation_pct": 33.05358295674629
+          },
+          "after": {
+            "slots": 1024,
+            "slot_use_pct": 33.05358295674629,
+            "saturation_pct": 33.05358295674629
+          }
+        },
+        "VSTORE:SPILL": {
+          "before": {
+            "slots": 0,
+            "slot_use_pct": 0.0,
+            "saturation_pct": 0.0
+          },
+          "after": {
+            "slots": 0,
+            "slot_use_pct": 0.0,
+            "saturation_pct": 0.0
+          }
+        },
+        "XLU": {
+          "before": {
+            "slots": 2966,
+            "slot_use_pct": 95.73918657198192,
+            "saturation_pct": 95.73918657198192
+          },
+          "after": {
+            "slots": 2966,
+            "slot_use_pct": 95.73918657198192,
+            "saturation_pct": 95.73918657198192
+          }
+        }
+      },
+      "opcode_deltas": [],
+      "schedule_context": [
+        {
+          "status": "available",
+          "floor": 1483,
+          "floor_tracks": [
+            "XLU"
+          ],
+          "in_loop_bundles": 0,
+          "headroom": null,
+          "spill_allocation_bytes": 0
+        },
+        {
+          "status": "available",
+          "floor": 1483,
+          "floor_tracks": [
+            "XLU"
+          ],
+          "in_loop_bundles": 0,
+          "headroom": null,
+          "spill_allocation_bytes": 0
+        }
+      ],
+      "gap_deltas": {
+        "exposed_dma_waits": {
+          "before": 1,
+          "after": 1,
+          "delta": 0
+        },
+        "xlu_compute_share_pct": {
+          "before": 100.0,
+          "after": 100.0,
+          "delta": 0.0
+        },
+        "pack_op_share_pct": {
+          "before": 0.0,
+          "after": 0.0,
+          "delta": 0.0
+        },
+        "innermost_ops_per_bundle": {
+          "before": null,
+          "after": null,
+          "delta": null
+        }
+      },
+      "trace": "packed_96h:packed_96h",
+      "candidate_name": null,
+      "candidate_folder": null,
+      "call_site": null
+    },
+    {
+      "name": "copy",
+      "folder": ".",
+      "status": "matched",
+      "before_ids": [
+        "1796215685648908747"
+      ],
+      "after_ids": [
+        "1796215698522973400"
+      ],
+      "before": {
+        "bundles": 45,
+        "spills": 0,
+        "loop_spills": 0,
+        "vmem": 76800,
+        "stretch": 39
+      },
+      "after": {
+        "bundles": 45,
+        "spills": 0,
+        "loop_spills": 0,
+        "vmem": 76800,
+        "stretch": 39
+      },
+      "deltas": {
+        "bundles": 0,
+        "spills": 0,
+        "loop_spills": 0,
+        "vmem": 0,
+        "stretch": 0
+      },
+      "reason": null,
+      "roofline_deltas": {
+        "mxu_ceiling_pct": {
+          "before": 0.0,
+          "after": 0.0,
+          "delta_pp": 0.0
+        },
+        "mxu_relative_efficiency_pct": {
+          "before": null,
+          "after": null,
+          "delta_pp": null
+        },
+        "mxu_slot_use_pct": {
+          "before": 0.0,
+          "after": 0.0,
+          "delta_pp": 0.0
+        },
+        "packing_efficiency_pct": {
+          "before": 13.333333333333334,
+          "after": 13.333333333333334,
+          "delta_pp": 0.0
+        },
+        "vstore_spill_share_pct": {
+          "before": 0.0,
+          "after": 0.0,
+          "delta_pp": 0.0
+        }
+      },
+      "track_deltas": {
+        "EUP": {
+          "before": {
+            "slots": 0,
+            "slot_use_pct": 0.0,
+            "saturation_pct": 0.0
+          },
+          "after": {
+            "slots": 0,
+            "slot_use_pct": 0.0,
+            "saturation_pct": 0.0
+          }
+        },
+        "MXU": {
+          "before": {
+            "slots": 0,
+            "slot_use_pct": 0.0,
+            "saturation_pct": 0.0
+          },
+          "after": {
+            "slots": 0,
+            "slot_use_pct": 0.0,
+            "saturation_pct": 0.0
+          }
+        },
+        "SALU": {
+          "before": {
+            "slots": 11,
+            "slot_use_pct": 12.222222222222221,
+            "saturation_pct": 4.444444444444445
+          },
+          "after": {
+            "slots": 11,
+            "slot_use_pct": 12.222222222222221,
+            "saturation_pct": 4.444444444444445
+          }
+        },
+        "VALU": {
+          "before": {
+            "slots": 18,
+            "slot_use_pct": 10.0,
+            "saturation_pct": 0.0
+          },
+          "after": {
+            "slots": 18,
+            "slot_use_pct": 10.0,
+            "saturation_pct": 0.0
+          }
+        },
+        "VLOAD": {
+          "before": {
+            "slots": 9,
+            "slot_use_pct": 6.666666666666667,
+            "saturation_pct": 0.0
+          },
+          "after": {
+            "slots": 9,
+            "slot_use_pct": 6.666666666666667,
+            "saturation_pct": 0.0
+          }
+        },
+        "VLOAD:FILL": {
+          "before": {
+            "slots": 0,
+            "slot_use_pct": 0.0,
+            "saturation_pct": 0.0
+          },
+          "after": {
+            "slots": 0,
+            "slot_use_pct": 0.0,
+            "saturation_pct": 0.0
+          }
+        },
+        "VSTORE": {
+          "before": {
+            "slots": 12,
+            "slot_use_pct": 13.333333333333334,
+            "saturation_pct": 2.2222222222222223
+          },
+          "after": {
+            "slots": 12,
+            "slot_use_pct": 13.333333333333334,
+            "saturation_pct": 2.2222222222222223
+          }
+        },
+        "VSTORE:SPILL": {
+          "before": {
+            "slots": 0,
+            "slot_use_pct": 0.0,
+            "saturation_pct": 0.0
+          },
+          "after": {
+            "slots": 0,
+            "slot_use_pct": 0.0,
+            "saturation_pct": 0.0
+          }
+        },
+        "XLU": {
+          "before": {
+            "slots": 4,
+            "slot_use_pct": 4.444444444444445,
+            "saturation_pct": 0.0
+          },
+          "after": {
+            "slots": 4,
+            "slot_use_pct": 4.444444444444445,
+            "saturation_pct": 0.0
+          }
+        }
+      },
+      "opcode_deltas": [],
+      "schedule_context": [
+        {
+          "status": "available",
+          "floor": 6,
+          "floor_tracks": [
+            "SALU",
+            "VSTORE"
+          ],
+          "in_loop_bundles": 0,
+          "headroom": null,
+          "spill_allocation_bytes": 0
+        },
+        {
+          "status": "available",
+          "floor": 6,
+          "floor_tracks": [
+            "SALU",
+            "VSTORE"
+          ],
+          "in_loop_bundles": 0,
+          "headroom": null,
+          "spill_allocation_bytes": 0
+        }
+      ],
+      "gap_deltas": {
+        "exposed_dma_waits": {
+          "before": 1,
+          "after": 1,
+          "delta": 0
+        },
+        "xlu_compute_share_pct": {
+          "before": 18.181818181818183,
+          "after": 18.181818181818183,
+          "delta": 0.0
+        },
+        "pack_op_share_pct": {
+          "before": 28.333333333333332,
+          "after": 28.333333333333332,
+          "delta": 0.0
+        },
+        "innermost_ops_per_bundle": {
+          "before": null,
+          "after": null,
+          "delta": null
+        }
+      },
+      "trace": "packed_96h:packed_96h",
+      "candidate_name": null,
+      "candidate_folder": null,
+      "call_site": null
+    },
+    {
+      "name": "flex_attention_fwd.1",
+      "folder": ".",
+      "status": "matched",
+      "before_ids": [
+        "1796215686571024827"
+      ],
+      "after_ids": [
+        "1796215699108792888"
+      ],
+      "before": {
+        "bundles": 12385,
+        "spills": null,
+        "loop_spills": null,
+        "vmem": 7426048,
+        "stretch": null
+      },
+      "after": {
+        "bundles": 9023,
+        "spills": null,
+        "loop_spills": null,
+        "vmem": 7585792,
+        "stretch": null
+      },
+      "deltas": {
+        "bundles": -3362,
+        "spills": null,
+        "loop_spills": null,
+        "vmem": 159744,
+        "stretch": null
+      },
+      "reason": null,
+      "roofline_deltas": {},
+      "track_deltas": {
+        "EUP": {
+          "before": {
+            "slots": 2053,
+            "slot_use_pct": 16.57650383528462,
+            "saturation_pct": 16.57650383528462
+          },
+          "after": {
+            "slots": 2368,
+            "slot_use_pct": 26.244043001219108,
+            "saturation_pct": 26.244043001219108
+          }
+        },
+        "MXU": {
+          "before": {
+            "slots": 7364,
+            "slot_use_pct": 29.729511505853857,
+            "saturation_pct": 26.41905530884134
+          },
+          "after": {
+            "slots": 7612,
+            "slot_use_pct": 42.18109276293916,
+            "saturation_pct": 37.19383796963316
+          }
+        },
+        "SALU": {
+          "before": {
+            "slots": 628,
+            "slot_use_pct": 2.5353249899071457,
+            "saturation_pct": 1.905530884134033
+          },
+          "after": {
+            "slots": 628,
+            "slot_use_pct": 3.4799955668846283,
+            "saturation_pct": 2.6266208578078243
+          }
+        },
+        "VALU": {
+          "before": {
+            "slots": 36447,
+            "slot_use_pct": 73.57085183689948,
+            "saturation_pct": 61.162696810658055
+          },
+          "after": {
+            "slots": 25224,
+            "slot_use_pct": 69.88806383686135,
+            "saturation_pct": 58.63903358084894
+          }
+        },
+        "VLOAD": {
+          "before": {
+            "slots": 12367,
+            "slot_use_pct": 33.284887632889244,
+            "saturation_pct": 14.444893015744853
+          },
+          "after": {
+            "slots": 10944,
+            "slot_use_pct": 40.43001219106727,
+            "saturation_pct": 15.526986589826
+          }
+        },
+        "VLOAD:FILL": {
+          "before": {
+            "slots": 9486,
+            "slot_use_pct": 25.530884134033105,
+            "saturation_pct": 7.945094872830036
+          },
+          "after": {
+            "slots": 7140,
+            "slot_use_pct": 26.377036462373933,
+            "saturation_pct": 5.607890945361853
+          }
+        },
+        "VSTORE": {
+          "before": {
+            "slots": 8556,
+            "slot_use_pct": 34.54178441663302,
+            "saturation_pct": 17.989503431570448
+          },
+          "after": {
+            "slots": 7152,
+            "slot_use_pct": 39.63205142413831,
+            "saturation_pct": 20.237171672392773
+          }
+        },
+        "VSTORE:SPILL": {
+          "before": {
+            "slots": 8194,
+            "slot_use_pct": 33.08033911990311,
+            "saturation_pct": 17.31126362535325
+          },
+          "after": {
+            "slots": 6160,
+            "slot_use_pct": 34.13498836307215,
+            "saturation_pct": 16.779341682367285
+          }
+        },
+        "XLU": {
+          "before": {
+            "slots": 6566,
+            "slot_use_pct": 26.507872426322162,
+            "saturation_pct": 11.820750908356883
+          },
+          "after": {
+            "slots": 2048,
+            "slot_use_pct": 11.348775351878533,
+            "saturation_pct": 0.19949019173223984
+          }
+        }
+      },
+      "opcode_deltas": [
+        {
+          "opcode": "vrot.slane",
+          "before": 7280,
+          "after": 0,
+          "delta": -7280
+        },
+        {
+          "opcode": "vcombine.low",
+          "before": 3096,
+          "after": 0,
+          "delta": -3096
+        },
+        {
+          "opcode": "vst",
+          "before": 8546,
+          "after": 7152,
+          "delta": -1394
+        },
+        {
+          "opcode": "vld",
+          "before": 10735,
+          "after": 9386,
+          "delta": -1349
+        },
+        {
+          "opcode": "vcombine.high",
+          "before": 1280,
+          "after": 0,
+          "delta": -1280
+        },
+        {
+          "opcode": "vpop.permute.xlu1",
+          "before": 684,
+          "after": 0,
+          "delta": -684
+        },
+        {
+          "opcode": "vpop.permute.xlu0",
+          "before": 660,
+          "after": 0,
+          "delta": -660
+        },
+        {
+          "opcode": "vmul.f32",
+          "before": 4424,
+          "after": 4928,
+          "delta": 504
+        },
+        {
+          "opcode": "vsel",
+          "before": 3557,
+          "after": 3136,
+          "delta": -421
+        },
+        {
+          "opcode": "vbcast.lane.b32.xlu0",
+          "before": 416,
+          "after": 0,
+          "delta": -416
+        },
+        {
+          "opcode": "vbcast.lane.b32.xlu1",
+          "before": 416,
+          "after": 0,
+          "delta": -416
+        },
+        {
+          "opcode": "vpop.eup",
+          "before": 2053,
+          "after": 2368,
+          "delta": 315
+        },
+        {
+          "opcode": "vperm.xlu1",
+          "before": 268,
+          "after": 0,
+          "delta": -268
+        },
+        {
+          "opcode": "vmax.f32",
+          "before": 1796,
+          "after": 2048,
+          "delta": 252
+        },
+        {
+          "opcode": "vpow2.f32",
+          "before": 2052,
+          "after": 2304,
+          "delta": 252
+        },
+        {
+          "opcode": "vsub.f32",
+          "before": 2052,
+          "after": 2304,
+          "delta": 252
+        },
+        {
+          "opcode": "vperm.xlu0",
+          "before": 244,
+          "after": 0,
+          "delta": -244
+        },
+        {
+          "opcode": "vnez",
+          "before": 2016,
+          "after": 1842,
+          "delta": -174
+        },
+        {
+          "opcode": "vcmask",
+          "before": 156,
+          "after": 0,
+          "delta": -156
+        },
+        {
+          "opcode": "vsub.s32",
+          "before": 104,
+          "after": 0,
+          "delta": -104
+        },
+        {
+          "opcode": "vmmov",
+          "before": 74,
+          "after": 0,
+          "delta": -74
+        },
+        {
+          "opcode": "vcmp.le.f32.partialorder",
+          "before": 1,
+          "after": 64,
+          "delta": 63
+        },
+        {
+          "opcode": "vrcp.f32",
+          "before": 1,
+          "after": 64,
+          "delta": 63
+        },
+        {
+          "opcode": "vadd.s32",
+          "before": 344,
+          "after": 284,
+          "delta": -60
+        },
+        {
+          "opcode": "vlaneseq",
+          "before": 12,
+          "after": 2,
+          "delta": -10
+        },
+        {
+          "opcode": "vmov",
+          "before": 1050,
+          "after": 1040,
+          "delta": -10
+        },
+        {
+          "opcode": "vst.msk",
+          "before": 10,
+          "after": 0,
+          "delta": -10
+        },
+        {
+          "opcode": "vcmp.lt.s32.totalorder",
+          "before": 5,
+          "after": 0,
+          "delta": -5
+        },
+        {
+          "opcode": "vset.pattern.permute.xlu0",
+          "before": 4,
+          "after": 0,
+          "delta": -4
+        },
+        {
+          "opcode": "vset.pattern.permute.xlu1",
+          "before": 4,
+          "after": 0,
+          "delta": -4
+        },
+        {
+          "opcode": "vunpack.c.0.s8",
+          "before": 4,
+          "after": 0,
+          "delta": -4
+        },
+        {
+          "opcode": "vunpack.c.l.s4",
+          "before": 4,
+          "after": 0,
+          "delta": -4
+        },
+        {
+          "opcode": "vshrl.u32",
+          "before": 5,
+          "after": 2,
+          "delta": -3
+        },
+        {
+          "opcode": "vand.u32",
+          "before": 4,
+          "after": 2,
+          "delta": -2
+        }
+      ],
+      "schedule_context": [
+        {
+          "status": "unavailable",
+          "floor": null,
+          "floor_tracks": null,
+          "in_loop_bundles": 12308,
+          "headroom": null,
+          "spill_allocation_bytes": 13803520
+        },
+        {
+          "status": "unavailable",
+          "floor": null,
+          "floor_tracks": null,
+          "in_loop_bundles": 8946,
+          "headroom": null,
+          "spill_allocation_bytes": 12443648
+        }
+      ],
+      "gap_deltas": {
+        "exposed_dma_waits": {
+          "before": null,
+          "after": null,
+          "delta": null
+        },
+        "xlu_compute_share_pct": {
+          "before": 12.523364485981308,
+          "after": 5.49769139911951,
+          "delta": -7.025673086861797
+        },
+        "pack_op_share_pct": {
+          "before": 7.695354495558196,
+          "after": 1.946149167910654,
+          "delta": -5.749205327647543
+        },
+        "innermost_ops_per_bundle": {
+          "before": 5.7258208350222946,
+          "after": 6.040008915635796,
+          "delta": 0.31418808061350134
+        }
+      },
+      "trace": "packed_96h:packed_96h",
+      "candidate_name": null,
+      "candidate_folder": null,
+      "call_site": "pallas_kernels.kernels.flex_attention:_flex_attention_fwd_pallas -> kernel [Mosaic:flex_attention_fwd]"
+    }
+  ],
+  "banner": null,
+  "changes": [
+    {
+      "field": "params.row_state_lanes",
+      "axis": "Implementation",
+      "source": "/home/wqh/projects/PallasKernels/out/flex-489-latest/idea-1/packed/axes.json: Replicate online softmax row state across lanes; kernel, shape, tiling, and prebuilt packed schedule are unchanged.",
+      "before": false,
+      "after": true
+    }
+  ],
+  "dumps": {
+    "baseline": "/home/wqh/projects/PallasKernels/out/flex-489-latest/idea-1/packed/control/dump",
+    "candidate": "/home/wqh/projects/PallasKernels/out/flex-489-latest/idea-1/packed/row-lanes/dump"
+  },
+  "declaration": "/home/wqh/projects/PallasKernels/out/flex-489-latest/idea-1/packed/axes.json",
+  "workload_evidence": "B1/H96/S8192/D128 BF16 causal, v6e:1x1, tile 512/2048/1024; historical 2151855 packed fixture. Both AOT inputs use the ABI of the same prebuilt schedule; its concrete contents are saved separately in schedule.npz.",
+  "selected_pair": null,
+  "scope_totals": {
+    "baseline": {
+      "units": 6,
+      "bundles": null,
+      "spills": null,
+      "loop_spills": null,
+      "vmem": null
+    },
+    "candidate": {
+      "units": 6,
+      "bundles": null,
+      "spills": null,
+      "loop_spills": null,
+      "vmem": null
+    }
+  }
+}

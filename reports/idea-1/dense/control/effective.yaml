@@ -1,0 +1,35 @@
+{
+  "name": "flex_attention_8k",
+  "kernel": "flex_attention",
+  "shape": {
+    "batch": 1,
+    "num_heads": 96,
+    "q_seq_len": 8192,
+    "kv_seq_len": 8192,
+    "head_dim": 128
+  },
+  "dtype": "bfloat16",
+  "seed": 0,
+  "tiling": {
+    "block_b": 1,
+    "block_q": 512,
+    "block_k_major": 2048,
+    "block_k": 1024
+  },
+  "devices": {
+    "num_devices": 1,
+    "topology": "v6e:1x1"
+  },
+  "params": {
+    "causal": true,
+    "sm_scale": null,
+    "contiguous_segments": false,
+    "return_lse": false,
+    "debug": false,
+    "interpret_mode": false
+  },
+  "tolerance": {
+    "atol": 0.01,
+    "rtol": 0.01
+  }
+}

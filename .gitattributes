@@ -1,0 +1,3 @@
+* text=auto eol=lf
+*.html -text
+*.final_bundles.txt -text whitespace=-blank-at-eol

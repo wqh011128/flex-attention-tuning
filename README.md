@@ -1,6 +1,6 @@
 # 根据 LLOscope 调优 FlexAttention fwd
 
-在 Typora 打开本页，在浏览器打开链接指向的 HTML。报告随仓库一起保存，查看时不需要安装 LLOscope。
+本仓库是调优笔记的唯一维护版本；Typora 笔记目录里的旧副本不再同步。可以用 Typora 打开仓库里的本页，在浏览器打开随仓库保存的 HTML；查看报告不需要安装 LLOscope。
 
 **新增实验：** 在 `reports/` 下为每轮实验建一个目录，存放 Scan、Diff 和对应的结果 JSON；配置放入 `configs/`。在本页记录改动、对照和真机结果，用相对链接指向报告。笔记和产物一起提交；重测另存一版，不覆盖旧结论引用的报告。完整 dump 不入库，只摘录笔记实际引用的证据。
 
@@ -46,13 +46,15 @@ Dense 和 packed 共用 `QKᵀ → online softmax → PV`，不生成完整的 8
 
 ### 本轮真机复测
 
-SkyPilot **#163**（`shared-v6e`）于 2026-12-03 提交。历史 baseline 用 `2151855` 的原 runner，在同一任务内再测第 3、4 节。TPU 尚未分配，以下各列按 `B=1 / 2 / 4` 填写。
+SkyPilot **#163** 于 2026-12-03 在 TPU v6e-1 上完成，JAX/JAXLIB `0.8.1`，libtpu `0.0.30`。历史 baseline 使用 `2151855` 的原 runner；每组预热 3 次，取 10 次同步采样的均值。各列按 `B=1 / 2 / 4` 排列。见 [原始采样](results/job-163/baseline/baseline.json)、[运行环境](results/job-163/environment.txt) 和 [源码版本及哈希](results/job-163/provenance.txt)。
 
 | 工况 | 实测均值 ms | 相对历史差异 | Useful MFU | Issued MFU |
 | --- | --- | --- | --- | --- |
-| Dense | 待测 | 待测 | 待测 | 待测 |
-| Single-sequence | 待测 | 待测 | 待测 | 待测 |
-| Packed | 待测 | 待测 | 待测 | 待测 |
+| Dense | 14.387 / 28.585 / 56.974 | +1.47% / +1.44% / +1.60% | 12.49% / 12.57% / 12.61% | 14.05% / 14.14% / 14.19% |
+| Single-sequence | 14.397 / 28.585 / 56.944 | +1.47% / +1.46% / +1.52% | 12.48% / 12.57% / 12.62% | 14.04% / 14.14% / 14.20% |
+| Packed | 6.055 / 11.905 / 23.609 | +0.57% / +0.61% / +0.59% | 2.01% / 2.05% / 2.06% | 11.13% / 11.32% / 11.41% |
+
+三种工况共 9 组，复测比历史均值慢 **0.57%～1.60%**。
 
 ### 怎么读前向 MFU
 
@@ -93,37 +95,23 @@ SkyPilot **#163**（`shared-v6e`）于 2026-12-03 提交。历史 baseline 用 `
 | Dense | [原布局](reports/idea-1/dense/control/scan.html) | [行布局](reports/idea-1/dense/row-lanes/scan.html) | [Dense Diff](reports/idea-1/dense/diff.html) |
 | Packed（历史 16 段） | [原布局](reports/idea-1/packed/control/scan.html) | [行布局](reports/idea-1/packed/row-lanes/scan.html) | [Packed Diff](reports/idea-1/packed/diff.html) |
 
-**Dense 读数：** `flex_attention_fwd.1` 匹配成功。静态 bundles **11,602 → 8,336**，VALU 槽 **33,325 → 22,314**，VMEM spill/fill 槽合计 **15,074 → 10,910**，scoped VMEM **+164 KiB**。主核 `vrot.slane` **7,280 → 0**，`vcombine.low/high` **4,376 → 0**；这支持继续验证行状态布局，但还没有真机收益数据。
+**Dense 读数：** `flex_attention_fwd.1` 匹配成功。静态 bundles **11,602 → 8,336**，VALU 槽 **33,325 → 22,314**，VMEM spill/fill 槽合计 **15,074 → 10,910**，scoped VMEM **+164 KiB**。主核 `vrot.slane` **7,280 → 0**，`vcombine.low/high` **4,376 → 0**。
 
 **Packed 读数：** 原版和候选共用历史 16 段生成的 [schedule](reports/idea-1/packed/schedule.npz)，主核匹配成功。静态 bundles **12,385 → 9,023**，VALU 槽 **36,447 → 25,224**，VMEM spill/fill 槽合计 **17,680 → 13,300**，scoped VMEM **+156 KiB**。主核 `vrot.slane` **7,280 → 0**，`vcombine.low/high` **4,376 → 0**。
 
-### 本轮真机实测（#163，待分配 TPU）
+### 本轮真机实测（#163）
 
 沿用第 1 节的 96-head 输入和 `512 / 2048 / 1024`。在同一台 TPU 上重跑原布局与 `row_state_lanes`，只改行状态布局。各列按 `B=1 / 2 / 4` 填写。
 
 | 工况 | 数值正确性 | 延迟 ms（原版 → 改动后） | Useful MFU（原版 → 改动后） | Issued MFU（原版 → 改动后） |
 | --- | --- | --- | --- | --- |
-| Dense | 未测 | 未测 | 未测 | 未测 |
-| Packed（历史 16 段） | 未测 | 未测 | 未测 | 未测 |
+| Dense | 通过；最大绝对误差 0 | 14.391 / 28.563 / 56.930 → 9.416 / 18.657 / 37.110 | 12.49% / 12.58% / 12.62% → 19.08% / 19.26% / 19.37% | 14.04% / 14.15% / 14.20% → 21.47% / 21.67% / 21.79% |
+| Packed（历史 16 段） | 通过；最大绝对误差 0 | 6.025 / 11.875 / 23.569 → 4.360 / 8.559 / 16.957 | 2.02% / 2.05% / 2.07% → 2.80% / 2.85% / 2.87% | 11.18% / 11.35% / 11.43% → 15.45% / 15.74% / 15.89% |
 
-## 4. 尝试二：增大 KV 计算子块
+**结论：** Dense 三个 batch 均约 **1.53×**，Packed 为 **1.38～1.39×**。同工况的 Issued FLOPs 不变，收益体现在延迟下降。Packed 的有效 FLOPs 仍约占 Issued FLOPs 的 18%。见 [Dense B=1 采样](results/job-163/experiments/row-layout-dense-b1.json) 和 [Packed B=1 采样](results/job-163/experiments/row-layout-packed-b1.json)。
 
-**原来的做法：** 这组独立实验固定 `Q256 / KV-major512`；[K128 对照配置](configs/flex_attention_8k_k128.yaml) 把一个 KV 窗口分成四个计算子块，每个非空子块更新一次 `m/l/acc`。
+## 4. 下一轮：查 Packed 的无效计算
 
-**改动：** [K256 候选配置](configs/flex_attention_8k_k256.yaml) 只将 `block_k` 改为 `256`，满窗由四次状态更新变为两次。两边都是 96 heads，且均使用原行布局。
-
-| 工况 | 原版 Scan | 改动后 Scan | Diff |
-| --- | --- | --- | --- |
-| Dense | [K128](reports/idea-2/dense/k128/scan.html) | [K256](reports/idea-2/dense/k256/scan.html) | [K128 → K256 Diff](reports/idea-2/dense/diff.html) |
-
-**Dense 读数：** 主核匹配成功。静态 bundles **7,265 → 4,354**，VALU 槽 **15,703 → 9,217**，循环内 VMEM spill/fill 槽合计 **1,448 → 1,198**，scoped VMEM **+144 KiB**。这是不同 compute tile 的静态指令体差异，不是 #489 基线的加速比。
-
-### 本轮真机实测（#163，待分配 TPU）
-
-沿用第 1 节的 dense 输入和计时方法。对照 tile 为 `256 / 512 / 128`，候选为 `256 / 512 / 256`。这组只验证计算子块大小的影响，不拿 `128 → 256` 的结果和历史 `512 / 2048 / 1024` 算加速比。各列按 `B=1 / 2 / 4` 填写。
-
-| 工况 | 数值正确性 | 延迟 ms（K128 → K256） | Useful MFU（K128 → K256） | Issued MFU（K128 → K256） |
-| --- | --- | --- | --- | --- |
-| Dense | 未测 | 未测 | 未测 | 未测 |
-
-**实测问题：** 少做状态更新能否抵过更大的计算子块？
+1. **把尝试一作为后续实验对照。** 固定 `row_state_lanes=true` 和 `512 / 2048 / 1024`。历史 #489 结果继续保留作参照；在扩大 shape、segment 分布和数值回归覆盖前，先不把行布局设为默认。
+2. **先查现有 schedule，不改 tile。** 历史 16 段 Packed 在 `B=1` 有 **24 个 Partial、0 个 Full**；尝试一前后数量相同，Useful/Issued 仍是 **18.09%**。按 Q 块和 KV 子块列出有效 Q–K 对数量，标出最浪费的块，再用 LLOscope 对照对应的 Partial 路径。目标是找到能少发整块计算、又不丢有效 token 对的改动。
+3. **找到候选后只改一项。** Packed 用原 16 段输入，Dense 做同机回归；跟踪延迟、输出误差、Issued FLOPs 和 schedule 构建开销。只有当证据指向 KV 计算粒度时，再以尝试一为对照，固定 Q tile、KV DMA 窗口与行布局，只改变 `block_k`，单独验证 Dense 和 Packed。

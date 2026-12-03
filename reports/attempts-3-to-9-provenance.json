@@ -447,6 +447,123 @@
       "source": "artifacts/lloscope_transposed_flow_ab_20261203/after/kernel.py",
       "sha256": "c91154eebc5a7c60ab131b316ceb3db940f0664d0a9f8e05f70fdc6d98dda0f2",
       "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-170/RESULTS.md",
+      "source": "artifacts/job_170/RESULTS.md",
+      "sha256": "794ddeff4f19f39a1099839e7d202ec4ae42c7b451652dab1c0ef4222c1dfafb",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-170/source_manifest.json",
+      "source": "artifacts/job_170/source_manifest.json",
+      "sha256": "9441652880d3687514c13352948a6eb0c669e30d66e9fb9656dd15f5d03e3776",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-170/verification.json",
+      "source": "artifacts/job_170/verification.json",
+      "sha256": "20d100c75b654e2948b6fc0351812a8d7d660cd6a7772729045078e28d161c53",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-170/transposed_flow_ab/summary.json",
+      "source": "artifacts/job_170/transposed_flow_ab/summary.json",
+      "sha256": "894dbe634dac3082c1de3a35ddaa1bbe127909c055fff38da454e11fa803da5e",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-170/transposed_flow_ab/status.json",
+      "source": "artifacts/job_170/transposed_flow_ab/status.json",
+      "sha256": "4ea2579d7d7a72cfec9d0f5eda12dc100eebed2f8b9b1370a180cdbf5392562c",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-170/transposed_flow_ab/round0_before/result.json",
+      "source": "artifacts/job_170/transposed_flow_ab/round0_before/result.json",
+      "sha256": "7cf8ffb8ed5c235d59d972daeeb79ea264832faf1a6606cf0e7173f809bec1c4",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-170/transposed_flow_ab/round0_before/device_timing.json",
+      "source": "artifacts/job_170/transposed_flow_ab/round0_before/device_timing.json",
+      "sha256": "b13c12a96797dbe8ba3394323df73bd14a788072e6b40e85456ef3550b35895b",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-170/transposed_flow_ab/round1_before/result.json",
+      "source": "artifacts/job_170/transposed_flow_ab/round1_before/result.json",
+      "sha256": "fec0d898d1144823bef8ca12f99837d82be5a22a0339a79e88fe8a266eff2999",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-170/transposed_flow_ab/round1_before/device_timing.json",
+      "source": "artifacts/job_170/transposed_flow_ab/round1_before/device_timing.json",
+      "sha256": "b34da4e4732075386f55e5eba8af8122ff829a52e3ca83cf643ab7f5cb428043",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-170/transposed_flow_ab/round2_before/result.json",
+      "source": "artifacts/job_170/transposed_flow_ab/round2_before/result.json",
+      "sha256": "f27c4652d69efc5b129b70c7e171eca594de83ce3c7f36029e94704e77cfce5a",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-170/transposed_flow_ab/round2_before/device_timing.json",
+      "source": "artifacts/job_170/transposed_flow_ab/round2_before/device_timing.json",
+      "sha256": "0282589641e4d2dfddfa4e880b43f336c103d5cc6bcd6518ab8fd8212d394fbb",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-170/transposed_flow_ab/round0_after/result.json",
+      "source": "artifacts/job_170/transposed_flow_ab/round0_after/result.json",
+      "sha256": "729c4349d31c5b8f3fa1493b3b2814cd671137ccb2f386ed94373e8b75d1d376",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-170/transposed_flow_ab/round0_after/device_timing.json",
+      "source": "artifacts/job_170/transposed_flow_ab/round0_after/device_timing.json",
+      "sha256": "db36f8d3431caa622c60899b258fc627d72c5c27f543ca93c025e3ac82e8fc39",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-170/transposed_flow_ab/round1_after/result.json",
+      "source": "artifacts/job_170/transposed_flow_ab/round1_after/result.json",
+      "sha256": "6011602f1ed7ac07a88df4a497040a5167e839bf3723d5ad2099bf209364d886",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-170/transposed_flow_ab/round1_after/device_timing.json",
+      "source": "artifacts/job_170/transposed_flow_ab/round1_after/device_timing.json",
+      "sha256": "f772c6bc22f768c16e8beec8b1bd06944562dc9755ee7717a929d64e7349b8b9",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-170/transposed_flow_ab/round2_after/result.json",
+      "source": "artifacts/job_170/transposed_flow_ab/round2_after/result.json",
+      "sha256": "3a7e65ddb0968d26d9af8dfe45cd4bc8ac13e264b0fb177e39cd42a43c65da27",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-170/transposed_flow_ab/round2_after/device_timing.json",
+      "source": "artifacts/job_170/transposed_flow_ab/round2_after/device_timing.json",
+      "sha256": "db40320e8b852fb713f35868f7648be9acd129b2509400137aaa00c73138e1f2",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "reports/idea-9/dense/tpu-job170/benchmark_transposed_flow_tpu.py",
+      "source": "artifacts/transposed_flow_tpu_upload_20261203_r2/experiments/benchmark_transposed_flow_tpu.py",
+      "sha256": "3271cddc35b9373268effac1f8d9dcce2a145bc77000ea856ad5d01609bd2d74",
+      "kind": "unchanged copy"
+    }
+  ],
+  "supplements": [
+    {
+      "date": "2026-12-03",
+      "job": 170,
+      "source_thread_id": "01a23a1b-f915-7c50-b9e4-9bbe026de358",
+      "source_thread_title": "核实 LLO timeline 配置 (4)",
+      "scope": "Existing completed TPU results added to attempt nine; no new TPU run in this chat"
     }
   ]
 }

@@ -9,5 +9,6 @@ results/job-79/** -text whitespace=cr-at-eol
 results/job-81/** -text whitespace=cr-at-eol
 results/job-88/** -text whitespace=cr-at-eol
 results/job-102/** -text whitespace=cr-at-eol
+results/job-170/** -text whitespace=cr-at-eol
 reports/idea-[7-9]/dense/*.diff whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
 reports/idea-3/dense/source/*.py whitespace=cr-at-eol,-blank-at-eof

@@ -1,0 +1,389 @@
+{
+  "time_source": "XPlane device_duration_ps; no event-duration fallback",
+  "scope": "Complete selected Pallas custom call, not sum of nested regions",
+  "xplane_files": [
+    "/models/skypilot-results/485a14c86c874aeda0adbebf14ab7c6d/transposed_flow_ab/round1_before/profile/plugins/profile/2026_12_03_07_11_03/t1v-n-acd2d4c6-w-0.xplane.pb"
+  ],
+  "selected_events": [
+    {
+      "file": "/models/skypilot-results/485a14c86c874aeda0adbebf14ab7c6d/transposed_flow_ab/round1_before/profile/plugins/profile/2026_12_03_07_11_03/t1v-n-acd2d4c6-w-0.xplane.pb",
+      "plane": "/device:TPU:0",
+      "line": "XLA Ops",
+      "name": "%rpa_q_subchunks_full_kv_probe.1 = bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} custom-call(bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %q_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %k_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %v_ref.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}}, frontend_attributes={kernel_metadata={}}",
+      "stats": {
+        "hlo_category": "custom-call",
+        "program_id": 149770524827620897,
+        "symbol_id": 11,
+        "flops": 0,
+        "model_flops": 0,
+        "bytes_accessed": 0,
+        "memory_access_breakdown": {
+          "bytes_length": 0
+        },
+        "source": "/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/rpa_q_subchunks_probe.py:164",
+        "source_stack": "/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/rpa_q_subchunks_probe.py:164:11\n/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/rpa_q_subchunks_probe.py:216:9\n/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/benchmark_transposed_flow_tpu.py:194:17\n/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/benchmark_transposed_flow_tpu.py:263:8\n/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/benchmark_transposed_flow_tpu.py:291:4\n",
+        "tf_op": "jit(rpa_q_subchunks_probe)/jit(_call)/rpa_q_subchunks_full_kv_probe/pallas_call:",
+        "device_offset_ps": 13763218750,
+        "device_duration_ps": 8981518750,
+        "Time Scale Multiplier": 1.0,
+        "estimated_flops": 240234627072,
+        "estimated_bytes_accessed": 19346227200
+      },
+      "event_duration_ps": 8987392757,
+      "aggregation": "offset_ps"
+    },
+    {
+      "file": "/models/skypilot-results/485a14c86c874aeda0adbebf14ab7c6d/transposed_flow_ab/round1_before/profile/plugins/profile/2026_12_03_07_11_03/t1v-n-acd2d4c6-w-0.xplane.pb",
+      "plane": "/device:TPU:0",
+      "line": "XLA Ops",
+      "name": "%rpa_q_subchunks_full_kv_probe.1 = bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} custom-call(bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %q_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %k_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %v_ref.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}}, frontend_attributes={kernel_metadata={}}",
+      "stats": {
+        "hlo_category": "custom-call",
+        "program_id": 149770524827620897,
+        "symbol_id": 11,
+        "flops": 0,
+        "model_flops": 0,
+        "bytes_accessed": 0,
+        "memory_access_breakdown": {
+          "bytes_length": 0
+        },
+        "source": "/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/rpa_q_subchunks_probe.py:164",
+        "source_stack": "/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/rpa_q_subchunks_probe.py:164:11\n/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/rpa_q_subchunks_probe.py:216:9\n/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/benchmark_transposed_flow_tpu.py:194:17\n/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/benchmark_transposed_flow_tpu.py:263:8\n/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/benchmark_transposed_flow_tpu.py:291:4\n",
+        "tf_op": "jit(rpa_q_subchunks_probe)/jit(_call)/rpa_q_subchunks_full_kv_probe/pallas_call:",
+        "device_offset_ps": 23089152500,
+        "device_duration_ps": 8977348750,
+        "Time Scale Multiplier": 1.0,
+        "estimated_flops": 240234627072,
+        "estimated_bytes_accessed": 19346227200
+      },
+      "event_duration_ps": 8983220030,
+      "aggregation": "offset_ps"
+    },
+    {
+      "file": "/models/skypilot-results/485a14c86c874aeda0adbebf14ab7c6d/transposed_flow_ab/round1_before/profile/plugins/profile/2026_12_03_07_11_03/t1v-n-acd2d4c6-w-0.xplane.pb",
+      "plane": "/device:TPU:0",
+      "line": "XLA Ops",
+      "name": "%rpa_q_subchunks_full_kv_probe.1 = bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} custom-call(bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %q_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %k_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %v_ref.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}}, frontend_attributes={kernel_metadata={}}",
+      "stats": {
+        "hlo_category": "custom-call",
+        "program_id": 149770524827620897,
+        "symbol_id": 11,
+        "flops": 0,
+        "model_flops": 0,
+        "bytes_accessed": 0,
+        "memory_access_breakdown": {
+          "bytes_length": 0
+        },
+        "source": "/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/rpa_q_subchunks_probe.py:164",
+        "source_stack": "/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/rpa_q_subchunks_probe.py:164:11\n/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/rpa_q_subchunks_probe.py:216:9\n/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/benchmark_transposed_flow_tpu.py:194:17\n/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/benchmark_transposed_flow_tpu.py:263:8\n/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/benchmark_transposed_flow_tpu.py:291:4\n",
+        "tf_op": "jit(rpa_q_subchunks_probe)/jit(_call)/rpa_q_subchunks_full_kv_probe/pallas_call:",
+        "device_offset_ps": 32288870000,
+        "device_duration_ps": 8971542500,
+        "Time Scale Multiplier": 1.0,
+        "estimated_flops": 240234627072,
+        "estimated_bytes_accessed": 19346227200
+      },
+      "event_duration_ps": 8977409904,
+      "aggregation": "offset_ps"
+    },
+    {
+      "file": "/models/skypilot-results/485a14c86c874aeda0adbebf14ab7c6d/transposed_flow_ab/round1_before/profile/plugins/profile/2026_12_03_07_11_03/t1v-n-acd2d4c6-w-0.xplane.pb",
+      "plane": "/device:TPU:0",
+      "line": "XLA Ops",
+      "name": "%rpa_q_subchunks_full_kv_probe.1 = bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} custom-call(bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %q_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %k_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %v_ref.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}}, frontend_attributes={kernel_metadata={}}",
+      "stats": {
+        "hlo_category": "custom-call",
+        "program_id": 149770524827620897,
+        "symbol_id": 11,
+        "flops": 0,
+        "model_flops": 0,
+        "bytes_accessed": 0,
+        "memory_access_breakdown": {
+          "bytes_length": 0
+        },
+        "source": "/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/rpa_q_subchunks_probe.py:164",
+        "source_stack": "/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/rpa_q_subchunks_probe.py:164:11\n/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/rpa_q_subchunks_probe.py:216:9\n/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/benchmark_transposed_flow_tpu.py:194:17\n/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/benchmark_transposed_flow_tpu.py:263:8\n/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/benchmark_transposed_flow_tpu.py:291:4\n",
+        "tf_op": "jit(rpa_q_subchunks_probe)/jit(_call)/rpa_q_subchunks_full_kv_probe/pallas_call:",
+        "device_offset_ps": 41523625000,
+        "device_duration_ps": 8980842500,
+        "Time Scale Multiplier": 1.0,
+        "estimated_flops": 240234627072,
+        "estimated_bytes_accessed": 19346227200
+      },
+      "event_duration_ps": 8986715908,
+      "aggregation": "offset_ps"
+    },
+    {
+      "file": "/models/skypilot-results/485a14c86c874aeda0adbebf14ab7c6d/transposed_flow_ab/round1_before/profile/plugins/profile/2026_12_03_07_11_03/t1v-n-acd2d4c6-w-0.xplane.pb",
+      "plane": "/device:TPU:0",
+      "line": "XLA Ops",
+      "name": "%rpa_q_subchunks_full_kv_probe.1 = bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} custom-call(bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %q_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %k_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %v_ref.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}}, frontend_attributes={kernel_metadata={}}",
+      "stats": {
+        "hlo_category": "custom-call",
+        "program_id": 149770524827620897,
+        "symbol_id": 11,
+        "flops": 0,
+        "model_flops": 0,
+        "bytes_accessed": 0,
+        "memory_access_breakdown": {
+          "bytes_length": 0
+        },
+        "source": "/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/rpa_q_subchunks_probe.py:164",
+        "source_stack": "/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/rpa_q_subchunks_probe.py:164:11\n/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/rpa_q_subchunks_probe.py:216:9\n/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/benchmark_transposed_flow_tpu.py:194:17\n/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/benchmark_transposed_flow_tpu.py:263:8\n/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/benchmark_transposed_flow_tpu.py:291:4\n",
+        "tf_op": "jit(rpa_q_subchunks_probe)/jit(_call)/rpa_q_subchunks_full_kv_probe/pallas_call:",
+        "device_offset_ps": 50739036250,
+        "device_duration_ps": 8977907500,
+        "Time Scale Multiplier": 1.0,
+        "estimated_flops": 240234627072,
+        "estimated_bytes_accessed": 19346227200
+      },
+      "event_duration_ps": 8983778910,
+      "aggregation": "offset_ps"
+    }
+  ],
+  "outer_events": [
+    {
+      "file": "/models/skypilot-results/485a14c86c874aeda0adbebf14ab7c6d/transposed_flow_ab/round1_before/profile/plugins/profile/2026_12_03_07_11_03/t1v-n-acd2d4c6-w-0.xplane.pb",
+      "plane": "/device:TPU:0",
+      "line": "XLA Modules",
+      "name": "jit_rpa_q_subchunks_probe(149770524827620897)",
+      "stats": {
+        "device_offset_ps": 13763195000,
+        "device_duration_ps": 8981543750,
+        "run_id": 39,
+        "replica_id": 0,
+        "queue_id": 0,
+        "core_type": 0,
+        "_ct": 12,
+        "_c": 8751860664288112542
+      },
+      "event_duration_ps": 8987417695,
+      "aggregation": "offset_ps"
+    },
+    {
+      "file": "/models/skypilot-results/485a14c86c874aeda0adbebf14ab7c6d/transposed_flow_ab/round1_before/profile/plugins/profile/2026_12_03_07_11_03/t1v-n-acd2d4c6-w-0.xplane.pb",
+      "plane": "/device:TPU:0",
+      "line": "XLA Modules",
+      "name": "jit_rpa_q_subchunks_probe(149770524827620897)",
+      "stats": {
+        "device_offset_ps": 23089128750,
+        "device_duration_ps": 8977372500,
+        "run_id": 40,
+        "replica_id": 0,
+        "queue_id": 0,
+        "core_type": 0,
+        "_ct": 12,
+        "_c": 2440414709115784296
+      },
+      "event_duration_ps": 8983243874,
+      "aggregation": "offset_ps"
+    },
+    {
+      "file": "/models/skypilot-results/485a14c86c874aeda0adbebf14ab7c6d/transposed_flow_ab/round1_before/profile/plugins/profile/2026_12_03_07_11_03/t1v-n-acd2d4c6-w-0.xplane.pb",
+      "plane": "/device:TPU:0",
+      "line": "XLA Modules",
+      "name": "jit_rpa_q_subchunks_probe(149770524827620897)",
+      "stats": {
+        "device_offset_ps": 32288847500,
+        "device_duration_ps": 8971566250,
+        "run_id": 41,
+        "replica_id": 0,
+        "queue_id": 0,
+        "core_type": 0,
+        "_ct": 12,
+        "_c": 2051610583913430443
+      },
+      "event_duration_ps": 8977433670,
+      "aggregation": "offset_ps"
+    },
+    {
+      "file": "/models/skypilot-results/485a14c86c874aeda0adbebf14ab7c6d/transposed_flow_ab/round1_before/profile/plugins/profile/2026_12_03_07_11_03/t1v-n-acd2d4c6-w-0.xplane.pb",
+      "plane": "/device:TPU:0",
+      "line": "XLA Modules",
+      "name": "jit_rpa_q_subchunks_probe(149770524827620897)",
+      "stats": {
+        "device_offset_ps": 41523601250,
+        "device_duration_ps": 8980866250,
+        "run_id": 42,
+        "replica_id": 0,
+        "queue_id": 0,
+        "core_type": 0,
+        "_ct": 12,
+        "_c": 6526764420703121170
+      },
+      "event_duration_ps": 8986739752,
+      "aggregation": "offset_ps"
+    },
+    {
+      "file": "/models/skypilot-results/485a14c86c874aeda0adbebf14ab7c6d/transposed_flow_ab/round1_before/profile/plugins/profile/2026_12_03_07_11_03/t1v-n-acd2d4c6-w-0.xplane.pb",
+      "plane": "/device:TPU:0",
+      "line": "XLA Modules",
+      "name": "jit_rpa_q_subchunks_probe(149770524827620897)",
+      "stats": {
+        "device_offset_ps": 50739012500,
+        "device_duration_ps": 8977932500,
+        "run_id": 43,
+        "replica_id": 0,
+        "queue_id": 0,
+        "core_type": 0,
+        "_ct": 12,
+        "_c": 7436966232738344245
+      },
+      "event_duration_ps": 8983803927,
+      "aggregation": "offset_ps"
+    },
+    {
+      "file": "/models/skypilot-results/485a14c86c874aeda0adbebf14ab7c6d/transposed_flow_ab/round1_before/profile/plugins/profile/2026_12_03_07_11_03/t1v-n-acd2d4c6-w-0.xplane.pb",
+      "plane": "/device:TPU:0",
+      "line": "XLA Ops",
+      "name": "%rpa_q_subchunks_full_kv_probe.1 = bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} custom-call(bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %q_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %k_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %v_ref.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}}, frontend_attributes={kernel_metadata={}}",
+      "stats": {
+        "hlo_category": "custom-call",
+        "program_id": 149770524827620897,
+        "symbol_id": 11,
+        "flops": 0,
+        "model_flops": 0,
+        "bytes_accessed": 0,
+        "memory_access_breakdown": {
+          "bytes_length": 0
+        },
+        "source": "/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/rpa_q_subchunks_probe.py:164",
+        "source_stack": "/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/rpa_q_subchunks_probe.py:164:11\n/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/rpa_q_subchunks_probe.py:216:9\n/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/benchmark_transposed_flow_tpu.py:194:17\n/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/benchmark_transposed_flow_tpu.py:263:8\n/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/benchmark_transposed_flow_tpu.py:291:4\n",
+        "tf_op": "jit(rpa_q_subchunks_probe)/jit(_call)/rpa_q_subchunks_full_kv_probe/pallas_call:",
+        "device_offset_ps": 13763218750,
+        "device_duration_ps": 8981518750,
+        "Time Scale Multiplier": 1.0,
+        "estimated_flops": 240234627072,
+        "estimated_bytes_accessed": 19346227200
+      },
+      "event_duration_ps": 8987392757,
+      "aggregation": "offset_ps"
+    },
+    {
+      "file": "/models/skypilot-results/485a14c86c874aeda0adbebf14ab7c6d/transposed_flow_ab/round1_before/profile/plugins/profile/2026_12_03_07_11_03/t1v-n-acd2d4c6-w-0.xplane.pb",
+      "plane": "/device:TPU:0",
+      "line": "XLA Ops",
+      "name": "%rpa_q_subchunks_full_kv_probe.1 = bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} custom-call(bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %q_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %k_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %v_ref.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}}, frontend_attributes={kernel_metadata={}}",
+      "stats": {
+        "hlo_category": "custom-call",
+        "program_id": 149770524827620897,
+        "symbol_id": 11,
+        "flops": 0,
+        "model_flops": 0,
+        "bytes_accessed": 0,
+        "memory_access_breakdown": {
+          "bytes_length": 0
+        },
+        "source": "/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/rpa_q_subchunks_probe.py:164",
+        "source_stack": "/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/rpa_q_subchunks_probe.py:164:11\n/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/rpa_q_subchunks_probe.py:216:9\n/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/benchmark_transposed_flow_tpu.py:194:17\n/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/benchmark_transposed_flow_tpu.py:263:8\n/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/benchmark_transposed_flow_tpu.py:291:4\n",
+        "tf_op": "jit(rpa_q_subchunks_probe)/jit(_call)/rpa_q_subchunks_full_kv_probe/pallas_call:",
+        "device_offset_ps": 23089152500,
+        "device_duration_ps": 8977348750,
+        "Time Scale Multiplier": 1.0,
+        "estimated_flops": 240234627072,
+        "estimated_bytes_accessed": 19346227200
+      },
+      "event_duration_ps": 8983220030,
+      "aggregation": "offset_ps"
+    },
+    {
+      "file": "/models/skypilot-results/485a14c86c874aeda0adbebf14ab7c6d/transposed_flow_ab/round1_before/profile/plugins/profile/2026_12_03_07_11_03/t1v-n-acd2d4c6-w-0.xplane.pb",
+      "plane": "/device:TPU:0",
+      "line": "XLA Ops",
+      "name": "%rpa_q_subchunks_full_kv_probe.1 = bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} custom-call(bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %q_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %k_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %v_ref.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}}, frontend_attributes={kernel_metadata={}}",
+      "stats": {
+        "hlo_category": "custom-call",
+        "program_id": 149770524827620897,
+        "symbol_id": 11,
+        "flops": 0,
+        "model_flops": 0,
+        "bytes_accessed": 0,
+        "memory_access_breakdown": {
+          "bytes_length": 0
+        },
+        "source": "/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/rpa_q_subchunks_probe.py:164",
+        "source_stack": "/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/rpa_q_subchunks_probe.py:164:11\n/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/rpa_q_subchunks_probe.py:216:9\n/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/benchmark_transposed_flow_tpu.py:194:17\n/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/benchmark_transposed_flow_tpu.py:263:8\n/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/benchmark_transposed_flow_tpu.py:291:4\n",
+        "tf_op": "jit(rpa_q_subchunks_probe)/jit(_call)/rpa_q_subchunks_full_kv_probe/pallas_call:",
+        "device_offset_ps": 32288870000,
+        "device_duration_ps": 8971542500,
+        "Time Scale Multiplier": 1.0,
+        "estimated_flops": 240234627072,
+        "estimated_bytes_accessed": 19346227200
+      },
+      "event_duration_ps": 8977409904,
+      "aggregation": "offset_ps"
+    },
+    {
+      "file": "/models/skypilot-results/485a14c86c874aeda0adbebf14ab7c6d/transposed_flow_ab/round1_before/profile/plugins/profile/2026_12_03_07_11_03/t1v-n-acd2d4c6-w-0.xplane.pb",
+      "plane": "/device:TPU:0",
+      "line": "XLA Ops",
+      "name": "%rpa_q_subchunks_full_kv_probe.1 = bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} custom-call(bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %q_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %k_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %v_ref.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}}, frontend_attributes={kernel_metadata={}}",
+      "stats": {
+        "hlo_category": "custom-call",
+        "program_id": 149770524827620897,
+        "symbol_id": 11,
+        "flops": 0,
+        "model_flops": 0,
+        "bytes_accessed": 0,
+        "memory_access_breakdown": {
+          "bytes_length": 0
+        },
+        "source": "/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/rpa_q_subchunks_probe.py:164",
+        "source_stack": "/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/rpa_q_subchunks_probe.py:164:11\n/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/rpa_q_subchunks_probe.py:216:9\n/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/benchmark_transposed_flow_tpu.py:194:17\n/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/benchmark_transposed_flow_tpu.py:263:8\n/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/benchmark_transposed_flow_tpu.py:291:4\n",
+        "tf_op": "jit(rpa_q_subchunks_probe)/jit(_call)/rpa_q_subchunks_full_kv_probe/pallas_call:",
+        "device_offset_ps": 41523625000,
+        "device_duration_ps": 8980842500,
+        "Time Scale Multiplier": 1.0,
+        "estimated_flops": 240234627072,
+        "estimated_bytes_accessed": 19346227200
+      },
+      "event_duration_ps": 8986715908,
+      "aggregation": "offset_ps"
+    },
+    {
+      "file": "/models/skypilot-results/485a14c86c874aeda0adbebf14ab7c6d/transposed_flow_ab/round1_before/profile/plugins/profile/2026_12_03_07_11_03/t1v-n-acd2d4c6-w-0.xplane.pb",
+      "plane": "/device:TPU:0",
+      "line": "XLA Ops",
+      "name": "%rpa_q_subchunks_full_kv_probe.1 = bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} custom-call(bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %q_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %k_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %v_ref.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}}, frontend_attributes={kernel_metadata={}}",
+      "stats": {
+        "hlo_category": "custom-call",
+        "program_id": 149770524827620897,
+        "symbol_id": 11,
+        "flops": 0,
+        "model_flops": 0,
+        "bytes_accessed": 0,
+        "memory_access_breakdown": {
+          "bytes_length": 0
+        },
+        "source": "/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/rpa_q_subchunks_probe.py:164",
+        "source_stack": "/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/rpa_q_subchunks_probe.py:164:11\n/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/rpa_q_subchunks_probe.py:216:9\n/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/benchmark_transposed_flow_tpu.py:194:17\n/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/benchmark_transposed_flow_tpu.py:263:8\n/home/gcpuser/sky_job_runs/485a14c86c874aeda0adbebf14ab7c6d/experiments/benchmark_transposed_flow_tpu.py:291:4\n",
+        "tf_op": "jit(rpa_q_subchunks_probe)/jit(_call)/rpa_q_subchunks_full_kv_probe/pallas_call:",
+        "device_offset_ps": 50739036250,
+        "device_duration_ps": 8977907500,
+        "Time Scale Multiplier": 1.0,
+        "estimated_flops": 240234627072,
+        "estimated_bytes_accessed": 19346227200
+      },
+      "event_duration_ps": 8983778910,
+      "aggregation": "offset_ps"
+    }
+  ],
+  "status": "pass",
+  "device": {
+    "samples_ms": [
+      8.98151875,
+      8.97734875,
+      8.9715425,
+      8.9808425,
+      8.9779075
+    ],
+    "count": 5,
+    "median_ms": 8.9779075,
+    "mean_ms": 8.977832,
+    "min_ms": 8.9715425,
+    "max_ms": 8.98151875,
+    "std_ms": 0.003534183834352489,
+    "p5_ms": 8.97270375,
+    "p95_ms": 8.9813835
+  }
+}

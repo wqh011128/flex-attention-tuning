@@ -1,0 +1,107 @@
+{
+  "status": "verified",
+  "summary_status": "complete",
+  "worker_count": 6,
+  "rows": [
+    {
+      "round": 0,
+      "variant": "before",
+      "source_sha256": "8e6bffcb41d2bfaa97a4faa08c9e6168b183fd64ef6ac312fc0968d82797b676",
+      "device_samples": 5,
+      "device_median_ms": 8.977855,
+      "llo_file": "transposed_flow_ab\\round0_before\\jf\\1796281392290358359-rpa_q_subchunks_full_kv_probe.1-01-final_bundles.txt",
+      "llo_sha256": "fc3198fbbe4ea3f60f772ea87334735fbb8b6ebb243058c169aa098478bfcfdb",
+      "vmatmul": 256,
+      "mrf_pop": 1024
+    },
+    {
+      "round": 0,
+      "variant": "after",
+      "source_sha256": "c91154eebc5a7c60ab131b316ceb3db940f0664d0a9f8e05f70fdc6d98dda0f2",
+      "device_samples": 5,
+      "device_median_ms": 8.811065,
+      "llo_file": "transposed_flow_ab\\round0_after\\jf\\1796281603988569243-rpa_q_subchunks_transposed_flow_probe.1-01-final_bundles.txt",
+      "llo_sha256": "8a60efd2dc1299fabdb0de8228afcddfdd497392da81cb4145746bb2f0e03653",
+      "vmatmul": 192,
+      "mrf_pop": 768
+    },
+    {
+      "round": 1,
+      "variant": "after",
+      "source_sha256": "c91154eebc5a7c60ab131b316ceb3db940f0664d0a9f8e05f70fdc6d98dda0f2",
+      "device_samples": 5,
+      "device_median_ms": 8.8139775,
+      "llo_file": "transposed_flow_ab\\round1_after\\jf\\1796281741995459691-rpa_q_subchunks_transposed_flow_probe.1-01-final_bundles.txt",
+      "llo_sha256": "8a60efd2dc1299fabdb0de8228afcddfdd497392da81cb4145746bb2f0e03653",
+      "vmatmul": 192,
+      "mrf_pop": 768
+    },
+    {
+      "round": 1,
+      "variant": "before",
+      "source_sha256": "8e6bffcb41d2bfaa97a4faa08c9e6168b183fd64ef6ac312fc0968d82797b676",
+      "device_samples": 5,
+      "device_median_ms": 8.9779075,
+      "llo_file": "transposed_flow_ab\\round1_before\\jf\\1796281855827357173-rpa_q_subchunks_full_kv_probe.1-01-final_bundles.txt",
+      "llo_sha256": "fc3198fbbe4ea3f60f772ea87334735fbb8b6ebb243058c169aa098478bfcfdb",
+      "vmatmul": 256,
+      "mrf_pop": 1024
+    },
+    {
+      "round": 2,
+      "variant": "before",
+      "source_sha256": "8e6bffcb41d2bfaa97a4faa08c9e6168b183fd64ef6ac312fc0968d82797b676",
+      "device_samples": 5,
+      "device_median_ms": 8.975625,
+      "llo_file": "transposed_flow_ab\\round2_before\\jf\\1796281970737304251-rpa_q_subchunks_full_kv_probe.1-01-final_bundles.txt",
+      "llo_sha256": "fc3198fbbe4ea3f60f772ea87334735fbb8b6ebb243058c169aa098478bfcfdb",
+      "vmatmul": 256,
+      "mrf_pop": 1024
+    },
+    {
+      "round": 2,
+      "variant": "after",
+      "source_sha256": "c91154eebc5a7c60ab131b316ceb3db940f0664d0a9f8e05f70fdc6d98dda0f2",
+      "device_samples": 5,
+      "device_median_ms": 8.81794875,
+      "llo_file": "transposed_flow_ab\\round2_after\\jf\\1796282084671383221-rpa_q_subchunks_transposed_flow_probe.1-01-final_bundles.txt",
+      "llo_sha256": "8a60efd2dc1299fabdb0de8228afcddfdd497392da81cb4145746bb2f0e03653",
+      "vmatmul": 192,
+      "mrf_pop": 768
+    }
+  ],
+  "scope": "Worker hashes, complete device event counts, host sample counts, and runtime-compiled matrix instruction counts",
+  "raw_xplane_files": [
+    {
+      "path": "transposed_flow_ab/round0_after/profile/plugins/profile/2026_12_03_07_07_13/t1v-n-acd2d4c6-w-0.xplane.pb",
+      "size": 20085554,
+      "sha256": "930ccaddffdfe7d0556f17c6943218c4baaa12901b2aa2a4718198d862fe5c42"
+    },
+    {
+      "path": "transposed_flow_ab/round0_before/profile/plugins/profile/2026_12_03_07_03_58/t1v-n-acd2d4c6-w-0.xplane.pb",
+      "size": 20171274,
+      "sha256": "8db755f58b6cc7519381190b70032bc1e423bdc6f5530978a1abeb1bf7cc2927"
+    },
+    {
+      "path": "transposed_flow_ab/round1_after/profile/plugins/profile/2026_12_03_07_09_09/t1v-n-acd2d4c6-w-0.xplane.pb",
+      "size": 13982385,
+      "sha256": "4782605ac7328fbf2397631fe0d17ddcfe4193b8be73bc41c48ff83fdfef2168"
+    },
+    {
+      "path": "transposed_flow_ab/round1_before/profile/plugins/profile/2026_12_03_07_11_03/t1v-n-acd2d4c6-w-0.xplane.pb",
+      "size": 14068088,
+      "sha256": "afd4f4b9cb23f9fb9653e2ac6f0b61861aa796b67e4b023f0e9cfc20f1dc22e0"
+    },
+    {
+      "path": "transposed_flow_ab/round2_after/profile/plugins/profile/2026_12_03_07_14_53/t1v-n-acd2d4c6-w-0.xplane.pb",
+      "size": 13982392,
+      "sha256": "4710a119ff4fcf99ee2b2a979a802028a878abafa343c1501ae12b2fb6826543"
+    },
+    {
+      "path": "transposed_flow_ab/round2_before/profile/plugins/profile/2026_12_03_07_12_58/t1v-n-acd2d4c6-w-0.xplane.pb",
+      "size": 14068135,
+      "sha256": "0dcc1f76a9f2251b8c4fcd79c45d33d83e888353ac47a3dd2900fc1be85c3688"
+    }
+  ],
+  "raw_profile_size_check": "All six local profiles match final remote listing sizes"
+}

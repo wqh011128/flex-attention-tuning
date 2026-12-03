@@ -140,7 +140,7 @@ SkyPilot **#163** 于 2026-12-03 在 TPU v6e-1 上完成，JAX/JAXLIB `0.8.1`，
 | 两组 Q 子块 | 不拆 Q 的 Q-parallel；二者均为完整 KV 驻留和局部循环状态 | job79，B1；四项组合另有 job102 B1/2/4 |
 | scale 先乘 | 原四项综合候选，仅三行 base-2 改写 | 已有静态 A/B；本地未取得 job171 完成结果 |
 | 首轮特异化 | 完整转置数据流版，即下文 PV 转置 plus | 已有静态 A/B、CPU 解释执行；本地未取得 job169 完成结果 |
-| PV 转置 plus | 原四项综合候选 | 已有静态 A/B、CPU 解释执行；本地未取得 job170 完成结果 |
+| PV 转置 plus | 原四项综合候选 | 静态 A/B、CPU 解释执行及 job170 三轮 B1 真机对照完成；device 耗时降低 1.82% |
 
 最后三项不是依次叠加的实验链：scale 先乘和 PV 转置 plus 分别从原综合候选出发；首轮特异化叠加在 PV 转置 plus 上。本次只整理本地已有结果，作业状态来自落盘快照，不代表实时队列。
 
@@ -331,9 +331,26 @@ XLU 槽 **756 → 772（+2.12%）**，出现 `vxpose` 和新的 TRF 取回指令
 
 CPU `interpret=True`、`[1,2,2048,128]` 的两版完整输出比较通过：输入幅值 0.02 / 1.0 时，O 最大绝对差分别为 `1.90735e-6 / 1.22070e-4`，LSE 为 `4.76837e-7 / 9.53674e-7`。这是候选间 CPU 一致性检查。见 [检查 JSON](reports/idea-9/dense/cpu_correctness.json)。
 
-本地未取得 [job170](results/job-170/status-snapshot.json) 完成真机结果；已有 benchmark 脚本不作为执行完成证据。历史 job122 的 PV-only 实验不是本版全程转置，未移用其耗时、正确性或收益。
+### 真机补测（job170，2026-12-03）
 
-**结论：** 已确认完整转置数据流减少静态矩阵发射、结果取回及 spill 指令点，同时增加部分 XLU / pack 开销。整体时延与 MFU 尚待该版本真机结果验证。详见 [静态汇总 JSON](reports/idea-9/dense/summary.json)。
+补入“核实 LLO timeline 配置 (4)”的最终结果：同一张 TPU v6e，JAX/JAXLIB `0.12.1`、libtpu `0.0.53.2`，固定 BF16 `[1,96,8192,128]`、causal、Q512 拆 Q256+Q256、inner K1024、完整 KV8192，输出 O。两侧源码 SHA256 与上面的静态 A/B 一致，见 [源码清单](results/job-170/source_manifest.json)。
+
+三轮顺序为原版→新版、新版→原版、原版→新版，每个 case 独立进程，5 次预热、20 次 host 同步采样、5 次轻量 profile。下表 device 中位数取每版合并后的 **15 个完整 custom-call 样本**；host 中位数取每版 60 个同步样本。device 耗时仅使用 XPlane 的 `device_duration_ps`，不累加嵌套事件，本次未开启重度内部 bundle tracing。
+
+| 指标 | 原综合候选 | PV 转置 plus |
+| --- | ---: | ---: |
+| 完整 kernel device 中位 ms | 8.977855 | **8.814055** |
+| host 同步中位 ms | 9.219250 | **9.036645** |
+| Issued MFU（device，918 TFLOP/s） | 22.512739% | **22.931115%** |
+| Useful MFU（device，918 TFLOP/s） | 20.013767% | **20.385701%** |
+
+三轮 device 中位数分别为 **8.977855 → 8.811065 ms**、**8.9779075 → 8.8139775 ms**、**8.975625 → 8.81794875 ms**，每轮均为新版更快。合并样本的 device 耗时降低 **1.824489%**，加速比 **1.018584×**；MFU 相对提高 **1.858395%**，Issued MFU 增加 **0.418376 个百分点**。
+
+**真机正确性：** 两版均对独立 FP32 JAX attention reference 做完整输出比较，覆盖 `[1,2,2048,128]` 和生产 `[1,96,8192,128]`，输入幅值分别为 0.02 / 1.0。全部输出 finite，均通过 `atol=rtol=0.01`、cosine≥0.9999。生产形状两版最大绝对误差在幅值 0.02 时均为 **0.0001388043**，幅值 1.0 时均为 **0.0085272789**；本轮未输出 LSE，未做 TPU LSE 验证。
+
+六次真机执行的源码身份、采样数和生产 LLO 已核对：原版/新版的 `vmatmul` 分别为 **256 / 192**，MRF pop 为 **1024 / 768**，与此前静态分析一致。详见 [完整实测报告](results/job-170/RESULTS.md)、[原始汇总及采样](results/job-170/transposed_flow_ab/summary.json)、[六次执行完成记录](results/job-170/transposed_flow_ab/status.json)、[真机 LLO 与原始 profile 哈希核验](results/job-170/verification.json)。此前的[排队状态快照](results/job-170/status-snapshot.json) 作为历史记录保留。
+
+**结论：** 本配置已确认 **1.82% 的 device 耗时收益和 1.86% 的 MFU 相对提升**。静态 bundles 减少 9.04% 未同比转化为加速；循环内的转置、部分 XLU / pack 增加及更长的矩阵结果回收尾部仍存在。轻量 profile 未测得各引擎等待周期，不能将全部收益归因于某个 spill、TRF 或 MRF 指标。结论限于这个 B1 dense 配置，不外推 B2/B4、packed 或训练 step；本轮使用同任务重测的原综合候选作对照，未使用旧 job122 的 PV-only 结果。
 
 ## 13. LLOscope 读数与证据归档
 
@@ -343,6 +360,6 @@ CPU `interpret=True`、`[1,2,2048,128]` 的两版完整输出比较通过：输�
 - 这些 dump 的资源列为 `MATMUL/MATPUSH`，工具 Roofline 要求独立 `MXU` 列，故 Roofline 为 unavailable。没有从静态报告补造理论周期或 MFU。
 - 静态 bundles / opcode / resource slots 分别是代码清单和排程指标；它们不等于整次运行的动态指令数、硬件周期或忙碌率，不能按减少百分比直接推算真机加速。
 
-后续若取得 job169/170/171 的完成结果，应按源码哈希核对同一候选，另补同轮原版与改后时延、误差和 MFU，并保留本次静态记录的证据链接。
+job170 的完成结果已补入尝试九；后续若取得 job169/171 的完成结果，应按源码哈希核对同一候选，另补同轮原版与改后时延、误差和 MFU，并保留本次静态记录的证据链接。
 
 归档保留原始 Scan/Diff HTML、静态 JSON、配置和源码快照；完整 dump / XPlane 不入库。JSON/HTML 中的原始机器路径为历史 provenance 元数据；阅读入口使用上文的仓库相对链接。复制文件的 SHA256 和来源见 [归档清单](reports/attempts-3-to-9-provenance.json)。

@@ -115,3 +115,234 @@ SkyPilot **#163** 于 2026-12-03 在 TPU v6e-1 上完成，JAX/JAXLIB `0.8.1`，
 1. **把尝试一作为后续实验对照。** 固定 `row_state_lanes=true` 和 `512 / 2048 / 1024`。历史 #489 结果继续保留作参照；在扩大 shape、segment 分布和数值回归覆盖前，先不把行布局设为默认。
 2. **先查现有 schedule，不改 tile。** 历史 16 段 Packed 在 `B=1` 有 **24 个 Partial、0 个 Full**；尝试一前后数量相同，Useful/Issued 仍是 **18.09%**。按 Q 块和 KV 子块列出有效 Q–K 对数量，标出最浪费的块，再用 LLOscope 对照对应的 Partial 路径。目标是找到能少发整块计算、又不丢有效 token 对的改动。
 3. **找到候选后只改一项。** Packed 用原 16 段输入，Dense 做同机回归；跟踪延迟、输出误差、Issued FLOPs 和 schedule 构建开销。只有当证据指向 KV 计算粒度时，再以尝试一为对照，固定 Q tile、KV DMA 窗口与行布局，只改变 `block_k`，单独验证 Dense 和 Packed。
+
+## 5. 尝试三至九：共同配置与对照关系
+
+| 项目 | 本组已有实验 |
+| --- | --- |
+| 硬件 | 一张共享 TPU v6e-1 |
+| 环境 | JAX / JAXLIB `0.12.1`，libtpu `0.0.53.2` |
+| 原始对照源码 | PR #480 合并提交 `5fc3de2ef9ec07fe0b76483964011fde8277d28d` |
+| 输入 | Q/K/V 为 BF16 `[B,96,8192,128]`，dense causal forward，无 segment / bias；seed=0，normal × BF16(0.02) |
+| 缩放与输出 | `sm_scale=1/sqrt(128)`；下面的主性能比较只输出 O |
+| 原版 tiling | Q512 / KV-major2048 / inner K1024 |
+| 综合候选 | Q512 拆成 Q256+Q256；完整 KV8192 驻留；inner K1024；grid `(B,96,16)` |
+| 计算量 | B1 useful matmul FLOPs：1,649,468,768,256；issued matmul FLOPs：1,855,425,871,872；B2/B4 线性放大 |
+| MFU | 对应口径的 matmul FLOPs ÷ 对应耗时 ÷ 918 TFLOP/s；不代表实测 MXU busy 比例 |
+
+第 1 节的 #163 使用 JAX `0.8.1` / libtpu `0.0.30`，源码和统计口径也不同。本组各项均使用各自同轮对照；不将其耗时直接接在 #163 后面计算累计收益。以下真机耗时使用已有记录的**中位数**，区别于第 1 节的均值；host 同步耗时和完整 kernel device 耗时分别列出。
+
+| 候选 | 实际对照 | 已有真机证据 |
+| --- | --- | --- |
+| Full-major 局部状态 | 原 PR480 同 tiling | job79，B1 |
+| 完整 KV 驻留 | 原 PR480，仅 `block_k_major: 2048→8192` | job88，B1 |
+| Q-parallel | 原 PR480；同时改变 KV 窗口和状态组织 | job79，B1，组合消融 |
+| 两组 Q 子块 | 不拆 Q 的 Q-parallel；二者均为完整 KV 驻留和局部循环状态 | job79，B1；四项组合另有 job102 B1/2/4 |
+| scale 先乘 | 原四项综合候选，仅三行 base-2 改写 | 已有静态 A/B；本地未取得 job171 完成结果 |
+| 首轮特异化 | 完整转置数据流版，即下文 PV 转置 plus | 已有静态 A/B、CPU 解释执行；本地未取得 job169 完成结果 |
+| PV 转置 plus | 原四项综合候选 | 已有静态 A/B、CPU 解释执行；本地未取得 job170 完成结果 |
+
+最后三项不是依次叠加的实验链：scale 先乘和 PV 转置 plus 分别从原综合候选出发；首轮特异化叠加在 PV 转置 plus 上。本次只整理本地已有结果，作业状态来自落盘快照，不代表实时队列。
+
+## 6. 尝试三：在 Full-major 内保留在线 softmax 状态
+
+**原来的做法：** 原版每个非 Empty 的 K1024 子块分别从 VMEM scratch 读取并写回 `m/l/acc`。一个全 Full 的 KV-major2048 含两个子块，中间存在可检查的状态持久化路径。
+
+**改动：** [Full-major 实现参考](reports/idea-3/dense/source/flex_full_major.py) 在一个 major 的所有子块均为 Full 时，用局部变量连续计算两个 K1024，major 结束后再保存状态；mixed major 回退原实现。保留原 worklist、Q512、KV-major2048、inner K1024 和矩阵工作量。
+
+| 工况 | 原版证据 | 改动后证据 | 对照说明 |
+| --- | --- | --- | --- |
+| Dense B1 | [baseline 原始采样](results/job-79/bench_flex_dense_b1_4dd9b94a71.json) | [Full-major 原始采样](results/job-79/bench_full_major_dense_b1_32bb70128e.json) | 同轮 job79；[状态访问模型](reports/idea-3/dense/state-model.json) |
+
+**编译与数据流读数：** 源码模型下，每 head 状态读写轮数由 72 降至 48，B1 减少约 1.143 GiB 的逻辑 VMEM load+store。该值不是 HBM DMA 节省，也不是实测动态 spill 流量。baseline 已有 DMA 双缓冲、软件流水及 MXU/vector 共发射；该候选不以“原版没有流水”为前提。当前未找到该项独立整理的 Scan/Diff HTML，因此保留原始采样与状态访问模型入口。
+
+### 已有真机实测（job79，B1）
+
+| 配置 | 正确性 | host 中位 ms（原版 → 改后） | Useful MFU（原版 → 改后） | Issued MFU（原版 → 改后） |
+| --- | --- | --- | --- | --- |
+| Q512 / major2048 / K1024 | 小规模完整参考及生产抽样参考通过 | 10.7282 → 10.2134 | 16.7485% → 17.5926% | 18.8398% → 19.7892% |
+| 负对照：major1024 / K1024 | 通过 | 11.2713 → 11.3059 | 15.9414% → 15.8926% | 17.9319% → 17.8770% |
+
+同轮完整 kernel device 中位数为 **10.4876 → 9.9793 ms**，每版 5 次事件，见 [job81 后续解析](results/job-81/device_timing_compact.json)。
+
+**结论：** major 内有两个子块时，host 耗时约降低 **4.80%**；只有一个子块的负对照未见收益。该结果支持局部状态复用方向；它只覆盖 Full-major 快路径，不能等同于综合候选“整条 KV 循环都用 carry”的独立消融。B2/B4 和 packed 独立性能未在该记录中验证。
+
+## 7. 尝试四：把完整 8192 K/V 窗口驻留在 VMEM
+
+**原来的做法：** KV-major 为 2048，沿 Q worklist 移动时会重新访问此前的 K/V 区间。窗口变化检测虽能复用相邻相同窗口，仍有重复 HBM 读取。
+
+**改动：** job88 保持 kernel Python 不变，只将 `block_k_major` 从 2048 改为 8192 并重建 schedule；Q512、inner K1024 不变。扩大窗口也会改变 worklist 长度和 major 内展开结构，不能解释成纯带宽微基准。
+
+| 工况 | 原版 | 改动后 | 对照证据 |
+| --- | --- | --- | --- |
+| Dense B1 | KV-major2048 | KV-major8192 | [job88 原始汇总与检查](results/job-88/summary.json)、[配置](configs/idea-4-dense.json) |
+
+**搬运读数：** 主张量读取模型为 **3648 → 576 MiB/次调用**；5 次捕获窗口的 HBM→VMEM 请求字节与该模型仅差少量元数据残差。5 次捕获的 strided DMA 指令数 **49,920 → 16,320**。这是整个捕获窗口的硬件计数，不是逐调用独立计数，也不是全部 HBM 总线事务量。
+
+### 已有真机实测（job88，B1）
+
+| 计时边界 | 中位 ms（原版 → 改后） | Useful MFU（原版 → 改后） | Issued MFU（原版 → 改后） | 耗时降低 |
+| --- | --- | --- | --- | --- |
+| host 同步 | 10.474060 → 10.125965 | 17.1548% → 17.7446% | 19.2968% → 19.9602% | 3.3234% |
+| 完整 kernel device | 10.249915 → 9.907740 | 17.5300% → 18.1354% | 19.7188% → 20.3998% | 3.3383% |
+
+生产配置对 17 个 Q 行、全部 head 做独立参考检查并检查完整输出 finite；两版最大绝对误差均为 `1.6580336e-5`。另以 H2/S8192、输入幅值 1 检查全部 8192 行，最大绝对误差 `0.00725293`，通过 `atol=rtol=0.01`。
+
+**结论：** 单参数扩大 KV 窗口已有同轮实测支持，B1 device 耗时降低约 **3.34%**。该收益不能与其他轮次的收益直接相加。B2/B4 未测；本项没有独立 Scan/Diff HTML 对照。
+
+## 8. 尝试五：将 Q 块改为独立 parallel program
+
+**原来的做法：** baseline 沿 worklist 处理多个 Q/KV-major，head 轴 parallel，worklist 轴按原依赖顺序执行；Q 行状态需要跨 major 保持。
+
+**改动：** [Q-parallel 实现](reports/idea-5/dense/source/dense_q_parallel_probe.py) 使用 `(B,H,S/Q)` grid，三个轴均标记 parallel；每个 Q512 program 内遍历自己的 causal KV 前缀，用 `lax.fori_loop` 传递 FP32 `m/l/acc`，循环结束后归一化并写输出。K/V 的 BlockSpec 为整个 8192 窗口。
+
+| 工况 | 原版证据 | 改动后证据 | 对照说明 |
+| --- | --- | --- | --- |
+| Dense B1 | [baseline](results/job-79/bench_flex_dense_b1_4dd9b94a71.json) | [Q-parallel](results/job-79/bench_q_parallel_dense_b1_ae2bb0f72d.json) | 同轮 job79；KV 窗口、grid 和状态组织一起改变 |
+
+**编译与数据流读数：** QK 仍为 `[512,128]@[128,1024]`，PV 仍为 `[512,1024]@[1024,128]`；每 head 72 对 QK/PV，issued FLOPs 不变。完整 KV 窗口由 BlockSpec 确认；原 harness 的 `Kmajor=2048` 标签不是该实现的实际 DMA 窗口。未找到只改变 Q-parallel 标记、其余实现完全不变的独立性能对照，也未找到该项单独整理的 Scan/Diff HTML。
+
+### 已有真机实测（job79，B1）
+
+| 工况 | 正确性 | host 中位 ms（原版 → 改后） | Useful MFU（原版 → 改后） | Issued MFU（原版 → 改后） |
+| --- | --- | --- | --- | --- |
+| Dense B1 | 小规模完整参考及生产抽样参考通过 | 10.7282 → 10.0194 | 16.7485% → 17.9333% | 18.8398% → 20.1725% |
+
+同轮完整 kernel device 中位数为 **10.4876 → 9.7916 ms**，见 [设备事件解析](results/job-81/device_timing_compact.json)。
+
+**结论：** 这组调度、驻留和循环状态组合的 host 耗时约降低 **6.61%**。已有数据不能给出“单独 Q-parallel”的收益，不能用 job79 Q-parallel 减去 job88 KV 驻留推算它。该项只有 B1 生产性能。
+
+## 9. 尝试六：Q512 拆成两个 Q256，调整 QK/softmax/PV 顺序
+
+**原来的做法：** Q-parallel 版每次处理一个 Q512，顺序为该块的 QK、softmax、PV，使用一组在线状态。
+
+**改动：** [双 Q 子块实现](reports/idea-6/dense/source/rpa_q_subchunks_probe.py) 将 Q512 拆成两个独立 Q256，各有 `m/l/acc`，顺序为 `QK+softmax(0) → QK+softmax(1) → PV(0) → PV(1)`。两组共用父 Q512 的 rounded causal KV 前缀，保留完整 KV8192 驻留、Q-parallel 和末尾归一化输出。
+
+| 运算 | 不拆 Q | 双 Q 子块 |
+| --- | --- | --- |
+| QK | `[512,128]@[128,1024]` | 两次 `[256,128]@[128,1024]` |
+| PV | `[512,1024]@[1024,128]` | 两次 `[256,1024]@[1024,128]` |
+| 每 head QK/PV 对数 | 72 | 144，每对 M 减半 |
+
+**编译读数：** [job102 真实 Mosaic](reports/idea-6/dense/candidate/mosaic.mlir) 确认两组 Q256、K/V 各 `8192×128` BF16、六个 FP32 SSA loop carry、三个 parallel grid 轴及 `scratch_operands=0`。[匹配 FINAL LLO 的 spill 摘录](reports/idea-6/dense/candidate/evidence/spill-excerpt.txt) 仍存在 spill。源码排序和 loop carry 不能证明动态计算重叠或全部寄存器驻留。
+
+### 已有 Q 拆分对照（job79，B1）
+
+| 对照 → 候选 | host 中位 ms | Useful MFU | Issued MFU |
+| --- | --- | --- | --- |
+| Q-parallel、不拆 Q → 双 Q 子块 | 10.0194 → 9.2656 | 17.9333% → 19.3923% | 20.1725% → 21.8137% |
+
+同轮完整 kernel device 中位数 **9.7916 → 9.0415 ms**。见 [Q-parallel 采样](results/job-79/bench_q_parallel_dense_b1_ae2bb0f72d.json)、[双 Q 采样](results/job-79/bench_rpa_subchunks_dense_b1_c8ae646532.json) 和 [device 解析](results/job-81/device_timing_compact.json)。两者均通过小规模完整参考及生产抽样参考。
+
+**结论：** 在完整 KV 驻留、Q-parallel 和局部状态的基础上，Q 拆分与计算顺序调整这一组改动使 host 耗时约降低 **7.52%**。它同时改变 matmul M 和调用次数，无法把收益全部归为计算重叠。
+
+### 四项综合候选复测（job102，B1/2/4）
+
+四项指：完整 KV 驻留、Q-parallel、在线状态通过循环 carry 传递并在最后输出、Q 拆分与顺序调整。此处比较原 PR480 与已有四项组合，未把各项历史百分比相加。
+
+| B | 正确性 | host 中位 ms（原版 → 综合候选） | Useful MFU（原版 → 综合候选） | Issued MFU（原版 → 综合候选） | host 耗时降低 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 生产抽样参考通过 | 10.489255 → 9.204140 | 17.1300% → 19.5217% | 19.2689% → 21.9593% | 12.2517% |
+| 2 | 生产抽样参考通过 | 20.783769 → 18.211620 | 17.2905% → 19.7325% | 19.4494% → 22.1964% | 12.3758% |
+| 4 | 生产抽样参考通过 | 41.320484 → 36.156579 | 17.3939% → 19.8781% | 19.5657% → 22.3601% | 12.4972% |
+
+B1 完整 kernel device 中位数 **10.251204 → 8.981201 ms**，Useful MFU **17.5278% → 20.0063%**，Issued MFU **19.7163% → 22.5044%**，device 耗时降低 **12.3888%**。B2/B4 没有同轮 device 计时。
+
+每实现每 batch 独立进程，预热 3 次、10 次 host 同步采样；B1 另采每版 5 次完整 custom-call 的 `device_duration_ps`。小规模 `[1,2,2048,128]` 幅值 1 做完整 2048 行参考；生产规模仅检查 17 个 Q 行、全部 B/H，并检查全部输出 finite/shape/dtype。生产最大绝对误差均约 `1.6580336e-5`，cosine 均大于 0.99999998。
+
+| 工况 | 原版编译产物 | 综合候选编译产物 | 实测与说明 |
+| --- | --- | --- | --- |
+| Dense B1 | [Mosaic](reports/idea-6/dense/control/mosaic.mlir) | [Mosaic](reports/idea-6/dense/candidate/mosaic.mlir) | [原始 comparison.json](results/job-102/comparison.json) |
+| 综合候选后续静态检查 | — | [LLOscope HTML](reports/idea-6/dense/candidate/scan.html) | [静态计数审计](reports/idea-6/dense/metrics_audit.json)，非 job102 新真机计时 |
+
+**组合结论：** 四项组合相对该轮原版，B1/2/4 host 耗时降低约 **12.3%～12.5%**；B1 device 约 **1.1414×**。它是 dense 专用实验候选，不能直接外推 packed。详情见 [四项组合原始对比](results/job-102/comparison.json)。
+
+## 10. 尝试七：scale 先乘，合并 exp 的换底系数
+
+**原来的做法：** 先以 `sm_scale` 缩放 score，再对 `score-m` 与 `m_old-m_new` 调用自然指数 `exp`；底层以 `exp2` 实现，产生显式 `×log2(e)` 换底乘法。
+
+**改动：** 以原综合候选为对照，只改三行，将 `log2(e)` 合入 score 的缩放系数，并把两处 `exp` 改为 `exp2`。本项不是在 BF16 Q 上预乘 scale。
+
+```diff
+- scores *= sm_scale
++ scores *= sm_scale * math.log2(math.e)
+- probabilities = jnp.exp(scores - m_next[:, None])
+- alpha = jnp.exp(m_previous - m_next)
++ probabilities = jnp.exp2(scores - m_next[:, None])
++ alpha = jnp.exp2(m_previous - m_next)
+```
+
+| 工况 | 原版 Scan | 改后 Scan | Diff / 读数 |
+| --- | --- | --- | --- |
+| Dense B1，Q256+256 / K1024 / KV8192 | [原版](reports/idea-7/dense/control/scan.html) | [base-2](reports/idea-7/dense/candidate/scan.html) | [原生 Diff](reports/idea-7/dense/diff.html)、[并排计数](reports/idea-7/dense/summary.json) |
+
+**Dense 读数：** 显式 `×1.442695` 位点 **576 → 0**；`vmul.f32` **1280 → 704**；VALU 槽 **5994 → 5411**；scheduled bundles **2346 → 2242**。`vexp2` 576 和 `vmatmul` 256 均不变；spill/fill 合计 **4679 → 4738**，增加 1.26%。真实缩放常数从 `0.088388346` 变为 `0.12751743`。
+
+### 已有真机结果
+
+本地未找到这份严格三行改写的完成结果；[job171 已有状态快照](results/job-171/status-snapshot.json) 为排队状态。原静态实验没有执行 TPU 数值检查；不以其他 exp2 候选的历史收益替代。本记录固定 `return_lse=False`；当前三行改写没有修复可选 LSE 分支的换底单位，不覆盖开启 LSE 的情况。
+
+**结论：** 已确认换底乘法在最终 LLO 中消失，VALU 工作减少；spill/fill 位点增加。当前不能给出这份候选的真机加速比或实测 MFU。[静态汇总 JSON](reports/idea-7/dense/summary.json) 保留源码哈希；[三行差异核对](reports/idea-7/dense/source_diff_verification.json) 单独保留。
+
+## 11. 尝试八：首轮特异化，直接建立 m/l/acc
+
+**原来的做法：** PV 转置 plus 的 KV 循环从 0 开始，每轮统一执行 `alpha=exp(m_old-m_new)`、`alpha*l_old+sum(P)`、`alpha*acc_old+PV`。首轮旧状态为 `m=-inf,l=0,acc=0`，不必按通用路径合并。
+
+**改动：** 在完整转置数据流上拆出 KV=0，直接令 `m=max(score)`、`l=sum(P)`、`acc=PV`；后续循环从 KV=1 开始。`first` 是 Python tracing 常量，不增加每轮设备条件分支。此项的对照是尝试九的版本，未叠加尝试七的 base-2 改写。
+
+| 工况 | 原版 Scan | 改后 Scan | Diff / 读数 |
+| --- | --- | --- | --- |
+| Dense B1，完整转置数据流 | [统一循环](reports/idea-8/dense/control/scan.html) | [首轮拆出](reports/idea-8/dense/candidate/scan.html) | [原生 Diff](reports/idea-8/dense/diff.html)、[区域计数](reports/idea-8/dense/region_comparison.json) |
+
+**首轮读数：** 每次 KV 更新包含两组 Q256；`vmul.f32` **1096 → 1024**，`vadd.f32` **780 → 712**，`vexp2` **516 → 512**；首轮两个向量寄存器相乘的 68 条操作消失。矩阵指令仍为 192，逻辑 matmul FLOPs 不变。
+
+B1 有 1536 个 Q program、6912 次 KV 更新，分为 1536 次首轮和 5376 次后续更新。按源码次数加权，并计入末尾归一化，`vmul.f32` 估算 **7,673,856 → 7,563,264（−1.44%）**，`vadd.f32` **5,391,360 → 5,286,912（−1.94%）**。这是清单模型，不是动态采样或周期估算。
+
+**后续循环读数：** 选定后续体的静态 bundles **1805 → 1732**，fill **2176 → 1968**，spill **1452 → 1454**。整 kernel 的静态 bundles 反而 **2134 → 3784**，因为同时保留首轮体和后续体；不能把静态矩阵代码位置翻倍解释为实际矩阵工作量翻倍。spill 分配空间 **3,076,096 → 2,723,840 B**。
+
+### 已有正确性与真机结果
+
+实际两份 Pallas 函数在 CPU `interpret=True`、`[1,2,2048,128]`、输入幅值 0.02 / 1.0 下，完整 O 和 LSE 最大绝对差均为 **0**；覆盖只有首轮和存在后续更新的 Q 块。见 [CPU 检查](reports/idea-8/dense/cpu_correctness.json)。本地未取得 [job169](results/job-169/status-snapshot.json) 的完成真机结果，不能将 CPU 一致性写成 TPU 验证。
+
+**结论：** 首轮旧状态缩放和合并已在 LLO 中删除；按固定 workload 加权，算术减少幅度有限，后续调度也发生变化。是否降低完整 kernel 时延和提高 MFU，当前证据尚不能确认。详见 [静态汇总 JSON](reports/idea-8/dense/summary.json)。
+
+## 12. 尝试九：PV 转置 plus，全程保留转置数据流
+
+**原来的做法：** 原综合候选每个 Q256 的 score / P 为 `[Q,KV]`，acc 为 `[Q,D]`。PV 是 `[256,1024]@[1024,128]`，输出宽度 N=128；布局和矩阵结果取回路径值得检查。
+
+**改动：** [完整转置实现](reports/idea-9/dense/source/rpa_q_subchunks_transposed_flow_probe.py) 同时改变 QK、softmax、PV 和 acc 的方向：先算 KQᵀ，P 保持 `[KV,Q]`；算 VᵀPᵀ，acc 保持 `[D,Q]`；最后一次恢复输出方向。Q 拆分、KV 窗口、causal 前缀和在线更新语义不变。
+
+| 阶段 | 原综合候选 | PV 转置 plus |
+| --- | --- | --- |
+| QK | `[256,128]@[128,1024] → [256,1024]` | `[1024,128]@[128,256] → [1024,256]` |
+| softmax | 沿 `[Q,KV]` 的 KV 轴归约 | 沿 `[KV,Q]` 的 KV 轴归约 |
+| PV | `[256,1024]@[1024,128] → [256,128]` | `[128,1024]@[1024,256] → [128,256]` |
+| acc / 输出 | 循环中 `[Q,D]` | 循环中 `[D,Q]`，末尾恢复 `[Q,D]` |
+
+| 工况 | 原版 Scan | 改后 Scan | Diff / 读数 |
+| --- | --- | --- | --- |
+| Dense B1，Q256+256 / K1024 / KV8192 | [原综合候选](reports/idea-9/dense/control/scan.html) | [完整转置](reports/idea-9/dense/candidate/scan.html) | [原生 Diff](reports/idea-9/dense/diff.html)、[并排计数](reports/idea-9/dense/summary.json) |
+
+**Dense 读数：** 静态 bundles **2346 → 2134（−9.04%）**，spill store **2223 → 1548（−30.36%）**，fill **2456 → 2242**；spill 分配空间 **3,727,360 → 3,076,096 B**。`vmatmul` 指令点 **256 → 192**、MRF `vpop` **1024 → 768**，但两版逻辑 matmul FLOPs 不变。
+
+XLU 槽 **756 → 772（+2.12%）**，出现 `vxpose` 和新的 TRF 取回指令；两类 BF16 pack 合计 **288 → 320**。因此不能把源码方向调整描述成消除了物理转置。寄存器活跃性分析不可用，也不能由 spill 分配下降推算峰值 live register 数。
+
+### 已有正确性与真机结果
+
+CPU `interpret=True`、`[1,2,2048,128]` 的两版完整输出比较通过：输入幅值 0.02 / 1.0 时，O 最大绝对差分别为 `1.90735e-6 / 1.22070e-4`，LSE 为 `4.76837e-7 / 9.53674e-7`。这是候选间 CPU 一致性检查。见 [检查 JSON](reports/idea-9/dense/cpu_correctness.json)。
+
+本地未取得 [job170](results/job-170/status-snapshot.json) 完成真机结果；已有 benchmark 脚本不作为执行完成证据。历史 job122 的 PV-only 实验不是本版全程转置，未移用其耗时、正确性或收益。
+
+**结论：** 已确认完整转置数据流减少静态矩阵发射、结果取回及 spill 指令点，同时增加部分 XLU / pack 开销。整体时延与 MFU 尚待该版本真机结果验证。详见 [静态汇总 JSON](reports/idea-9/dense/summary.json)。
+
+## 13. LLOscope 读数与证据归档
+
+尝试七至九使用 LLOscope `8d2e85a9e3646341a0c59ff1892f2724f2ccf7b4`、相同 JAX/libtpu 与 `v6e:1x1` AOT 目标。Scan、原始 Diff、源码快照、编译条件和 JSON 均保留于上述目录。
+
+- base-2 原生 Diff 缺少可验证 `call_site`，状态为 **ambiguous**；两种转置相关比较因 kernel 名不同保留为 **removed/added**。上文是核对相同条件后选择对应 kernel 的人工并排读数，没有声称原生匹配成功。
+- 这些 dump 的资源列为 `MATMUL/MATPUSH`，工具 Roofline 要求独立 `MXU` 列，故 Roofline 为 unavailable。没有从静态报告补造理论周期或 MFU。
+- 静态 bundles / opcode / resource slots 分别是代码清单和排程指标；它们不等于整次运行的动态指令数、硬件周期或忙碌率，不能按减少百分比直接推算真机加速。
+
+后续若取得 job169/170/171 的完成结果，应按源码哈希核对同一候选，另补同轮原版与改后时延、误差和 MFU，并保留本次静态记录的证据链接。
+
+归档保留原始 Scan/Diff HTML、静态 JSON、配置和源码快照；完整 dump / XPlane 不入库。JSON/HTML 中的原始机器路径为历史 provenance 元数据；阅读入口使用上文的仓库相对链接。复制文件的 SHA256 和来源见 [归档清单](reports/attempts-3-to-9-provenance.json)。

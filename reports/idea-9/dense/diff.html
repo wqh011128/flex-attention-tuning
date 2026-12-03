@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4cuBYP0p2bkPLgZhfGZF+Iq2X+J7wJEsmRjXgCKZlyA='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>LLOscope | Diff</title><style>*{box-sizing:border-box}
+:root{color-scheme:dark;
+  --bg:#090a0d;
+  --panel:#111318;
+  --slot:#0c0e12;
+  --elevated:#1b1e25;
+  --line:#23262d;
+  --line-strong:#414650;
+  --text:#f1f3f5;
+  --soft:#8b929e;
+  --quiet:#7d8490;
+  --mxu:#4ea8c9;
+  --blue:#5b8def;
+  --valu:#6488d4;
+  --purple:#a48bd4;
+  --eup:#6cae9f;
+  --vmem:#91a4bc;
+  --red:#e06c65;
+  --gold:#d9a54c;
+  --gray:#9399a4;
+  --live:#baa395;
+  --green:#76b487;
+  --mast-height:51px;
+  --card-radius:10px;
+  --slot-radius:6px;
+  --workspace-gap:14px;
+  --mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+body{margin:0;color:var(--text);background:var(--bg);font:14px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+
+.mast{border-bottom:1px solid var(--line);background:var(--slot)}
+.mast>div,#layout{max-width:1920px;margin:auto;padding-inline:20px}
+.mast>div{height:calc(var(--mast-height) - 1px);display:flex;align-items:center;gap:14px}
+.mast strong{font:700 17px var(--mono)}
+.mast small{margin-left:auto;color:var(--soft);font:11px var(--mono)}
+#mode{padding-left:14px;border-left:1px solid var(--line);color:var(--blue)}
+#layout{display:flex;align-items:flex-start}
+.container{min-width:0;width:100%;max-width:1320px;margin:0 auto;padding:22px 22px 54px;container-type:inline-size}
+aside{flex:0 0 254px;position:sticky;top:0;max-height:100vh;overflow:auto;padding:20px 12px;border-right:1px solid var(--line)}
+aside:empty{display:none}
+aside.folded{flex-basis:54px}
+.folded .railbody,.folded .railtitle strong{display:none}
+@media(max-width:1079px){
+aside{flex-basis:212px}
+.container{padding:18px 14px}}
+@media(max-width:760px){#layout{display:block}
+aside{position:static;width:100%;max-height:230px;border-right:0;border-bottom:1px solid var(--line);padding:10px 12px}
+aside.folded{max-height:55px}
+aside.folded .railtitle strong{display:block}
+.filters{grid-template-columns:1fr 1fr}
+.container{padding:15px 10px 40px}
+.mast>div{gap:8px}
+.mast small{display:none}.mast-actions{margin-left:auto}}
+body[data-mode=Scan] .mast{position:sticky;top:0;z-index:3}
+@media(min-width:1280px){
+  #rail,#inspector{top:var(--mast-height);height:calc(100dvh - var(--mast-height));max-height:none;position:sticky}
+  #rail{flex:0 0 240px;overscroll-behavior:contain}#rail.folded{flex-basis:52px;padding-inline:8px}
+  body[data-mode=Scan] #main{flex:1 1 0;max-width:1080px;padding-inline:clamp(16px,1.3vw,24px);container-type:inline-size}
+  #inspector{flex:0 0 clamp(400px,32vw,540px);display:flex;flex-direction:column;overflow:hidden}
+  #inspector #lens{display:flex;flex:1;min-height:0;flex-direction:column}
+  #inspector .lens{flex:1;min-height:0;max-height:none}
+  #inspector details[open]{max-height:20vh;overflow:auto}
+  #inspector.collapsed{flex-basis:52px;padding:8px 4px;align-items:center}
+  #inspector.collapsed .dock-expand{writing-mode:vertical-rl}
+}
+@media(min-width:761px) and (max-width:1279px){body[data-mode=Scan] #layout{display:grid;grid-template-columns:auto minmax(0,1fr)}#rail{grid-row:1 / 3;width:212px;top:50px;max-height:calc(100vh - 50px)}#rail.folded{width:52px}#inspector{grid-column:2}}
+@media(min-width:1280px){.return-to-report{display:none}}
+@media(max-width:1279px){#inspector{position:static;width:100%;max-height:none;border-top:1px solid var(--line)}}
+
+h1,h2,h3,p,.sub,.detail,.item b,.source,.key small{overflow-wrap:anywhere}
+h1{margin:0;font-size:25px;line-height:1.25}
+h2{font-size:16px;margin:0;line-height:1.35}
+h3{font-size:13px;margin:14px 0 7px}
+.sub,.muted,small,.source{color:var(--soft)}
+.sub{font:12px/1.6 var(--mono);margin:4px 0 14px}
+.muted{margin:6px 0;font-size:13px}
+.quiet,.metric.quiet{color:var(--quiet)}
+.panel,.kpi,.key{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--card-radius)}
+.panel{padding:16px 18px;margin-top:var(--workspace-gap)}
+@media(max-width:760px){.panel{padding:13px 12px}.panel-head .legend{font-size:11px}}
+.panel-head,.railtitle{display:flex;justify-content:space-between;align-items:center;gap:8px 12px}
+.panel-head{flex-wrap:wrap;margin-bottom:12px}
+.panel-head>small{font:11px var(--mono)}
+.panel-head .pill{max-width:100%;white-space:normal}
+.section-title{display:flex;align-items:center;gap:7px;min-width:0}
+.railtitle{margin-bottom:12px}
+button,input,select{color:var(--text);background:var(--slot);border:1px solid var(--line);border-radius:5px;font:inherit;padding:5px 8px}
+button{cursor:pointer}
+button:hover{border-color:var(--blue)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.filters{display:grid;gap:7px;margin-bottom:12px}
+.filters label{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;color:var(--soft);font-size:12px}
+.filters input,.filters select{width:100%;min-width:0}
+.item{width:100%;padding:10px 9px;text-align:left;border:0;border-left:3px solid transparent;border-bottom:1px solid var(--line);border-radius:0;background:none}
+.item:hover{background:var(--panel)}
+.item[aria-current=true]{border-left-color:var(--blue);background:#162333}
+.item b,.item small{display:block}
+.item small{font:11px/1.7 var(--mono)}
+.item .pill{margin:3px 4px 0 0}
+.pill,.param{display:inline-flex;align-items:center;white-space:nowrap;border-radius:999px;padding:2px 8px;font:600 11px/1.5 system-ui,sans-serif}
+.neutral,.param{background:var(--elevated);color:var(--text)}
+.pill.blue{background:rgba(88,166,255,.14);color:var(--blue)}
+.pill.green{background:rgba(63,185,80,.14);color:var(--green)}
+.pill.red{background:rgba(248,81,73,.15);color:var(--red)}
+.pill.gold{background:rgba(210,153,34,.16);color:var(--gold)}
+.pill.purple{background:rgba(188,140,255,.15);color:var(--purple)}
+.pill.quiet{background:var(--slot);color:var(--quiet)}
+.param{font-family:var(--mono);border-radius:4px;white-space:normal;overflow-wrap:anywhere}
+.good{color:var(--green)}
+.bad,.spill{color:var(--red)}
+.warn,.dma{color:var(--gold)}
+.layout{color:var(--purple)}
+.mxu{color:var(--mxu)}
+.valu{color:var(--valu)}
+.vmem{color:var(--vmem)}
+.addr{color:var(--blue)}
+.reg{color:var(--text)}
+.comment{color:var(--quiet)}
+.banner{margin:12px 0;padding:8px 12px;border:1px solid var(--line-strong);background:var(--panel);color:var(--soft)}
+.scroll{overflow-x:auto;max-width:100%;scrollbar-width:thin}
+.scroll table{border-collapse:collapse;width:100%;font:13px/1.45 var(--mono)}
+th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+th{color:var(--soft);font-size:12px;font-weight:500;white-space:nowrap}
+td{overflow-wrap:anywhere}
+.num{text-align:right;white-space:nowrap}
+tbody tr:nth-child(even):not(.group){background:rgba(255,255,255,.022)}
+tbody tr:hover:not(.group){background:rgba(255,255,255,.045)}
+tbody tr:last-child td{border-bottom:0}
+.group th{text-align:left;background:var(--slot);color:#9aaabd;font:600 11px/1.2 system-ui,sans-serif;text-transform:uppercase;padding:6px 12px;border-top:1px solid var(--line)}
+.empty-track{opacity:.45}
+.empty-track:hover,.empty-track:focus-within{opacity:1}
+.track-name,.subtrack{white-space:nowrap}
+.subtrack{padding-left:16px}
+@media(max-width:420px){.scroll th,.scroll td{padding:6px 8px}.subtrack{padding-left:7px}}
+.empty-track{opacity:.45}
+.empty-track:hover,.empty-track:focus-within{opacity:1}
+.track-name,.subtrack{white-space:nowrap}
+.subtrack{padding-left:16px}
+.parent-share{display:inline-block;font-size:11px;color:var(--soft);margin-left:8px}
+.floor-tag{margin-left:7px}
+.meter,.seg{background:var(--elevated);overflow:hidden;border-radius:3px}
+.meter i,.seg i{display:block;height:100%}
+.meter{width:150px;height:6px}
+.meter.hairline{width:100%;height:3px;margin-top:auto}
+.legend,.chips,.tabs,.signals{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.legend{font:12px/1.6 var(--mono);color:var(--soft)}
+.legend-key{display:inline-flex;align-items:center;gap:4px}
+.legend-key>i{width:8px;height:8px;border-radius:2px;flex:none}
+.seg{display:flex;height:9px;margin:5px 0 7px}
+.segments+.segments{margin-top:13px}
+.signals{margin-top:12px;font-size:12px;color:var(--soft)}
+.signals strong{color:var(--text)}
+.jump,.tab{font:12px/1.5 var(--mono)}
+.jump{padding:2px 5px;color:var(--blue);white-space:nowrap}
+.source{font:12px/1.6 var(--mono);margin:7px 0}
+.pair{white-space:nowrap}
+.pair .arrow{color:var(--quiet)}
+.block,.sites>*{display:block}
+.sites{display:grid;justify-items:start;gap:2px}
+.mast-actions,.concept-head,.concept-actions{display:flex;align-items:center;gap:6px}
+.mast-actions button{font-size:12px;white-space:nowrap}
+.pill[hidden]{display:none}
+.term{display:inline;padding:0;border:0;border-bottom:1px dotted rgba(154,167,182,.38);border-radius:0;background:none;color:inherit;font:inherit;text-align:inherit;cursor:help}
+.term:hover,.term[aria-describedby]{color:var(--text);border-color:var(--text)}
+.info{flex:none;display:grid;place-content:center;width:16px;height:16px;padding:0;border-radius:50%;color:var(--soft);font:11px var(--mono);background:transparent;border-color:var(--line-strong)}
+.info:hover{color:var(--text)}
+.concept{position:fixed;z-index:8;width:min(340px,calc(100vw - 16px));max-height:calc(100dvh - 16px);overflow:auto;padding:15px 17px;background:var(--elevated);border:1px solid var(--line-strong);border-radius:8px;box-shadow:0 12px 32px rgba(0,0,0,.55);color:var(--text);text-align:left}
+.concept[role=dialog]{border-color:var(--soft)}
+.concept-head{justify-content:space-between}
+.concept-actions button{padding:0 6px}
+.key-help{inset:0;margin:8vh auto auto}
+.key-help::backdrop{background:rgba(0,0,0,.42)}
+.key-help dl{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;margin-bottom:0}
+.key-help dd{margin:0}.key-help dt{color:var(--vmem);font-family:var(--mono)}
+::selection{background:var(--line-strong);color:var(--text)}
+.concept strong{font-size:15px}.concept p{margin:6px 0}.concept pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:8px 10px;background:var(--slot);font:13px/1.5 var(--mono)}.concept small{display:block;font-size:12px}
+
+.kpis,.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kpis{margin:16px 0}
+.kpi,.key{padding:12px 15px;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.kpi>small:first-child,.key>small:first-child{font:600 11px/1.45 system-ui,sans-serif;text-transform:uppercase;color:var(--soft)}
+.metric,.delta-value{font:650 24px/1.32 var(--mono);overflow-wrap:anywhere}
+.detail{font:12px/1.5 var(--mono);color:var(--soft)}
+.keys-head{margin:19px 0 10px}
+.flagline{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.subject{margin:24px 0 3px;font:650 18px/1.4 var(--mono);overflow-wrap:anywhere}
+.overlay,.bidir{background:#202b39;overflow:hidden;border-radius:3px}
+.overlay i,.bidir i{display:block;height:100%}
+.overlay{position:relative;width:140px;height:13px}
+.overlay i{position:absolute;top:1px;height:5px}
+.overlay i+i{top:7px}
+.bidir{position:relative;width:160px;height:10px}
+.bidir:before{content:'';position:absolute;left:50%;height:100%;width:1px;background:var(--soft)}
+.bidir i{position:absolute}
+.tiling-table th,.tiling-table td{padding:8px 9px}
+.tiling-table .pareto,.tiling-table .pareto:nth-child(even){background:rgba(210,153,34,.045)}
+.tiling-table .pareto td:first-child{font-weight:650}
+.tiling-meter{display:inline-grid;justify-items:end;gap:4px}
+.meter.mini{width:72px;height:3px}
+.chips.params{gap:3px}
+.tiling-table td:nth-child(2){min-width:138px}
+@container(max-width:860px){
+  .kpis,.keys{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .metric,.delta-value{font-size:21px}
+}
+@media(max-width:760px){.kpi,.key{padding:10px}}
+@media(max-width:420px){.kpis,.keys{gap:6px}}
+.case-outcome{display:grid;gap:4px;justify-items:start}.case-outcome .detail{min-width:16ch;max-width:46ch;white-space:normal;overflow-wrap:anywhere}
+.ab-changes{table-layout:fixed}.ab-changes td{white-space:normal;overflow-wrap:anywhere}.ab-changes small{font-family:system-ui,sans-serif;color:var(--soft)}
+</style></head>
+<body data-mode="Diff"><header class="mast"><div><strong>LLOscope</strong><span id="mode"></span><small>STATIC COMPILER EVIDENCE</small></div></header>
+<div id="layout"><aside id="rail" aria-label="Compilation units"></aside><main id="main" class="container"></main></div>
+<noscript>Enable JavaScript to inspect this offline report.</noscript><script type="application/json" id="payload">{"banner":null,"scope_totals":{},"unit_rows":2,"changes":[{"field":"source.manifest_sha256","axis":"Source","source":"/mnt/c/Users/xiaoyu/Documents/ChatGPT/flex_attn\u4f18\u5316/artifacts/lloscope_transposed_flow_ab_20261203/axes.json","before":"dd9b5c1072930745c5b715b4f43b61a9ad63a69a2d4931e26d159486a8f482cf","after":"691f58cd1270982cd83b9fbfcc21a33addce4372353b679ff671fabd3523f27e"},{"field":"source.revision","axis":"Source","source":"/mnt/c/Users/xiaoyu/Documents/ChatGPT/flex_attn\u4f18\u5316/artifacts/lloscope_transposed_flow_ab_20261203/axes.json","before":"kernel-file-sha256:8e6bffcb41d2bfaa97a4faa08c9e6168b183fd64ef6ac312fc0968d82797b676","after":"kernel-file-sha256:c91154eebc5a7c60ab131b316ceb3db940f0664d0a9f8e05f70fdc6d98dda0f2"}],"dumps":{"baseline":"/mnt/c/Users/xiaoyu/Documents/ChatGPT/flex_attn\u4f18\u5316/artifacts/lloscope_transposed_flow_ab_20261203/before/dump","candidate":"/mnt/c/Users/xiaoyu/Documents/ChatGPT/flex_attn\u4f18\u5316/artifacts/lloscope_transposed_flow_ab_20261203/after/dump"},"declaration":"/mnt/c/Users/xiaoyu/Documents/ChatGPT/flex_attn\u4f18\u5316/artifacts/lloscope_transposed_flow_ab_20261203/axes.json","workload_evidence":"Same tensor shapes, dtype, target, causal semantics, Q512/K1024/full-KV8192, static arguments and compiler. Exact source snapshots and diff retained. Candidate changes score/P orientation and accumulator layout; runtime equivalence is checked separately with CPU Pallas interpretation. Kernel labels differ and are not forged into a call-site match.","keys":[{"key":"status","name":"rpa_q_subchunks_full_kv_probe.1","folder":".","trace":"kernel:rpa_q_subchunks_probe","before":null,"after":null,"delta":null,"detail":"removed","floor_tracks":null},{"key":"status","name":"rpa_q_subchunks_transposed_flow_probe.1","folder":".","trace":"kernel:rpa_q_subchunks_probe","before":null,"after":null,"delta":null,"detail":"added","floor_tracks":null}],"rows":[{"name":"rpa_q_subchunks_full_kv_probe.1","folder":".","status":"removed","before_ids":["1796271751127165780"],"after_ids":[],"before":{"bundles":2346,"spills":4679,"loop_spills":4679,"vmem":12640256,"stretch":null},"after":{"bundles":null,"spills":null,"loop_spills":null,"vmem":null,"stretch":null},"deltas":{"bundles":null,"spills":null,"loop_spills":null,"vmem":null,"stretch":null},"reason":null,"roofline_deltas":{},"track_deltas":{},"opcode_deltas":null,"schedule_context":null,"gap_deltas":{},"trace":"kernel:rpa_q_subchunks_probe","candidate_name":null,"candidate_folder":null,"call_site":null,"groups":[]},{"name":"rpa_q_subchunks_transposed_flow_probe.1","folder":".","status":"added","before_ids":[],"after_ids":["1796271791465011713"],"before":{"bundles":null,"spills":null,"loop_spills":null,"vmem":null,"stretch":null},"after":{"bundles":2134,"spills":3790,"loop_spills":3790,"vmem":11988992,"stretch":null},"deltas":{"bundles":null,"spills":null,"loop_spills":null,"vmem":null,"stretch":null},"reason":null,"roofline_deltas":{},"track_deltas":{},"opcode_deltas":null,"schedule_context":null,"gap_deltas":{},"trace":"kernel:rpa_q_subchunks_probe","candidate_name":null,"candidate_folder":null,"call_site":null,"groups":[]}],"core":{"bundles":"Bundles","spills":"Spill/fill (ops)","loop_spills":"In-loop spill/fill (ops)","vmem":"Scoped VMEM","stretch":"Schedule Overhead (bundles)"},"roof":{"mxu_slot_use_pct":"MXU slot use","mxu_ceiling_pct":"MXU ceiling","mxu_relative_efficiency_pct":"MXU / ceiling","packing_efficiency_pct":"Packing efficiency","vstore_spill_share_pct":"VSTORE spill share"},"gap":{"exposed_dma_waits":["Exposed DMA waits","waits"],"xlu_compute_share_pct":["XLU compute share","pp"],"pack_op_share_pct":["Pack/recombine share","pp"],"innermost_ops_per_bundle":["Innermost density","ops/bundle"]}}</script><script>'use strict';
+const D = JSON.parse(document.getElementById('payload').textContent);
+const main = document.getElementById('main'), rail = document.getElementById('rail');
+document.getElementById('mode').textContent = document.body.dataset.mode;
+const ink = Object.fromEntries('mxu blue valu purple eup vmem red gold gray live green'.split(' ').map(k=>[k,`var(--${k})`]));
+const trackInks={MXU:ink.mxu,VALU:ink.valu,XLU:ink.purple,EUP:ink.eup,VMEM:ink.vmem,VLOAD:ink.vmem,VSTORE:ink.vmem,REPACK:ink.vmem,DMA:ink.gold,SYNC:ink.gold};
+const trackInk=name=>subTrack(name)?ink.red:Object.hasOwn(trackInks,name)?trackInks[name]:ink.gray;
+const num = v => v == null ? 'n/a' : v.toLocaleString('en-US', {maximumFractionDigits:2});
+const pct = v => v == null ? 'n/a' : v.toFixed(2) + '%';
+const signed = v => v == null ? 'n/a' : (v >= 0 ? '+' : '') + num(v);
+function bytes(v) {
+  if (v == null) return 'n/a';
+  for (const [scale, unit] of [[2**30,'GiB'],[2**20,'MiB'],[1024,'KiB']]) {
+    if (Math.abs(v) >= scale) return num(v / scale) + ' ' + unit;
+  }
+  return num(v) + ' B';
+}
+function el(tag, text, cls) {
+  const n = document.createElement(tag);
+  if (text != null) n.textContent = text;
+  if (cls) n.className = cls;
+  return n;
+}
+function btn(label, action, cls) {
+  const n = el('button', label, cls); n.type = 'button'; n.onclick = action; return n;
+}
+const muted = v => v == null || v === 0;
+function value(v, fmt=num, cls='') { return el('span', fmt(v), muted(v) ? 'quiet' : cls); }
+function pill(label, tone='neutral') { return el('span', label, 'pill ' + tone); }
+function noData(text) { return el('p', text, 'muted'); }
+function chips(nodes, cls='chips') { const d = el('div', null, cls); d.append(...nodes); return d; }
+function heading(title, meta='') {
+  main.append(el('h1', title)); if (meta) main.append(el('div', meta, 'sub'));
+}
+function section(title, meta='', parent=main) {
+  const s = el('section', null, 'panel'), head = el('div', null, 'panel-head');
+  head.append(sectionTitle(title)); if (meta) head.append(meta instanceof Node ? meta : el('small', meta));
+  s.append(head); parent.append(s); return s;
+}
+function grid(heads, rows, numeric=[], cls='') {
+  const wrap = el('div', null, 'scroll'), table = el('table', null, cls);
+  const header = table.createTHead().insertRow(), body = table.createTBody();
+  heads.forEach((h,i) => { const th = metricLabel('th',h); if(numeric.includes(i))th.className='num'; th.scope='col'; header.append(th); });
+  for (const row of rows) {
+    const tr=body.insertRow();
+    if (row.group) {
+      tr.className='group'; const th=el('th', row.group); th.colSpan=heads.length; tr.append(th); continue;
+    }
+    if (row.cls) tr.className=row.cls;
+    (Array.isArray(row) ? row : row.cells).forEach((v,i) => {
+      const td=tr.insertCell(); if (numeric.includes(i)) td.classList.add('num');
+      if (v instanceof Node) td.append(v);
+      else {
+        td.textContent=v ?? 'n/a';
+        if (v==null || /^(?:n\/a|—|[+\-]?0(?:\.00)?(?:%| pp| B)?)$/.test(String(v))) td.classList.add('quiet');
+      }
+    });
+  }
+  wrap.append(table); return wrap;
+}
+function fill(p, color) {
+  const n=el('i'); n.style.width=Math.max(0,Math.min(100,p))+'%'; n.style.backgroundColor=color; return n;
+}
+function meter(v, color=ink.blue, cls='') {
+  if (v==null) return el('span');
+  const bar=el('div',null,'meter '+cls); bar.setAttribute('aria-hidden','true'); bar.append(fill(v,color)); return bar;
+}
+function swatch(label,color) {
+  const key=el('span',null,'legend-key'), dot=el('i'); dot.style.backgroundColor=color; key.append(dot,label); return key;
+}
+function segments(parts, format=num) {
+  const bar=el('div',null,'seg'), legend=el('div',null,'legend');
+  const total=parts.every(p=>p[1]!=null) ? parts.reduce((n,p)=>n+p[1],0) : 0;
+  for (const [label,n,color] of parts) {
+    if (total && n>0) bar.append(fill(n*100/total,color));
+    const key=swatch('',color); key.append(term(label),' ',value(n, format)); legend.append(key);
+  }
+  return chips([bar,legend],'segments');
+}
+function kpi(label,n,fmt,detail,level=null,color=ink.blue) {
+  const k=el('div',null,'kpi'); k.append(metricLabel('small',label),value(n,fmt,'metric'));
+  k.children[1].classList.add('metric'); k.append(el('small',detail,'detail'));
+  if (level!=null) k.append(meter(level,color,'hairline')); return k;
+}
+function subTrack(name) {
+  return name==='VLOAD:FILL' || name==='VSTORE:SPILL';
+}
+function trackLabel(name) {
+  return el('span',subTrack(name)?'↳ '+name.split(':')[1]:name,subTrack(name)?'subtrack':'track-name');
+}
+
+// One help surface for the entire report. Scan supplies examples from the selected unit.
+let examples = {};
+const concepts = {
+  'MXU Util.':['Share of matrix issue slots occupied in the static schedule.','MXU slots ÷ (resource rows × MXU capacity) × 100','This counts issued slots, not time spent computing on hardware.'],
+  'Mix Cap':['Highest matrix slot use at the throughput floor, keeping the same work mix.','MXU slots ÷ (throughput floor × MXU capacity) × 100','The gap to this cap shows room in the model, not how much a scheduler can recover.'],
+  'Schedule details':['How to interpret the gap between the theoretical lower bound and the current compiler schedule.','current scheduled bundles − theoretical lower bound','This is a comparison of static counts, not a count of stalled cycles.'],
+  'Throughput Floor':['Fewest bundles that could hold the work at full issue width.','Max across resources: ceil(useful slots ÷ slots per bundle)','The largest result sets the bound. Useful slots exclude the matching VMEM spill stores or reloads; dependencies can require more bundles.'],
+  'Schedule Overhead':['How many bundles the schedule adds above the port limit.','scheduled bundles − port minimum','This difference is not a count of stalled cycles.'],
+  'Hot Loop Density':['Average number of instructions in the deepest marked loop regions.','sum of real ops / sum of bundles in deepest regions','Pseudo-ops are excluded; dynamic trip counts are not applied.'],
+  'VMEM & Registers':['Scoped vector memory and static register pressure.','peak physical VREGs live at a bundle entry','Distinct IDs include register rotation. Peak live projects SSA values onto their physical registers.'],
+  'Empty and single-op bundles':['What the listing shows immediately before empty or single-op bundles.','empty bundles + one-op bundles (except single matrix feeds)','Follow SSA operands to their producers; fall back to the nearest classified predecessor within three nonempty bundles. Branch delay slots are excluded. This is not a stall measurement.'],
+  'Resource tracks':['Issue slots used by each hardware resource across the schedule.','available slots = resource rows × capacity per row','Fill and spill are subsets of the load and store tracks.'],
+  'Slot use':['Share of available slots occupied on a track.','used slots / (resource rows × capacity) × 100','Two slots issued in one row count twice.'],
+  'Active':['Rows in which the track issued at least one slot.','count(rows with slots > 0)','Each active row counts once.'],
+  'Peak':['Most slots issued by this track in any one row.','max(slots in a row)','Peak is an observation; capacity is the hardware limit.'],
+  'Sat.%':['Share of rows that filled every slot on the track.','saturated rows / all resource rows × 100','Partly used rows are active but not saturated.'],
+  'VMEM Breakdown':['Declared VMEM by allocation purpose.','window bytes + scratch bytes + spill-slot bytes','Declarations can reuse addresses; their sum is not the scoped footprint.'],
+  'Window':['Memory declared for an operand or output tile.','sum of VMEM window sizes','Sizes are declarations, not traffic.'],
+  'Scratch':['Temporary working memory apart from windows and spill storage.','sum of remaining VMEM declarations','Storage may overlap another declaration in time.'],
+  'Spill':['Storage reserved for values moved out of registers.','sum of VMEM spill-slot sizes','Reserved bytes are not the number of spill operations.'],
+  'Addr Reuse':['How much declared memory fits into the dynamic address span.','declared bytes / dynamic address span','Above 1× implies address reuse. Fixed addresses are excluded from this comparison.'],
+  'Loop & Branch Breakdown':['Contiguous regions at each marked loop depth.','bundles = end address − start address + 1','Nested regions include their children; do not sum all depths.'],
+  'Ops/bdl':['Average number of real instructions per listed bundle in this region.','real instructions / region bundles','Pseudo-ops do not count; empty bundles do.'],
+  'MXU (dual %)':['Matrix multiplies and the fraction of region bundles issuing both MXUs.','dual-issue bundles / region bundles × 100','A bundle must issue both MXU0 and MXU1 to count as dual.'],
+  'Spill/fill':['VMEM register stores and reloads.','VMEM spill stores + VMEM fill loads','Loop rows show scalar memory operations separately as +N SMEM.'],
+  'DMA Transfers':['Transfer and wait instructions observed in the listing.','pairing needs a matching static flag and compatible control flow','A pair describes instruction placement, not elapsed transfer time. Unresolved events are shown separately.'],
+  'Granules':['Transfer size in the compiler’s DMA units.','count from the instruction size operand','An unknown size is not zero.'],
+  'Dynamic flag':['The sync flag is selected through a runtime register.','flag = register operand, not a fixed flag ID','A static start/wait match cannot be established from this operand.'],
+  'Schedule Packing':['How close the schedule is to its throughput floor.','Throughput floor ÷ scheduled bundles × 100','A higher value means fewer bundles above the floor. The gap alone does not identify what constrained the schedule.'],
+  'Headroom':['VMEM left after the compiler’s scoped allocation.','hardware capacity − scoped VMEM bytes','A negative value exceeds the selected profile’s budget.'],
+  'Pareto':['A feasible candidate not dominated by another aligned candidate.','no candidate is at least as good on every objective and better on one','The objectives are packing, MXU use, loop and total spill/fill, and scoped VMEM. Benchmark on hardware to choose.'],
+  'Opcode Families':['Listed instructions grouped by function, not by issue slot.','Family instructions ÷ classified instructions × 100','Indented counts are subsets. Resource Tracks counts occupied slots; Top Opcodes ranks individual opcodes.'],
+  'Top Opcodes':['Ranked counts of individual opcodes across the unit.','Count each exact opcode spelling in the listing','Opcode Families instead groups instructions by function.'],
+  'Instruction density by address':['The listing is divided into up to 96 roughly equal windows, then split again at marked loop and conditional-region boundaries.','Instruction color = ops per bundle, relative to the peak for that row. Live VREG shows the window peak instead.','A dark Matmuls cell means no listed matrix multiplies in that window, not that the MXU stalled.'],
+  'Scoped VMEM':['Vector memory in the compiler’s scoped-memory record for this unit.','scoped bytes / recorded limit or physical capacity','The smaller recorded trace or profile limit is shown first. Without either, per TensorCore is physical VMEM, not an available compiler budget.'],
+  'Peak Live VREG':['Most vector registers holding values still needed at a bundle entry.','Max live physical VREGs across the displayed scope','Select the unit-wide value to jump to its peak when that line is available.'],
+  'Peak Live VMREG':['Most vector mask registers holding values still needed at a bundle entry.','Max live physical VMREGs across the unit','Reaching capacity means every mask register is live at that point.'],
+  'Deepest-loop VMEM spills':['Stores that move register values to vector memory in the deepest listed loops.','Sum of VMEM spill stores in the deepest loop bodies','Counts each listed body once. It excludes reloads and does not multiply by trip count.'],
+  'Memory Allocations':['Buffer sizes and roles in the compiler listing.','Size is per declaration; offset is the listed address','Buffers can reuse addresses. Use Scoped VMEM for the compiler’s footprint.'],
+  'Depth':['Nesting level in the final listing.','one level for each loop prefix','An unmarked branch delay slot can belong to the surrounding loop.'],
+  'Work mix':['How the instructions in this region divide by function.','family count / real instructions','Counts describe the listing once, without loop trip counts.'],
+  'Dominant':['Most frequent instruction families in this loop.','two largest family counts','Instruction frequency alone does not imply a timing bottleneck.'],
+  'XLU':['Instructions using the cross-lane unit.','cross-lane reductions + permutations + other classified XLU ops','A cross-lane reduction is not a layout transpose.'],
+  'DMA':['Instructions classified as DMA operations in this region.','count of DMA instructions','Includes waits, not just transfer starts.'],
+  'Slots':['Slots occupied on this resource.','sum of occupied slots across rows','A subset track is included in its parent.'],
+  'Bundles':['Issue packets in the static schedule.','one count per scheduled bundle','A bundle can contain several operations or none.'],
+  'DMA Overlap Window':['Static bundle distance from a transfer start to its paired wait.','Linear: wait index − start index\nLoop wrap: distance along the back edge','Coalesced pairs use the last start. A short window leaves little room for intervening work; it does not measure overlap or wait time.'],
+  'Buffering':['Number of tile buffers named by the allocation tag.','single = 1; double = 2; multi = 3 or more','A missing tag does not establish single buffering.'],
+  'Constraints':['Whether a candidate fits the configured VMEM and spill limits.','headroom ≥ 0 and loop spills/fills ≤ enabled limit','A candidate with missing evidence does not qualify.'],
+  'Exposed DMA waits':['Forward-paired waits with little intervening work.','count of pairs marked exposed; unavailable when any DMA instruction remains unresolved','Static separation does not measure a stall.'],
+  'XLU compute share':['Fraction of compute slots charged to XLU.','XLU slots / total compute slots × 100','Slot counts and opcode counts are different measurements.'],
+  'Pack/recombine share':['Share of real instructions spent packing or combining values.','repack ops / real ops × 100','Cross-lane reductions and permutations are counted separately.'],
+  'VSTORE spill share':['Share of vector stores used for spills.','VSTORE:SPILL slots / VSTORE slots × 100','Does not include SMEM stores.'],
+  'MXU / ceiling':['Actual matrix slot use relative to the port-limited ceiling.','actual slot use / theoretical ceiling × 100','Only meaningful for a unit with matrix work and aligned evidence.'],
+};
+const aliases={'Schedule bound':'Throughput Floor','Min vs Actual Bundles':'Throughput Floor','Min Bundles':'Throughput Floor','MXU slot use':'MXU Util.','MXU use':'MXU Util.','MXU ceiling':'Mix Cap','Packing efficiency':'Schedule Packing','Packing':'Schedule Packing','Frontier':'Pareto','Pareto frontier (★)':'Pareto','VMEM headroom':'Headroom','Flag':'Dynamic flag','Schedule Overhead (bundles)':'Schedule Overhead','Spill/fill (ops)':'Spill/fill','Registers mentioned':'VMEM & Registers'};
+const helpBox=el('div',null,'concept');helpBox.id='concept';helpBox.hidden=true;helpBox.setAttribute('role','tooltip');document.body.append(helpBox);
+let owner=null,pinned=false,timer;
+function closeTerm(restoreFocus=false){
+  clearTimeout(timer);
+  const previous=owner;
+  previous?.removeAttribute('aria-describedby');previous?.removeAttribute('aria-expanded');
+  if(restoreFocus)previous?.focus({preventScroll:true});
+  clearTimeout(timer);owner=null;pinned=false;helpBox.hidden=true;
+}
+function positionTerm(){
+  if(!owner)return;
+  const r=owner.getBoundingClientRect(), b=helpBox.getBoundingClientRect();
+  helpBox.style.left=Math.max(8,Math.min(r.left,innerWidth-b.width-8))+'px';
+  const below=r.bottom+8;
+  helpBox.style.top=Math.max(8,Math.min(below+b.height<=innerHeight-8?below:r.top-b.height-8,innerHeight-b.height-8))+'px';
+}
+function showTerm(button, label, key, pin, example){
+  closeTerm();owner=button;pinned=pin;owner.setAttribute('aria-describedby','concept');
+  const [definition,formula,note]=concepts[key];
+  helpBox.setAttribute('role',pin?'dialog':'tooltip');helpBox.setAttribute('aria-label',label);
+  const head=el('div',null,'concept-head');head.append(el('strong',label));
+  if(pin){
+    owner.setAttribute('aria-expanded','true');
+    const close=btn('×',()=>closeTerm(true));close.setAttribute('aria-label','Close '+label+' help');
+    head.append(chips([pill('Pinned'),close],'concept-actions'));
+  }
+  const sample=example||examples[key];
+  helpBox.replaceChildren(head,el('p',definition),el('pre',formula),...(sample?[el('pre',sample)]:[]),el('small',note));
+  helpBox.hidden=false;positionTerm();
+  if(pin)head.querySelector('button').focus({preventScroll:true});
+}
+function helpButton(label,key,display,cls,example){
+  const b=btn(display,()=>{if(pinned&&owner===b)closeTerm();else showTerm(b,label,key,true,example);},cls);
+  if(cls==='info')b.setAttribute('aria-label','About '+label);
+  b.setAttribute('aria-haspopup','dialog');
+  function preview(){if(!pinned){clearTimeout(timer);timer=setTimeout(()=>showTerm(b,label,key,false,example),120);}}
+  function leave(){if(!pinned){clearTimeout(timer);timer=setTimeout(closeTerm,120);}}
+  b.onpointerenter=preview;b.onpointerleave=leave;b.onfocus=preview;b.onblur=leave;return b;
+}
+function term(label,example,display=label){
+  const key=aliases[label]||label;
+  return Object.hasOwn(concepts,key)?helpButton(label,key,display,'term',example):document.createTextNode(display);
+}
+function sectionTitle(label){
+  const heading=el('h2',label),key=aliases[label]||label;
+  return Object.hasOwn(concepts,key)?chips([heading,helpButton(label,key,'i','info')],'section-title'):heading;
+}
+function metricLabel(tag,label){const n=el(tag);n.append(term(label));return n;}
+helpBox.onpointerenter=()=>clearTimeout(timer);helpBox.onpointerleave=()=>{if(!pinned)closeTerm();};
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.term,.info,.concept'))closeTerm();});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!e.defaultPrevented&&owner){if(pinned)e.preventDefault();closeTerm(pinned);}
+});
+window.addEventListener('resize',positionTerm);
+document.addEventListener('scroll',()=>{if(pinned)positionTerm();else closeTerm();},true);
+
+const names={...D.core,...D.roof,...Object.fromEntries(Object.entries(D.gap).map(([k,[n]])=>[k,n])),floor:'Min Bundles',in_loop_bundles:'In-loop bundles',headroom:'VMEM headroom',spill_allocation_bytes:'Spill allocations'};
+const byteKeys=new Set(['vmem','headroom','spill_allocation_bytes']);
+const risk=new Set(['spills','loop_spills','vmem','exposed_dma_waits','spill_allocation_bytes','vstore_spill_share_pct']);
+const utilization=new Set(['mxu_slot_use_pct','mxu_relative_efficiency_pct','mxu_ceiling_pct','packing_efficiency_pct','headroom']);
+const units={bundles:'bundles',stretch:'bundles',floor:'bundles',in_loop_bundles:'bundles',spills:'ops',loop_spills:'ops',opcode:'ops',track:'slots',exposed_dma_waits:'waits',innermost_ops_per_bundle:'ops/bundle'};
+function fmt(key){return byteKeys.has(key)?bytes:key.endsWith('_pct')?pct:key==='innermost_ops_per_bundle'?v=>v==null?'n/a':v.toFixed(2):num;}
+function tone(key,d){
+  if(muted(d))return 'quiet';
+  if(risk.has(key))return d<0?'good':'bad';
+  if(utilization.has(key))return d>0?'good':'warn';
+  if(['bundles','stretch','in_loop_bundles','floor','track','opcode','xlu_compute_share_pct','pack_op_share_pct'].includes(key))return d>0?'warn':'good';
+  return '';
+}
+function delta(key,d,withUnit=true){
+  if(d==null)return 'n/a'; if(byteKeys.has(key))return (d>=0?'+':'')+bytes(d);
+  if(key.endsWith('_pct'))return (d>=0?'+':'')+d.toFixed(2)+' pp';
+  const text=key==='innermost_ops_per_bundle'?(d>=0?'+':'')+d.toFixed(2):signed(d);
+  return text+(withUnit&&units[key]?' '+units[key]:'');
+}
+function unitLabel(h){return (h.folder==='.'?'':h.folder+' / ')+(h.trace?h.trace+' / ':'')+h.name;}
+function pair(a,b,format){const n=el('span',null,'pair');n.append(value(a,format),el('span',' → ','arrow'),value(b,format));return n;}
+heading('Static comparison',num(D.unit_rows)+' unit row'+(D.unit_rows===1?'':'s')+' / Not runtime');
+if(D.banner)main.append(el('p',D.banner,'banner'));
+if(D.changes.length||D.declaration||Object.values(D.dumps).some(Boolean)){
+  const ab=section('What changed between builds',null);
+  const review=D.declaration||D.rows.some(r=>r.status!=='matched');
+  ab.append(el('p',review?'Review comparison. Read the static differences below; the builds are not verified as interchangeable.':'The recorded calls and compile context match. Changes below are differences in the build records.','sub'));
+  if(D.changes.length){
+    const meaning={Implementation:'Implementation choice (declared)',Parameter:'Program parameter',Workload:'Workload setting',Source:'Source version or implementation',Tile:'Tile size or layout',Label:'Build label only',Toolchain:'Compiler version',Input:'Test input',Target:'Compilation target'};
+    const reading=v=>v===undefined?'Not recorded':typeof v==='boolean'?(v?'Enabled':'Disabled'):typeof v==='string'?v:JSON.stringify(v);
+    const setting=c=>{const n=el('div'),raw=c.field.replace(/^(params|requested|tiling|compiler|workload)\./,'');
+      const label=raw.replaceAll('_',' ');n.append(el('strong',label[0].toUpperCase()+label.slice(1)),el('small',meaning[c.axis]||c.axis,'block'));return n;};
+    ab.append(grid(['Changed setting','Before (A)','After (B)'],D.changes.map(c=>[setting(c),reading(c.before),reading(c.after)]),[],'ab-changes'));
+  }else ab.append(noData('No changed settings in the available build records.'));
+  const sources=el('details');sources.append(el('summary','Evidence sources'));
+  for(const [side,path] of Object.entries(D.dumps))if(path)sources.append(el('p',(side==='baseline'?'Before (A): ':'After (B): ')+path,'detail'));
+  if(D.declaration)sources.append(el('p','User declaration: '+D.declaration,'detail'));
+  if(D.workload_evidence)sources.append(el('p',D.workload_evidence,'sub'));
+  if(D.changes.length)sources.append(grid(['Recorded field','Where it came from'],D.changes.map(c=>[c.field,c.source]),[],'ab-changes'));
+  ab.append(sources);
+}
+if(D.configs){
+  const {baseline:a,candidate:b}=D.configs;
+  const cfg=section('Requested configuration',a.workload.kernel+' · '+a.topology);
+  const at=a.requested.tiling,bt=b.requested.tiling,tiles=[...new Set([...Object.keys(at),...Object.keys(bt)])].sort();
+  cfg.append(grid(['Requested tile','Baseline','Candidate'],tiles.map(k=>[k,at[k],bt[k]]),[1,2]));
+  cfg.append(el('small',a.source+' → '+b.source,'detail'),el('p','Evidence: '+D.output_dir,'detail'));
+}
+if(D.scope_totals.baseline){
+  const {baseline:a,candidate:b}=D.scope_totals,p=section('Selected units','Static totals across listings');
+  p.append(grid(['Measure','Before (A)','After (B)','Difference'],Object.keys(a).map(k=>{
+    const label=k==='units'?'Units':k==='vmem'?'Largest scoped VMEM':names[k];
+    return [label,value(a[k],fmt(k)),value(b[k],fmt(k)),delta(k,a[k]==null||b[k]==null?null:b[k]-a[k],false)];
+  }),[1,2,3]));
+}
+main.append(el('h2','Key deltas','keys-head'));
+const keys=el('div',null,'keys');
+for(const h of D.keys){
+  const k=el('div',null,'key'),name=h.key==='track'?h.detail+' slots':h.key==='opcode'?h.detail:h.key==='status'?'Unit status':names[h.key];
+  k.append(el('small',(D.rows.length>1||h.folder!=='.'?unitLabel(h)+' · ':'')+name));
+  if(h.key==='status')k.append(el('b',h.detail,'delta-value warn'),el('small',unitLabel(h),'detail'));
+  else{
+    const amount=el('b',delta(h.key,h.delta),'delta-value '+tone(h.key,h.delta));k.append(amount);
+    const sub=el('small',null,'detail');sub.append(pair(h.before,h.after,fmt(h.key)));
+    if(h.floor_tracks)sub.append(' · '+h.floor_tracks.map(a=>a?.join(', ')||'n/a').join(' → '));
+    k.append(sub);
+  }keys.append(k);
+}main.append(D.keys.length?keys:noData('No headline deltas.'));
+function core(row){
+  const sec=section('Core, roofline & gap','Baseline → candidate'),rows=[];
+  function metric(k,a,b,d){rows.push([term(names[k]),value(a,fmt(k)),value(b,fmt(k)),el('span',delta(k,d,false),tone(k,d))]);}
+  const ctx=row.schedule_context;
+  function context(k){if(ctx){const a=ctx[0][k],b=ctx[1][k];metric(k,a,b,a!=null&&b!=null?b-a:null);}}
+  rows.push({group:'Schedule & Memory'});
+  for(const k of ['bundles','spills','loop_spills','vmem'])metric(k,row.before[k],row.after[k],row.deltas[k]);
+  for(const k of ['in_loop_bundles','headroom','spill_allocation_bytes'])context(k);
+  rows.push({group:'VLIW Roofline'});context('floor');
+  if(ctx)rows.push(['Floor tracks',...ctx.map(c=>c.floor_tracks?.join(', ')||'n/a'),'—']);
+  for(const [k,d] of Object.entries(row.roofline_deltas))metric(k,d.before,d.after,d.delta_pp);
+  rows.push({group:'Gap & Pipeline'});metric('stretch',row.before.stretch,row.after.stretch,row.deltas.stretch);
+  for(const [k,d] of Object.entries(row.gap_deltas))metric(k,d.before,d.after,d.delta);
+  sec.append(grid(['Metric','Baseline','Candidate','Change'],rows,[1,2,3],'metrics'));
+}
+function tracks(row){
+  const info=chips([el('span','Baseline (top) · Candidate (bottom)')],'legend');
+  const sec=section('Resource tracks (A → B)',info),rows=[];
+  for(const [label,group] of row.groups){rows.push({group:label});for(const n of group){
+    const p=row.track_deltas[n],a=p.before,b=p.after,bar=el('div',null,'overlay');
+    // Reserve separate lanes even if only one side has a reading.
+    for(const v of [a?.slot_use_pct,b?.slot_use_pct]){
+      const lane=v==null?el('i'):fill(v,trackInk(n));bar.append(lane);
+    }
+    rows.push({cls:a?.slots===0&&b?.slots===0?'empty-track':'',cells:[trackLabel(n),bar,pair(a?.slot_use_pct,b?.slot_use_pct,pct),pair(a?.slots,b?.slots,num),pair(a?.saturation_pct,b?.saturation_pct,pct)]});
+  }}
+  sec.append(rows.length?grid(['Track','A / B','Slot use','Slots','Sat.%'],rows,[2,3,4],'tracks'):noData('No resource readings.'));
+}
+function opcodes(row){
+  const info=chips([swatch('Fewer ops',ink.green),swatch('More ops',ink.gold)],'legend');
+  const sec=section('Top opcode deltas',info),ops=(row.opcode_deltas||[]).slice(0,10),max=Math.max(1,...ops.map(o=>Math.abs(o.delta)));
+  const rows=ops.map(o=>{const bar=el('div',null,'bidir'),width=50*Math.abs(o.delta)/max,i=fill(width,o.delta<0?ink.green:ink.gold);
+    i.style.left=(o.delta<0?50-width:50)+'%';bar.append(i);return [o.opcode,value(o.before),value(o.after),bar,el('span',signed(o.delta),tone('opcode',o.delta))];});
+  sec.append(rows.length?grid(['Opcode','Baseline','Candidate','− / +','Δ ops'],rows,[1,2,4],'opcodes'):noData(row.opcode_deltas?'No opcode changes.':'Missing final listing.'));
+}
+for(const row of D.rows){
+  main.append(el('h2',unitLabel(row),'subject'),chips([pill(row.status,row.status==='matched'?'neutral':'gold'),el('small',(row.before_ids.join(', ')||'—')+' → '+(row.after_ids.join(', ')||'—'))],'flagline'));
+  if(row.candidate_name||row.candidate_folder){
+    const candidate={...row,name:row.candidate_name||row.name,folder:row.candidate_folder||row.folder};
+    main.append(el('p','Candidate: '+unitLabel(candidate),'detail'));
+  }
+  if(row.call_site&&(D.declaration||row.candidate_name||row.candidate_folder))main.append(el('p','Call site: '+row.call_site,'detail'));
+  if(row.reason)main.append(noData(row.reason));core(row);
+  if(row.status==='matched'||row.status==='exploratory'){tracks(row);opcodes(row);}
+  if(D.configs){
+    const evidence=section('LLO evidence',unitLabel(row));
+    for(const [side,info] of Object.entries(D.configs)){
+      for(const call of info.calls.filter(c=>c.name===row.name&&c.trace===row.trace&&c.files.bundles)){
+        evidence.append(el('p',side+'/dump/'+call.files.bundles,'sub'));
+        for(const s of D.excerpts.filter(s=>s.side===side&&s.unit===row.name&&s.file===call.files.bundles)){
+          const view=el('details');view.append(el('summary',s.title+' · L'+s.start));
+          const code=el('pre');s.lines.forEach((line,i)=>{const n=i+s.start;
+            code.append(el('span',(s.highlights.includes(n)?'> ':'  ')+n+'  '+line+'\n'));});
+          view.append(code);evidence.append(view);
+        }
+      }
+    }
+  }
+}
+if(!D.rows.length)main.append(noData('No compilation units to compare.'));
+</script></body></html>

@@ -1,0 +1,122 @@
+{
+  "stage": "bench",
+  "baseline_commit": "5fc3de2ef9ec07fe0b76483964011fde8277d28d",
+  "tokamax_commit": "f530cd453597b25e558dcaf388d85d1d264b0af3",
+  "peak_flops_per_second": 918000000000000.0,
+  "peak_source": "issue489 historical 918 TFLOP/s convention",
+  "timing_kind": "host_sync_wall_time_including_dispatch_and_block_until_ready",
+  "device_timing": "not measured here; profile stage preserves XPlane for separate parsing",
+  "process_isolation_recommendation": "Run one variant and one batch per process to avoid cache/residual-memory interference.",
+  "environment": {
+    "python": "3.12.16",
+    "jax": "0.12.1",
+    "jaxlib": "0.12.1",
+    "devices": [
+      "TPU_0(process=0,(0,0,0,0))"
+    ],
+    "device_kind": [
+      "TPU v6 lite"
+    ],
+    "LIBTPU_INIT_ARGS": " --xla_tpu_use_enhanced_launch_barrier=true"
+  },
+  "warmups": 3,
+  "samples": 10,
+  "seed": 0,
+  "segment_mode": "dense",
+  "input_distribution": "normal BF16 * BF16(0.02)",
+  "cases": [
+    {
+      "variant": "rpa_subchunks",
+      "shape_bhsd": [
+        1,
+        96,
+        8192,
+        128
+      ],
+      "dtype": "bfloat16",
+      "causal": true,
+      "tiling": {
+        "block_b": 1,
+        "block_q": 512,
+        "block_k_major": 2048,
+        "block_k": 1024
+      },
+      "status": "pass",
+      "segment_mode": "dense",
+      "host_sync_issued_mfu_percent": 21.813661741435755,
+      "useful_matmul_flops": 1649468768256,
+      "issued_matmul_flops": 1855425871872,
+      "issued_inner_tiles_across_batch_per_head": 144,
+      "issued_flops_evidence": "two Q-subchunk matmuls per KV prefix; source-level count, emitted overlap unverified",
+      "issued_mfu_unavailable_reason": null,
+      "api": "experiment:rpa_q_subchunks_probe",
+      "overlap_status": "source interleaving only; actual hardware overlap unverified",
+      "compile_plus_first_call_seconds": 0.61202972700994,
+      "correctness": {
+        "finite": true,
+        "reference_q_rows": [
+          0,
+          511,
+          1023,
+          1535,
+          2047,
+          2559,
+          3071,
+          3583,
+          4095,
+          4607,
+          5119,
+          5631,
+          6143,
+          6655,
+          7167,
+          7679,
+          8191
+        ],
+        "max_abs_diff": 1.6580335795879364e-05,
+        "mean_abs_diff": 6.207501996868814e-07,
+        "atol": 0.01,
+        "rtol": 0.01,
+        "pass": true,
+        "cosine_similarity": 0.9999999810745266,
+        "relative_l2_error": 0.00019475965676829407
+      },
+      "correctness_scope": "selected production Q rows, all B/H; finite over full output",
+      "host_sync_seconds_raw": [
+        0.00927774899173528,
+        0.009261999002774246,
+        0.009256670004106127,
+        0.009248009009752423,
+        0.009247998998034745,
+        0.009265960004995577,
+        0.009268538997275755,
+        0.009276428987504914,
+        0.009286580010666512,
+        0.009265189000871032
+      ],
+      "host_sync_seconds": {
+        "mean": 0.009265512300771661,
+        "median": 0.009265574502933305,
+        "min": 0.009247998998034745,
+        "max": 0.009286580010666512,
+        "std": 1.1940834774878231e-05,
+        "p5": 0.0092480035033077,
+        "p95": 0.009282606052147457
+      },
+      "host_sync_useful_mfu_percent": 19.3922884817256,
+      "host_sync_mfu_percent_by_latency_stat": {
+        "mean": {
+          "useful": 19.3924186679715,
+          "issued": 21.813808183086213
+        },
+        "median": {
+          "useful": 19.3922884817256,
+          "issued": 21.813661741435755
+        }
+      },
+      "mfu_reporting_note": "Top-level host_sync MFU uses median latency; historical mean-latency MFU is also provided explicitly. Neither uses device-only duration."
+    }
+  ],
+  "finished": true,
+  "has_errors": false
+}

@@ -1,0 +1,13 @@
+{
+  "scope": "Previously saved local status snapshot; not a live queue query",
+  "source": "artifacts/transposed_flow_tpu_ab_20261203/latest_status.json",
+  "as_of": 1796282116.061435,
+  "job": {
+    "id": 170,
+    "name": "xiaoyu-transposed_flow_tpu_job-e1642731",
+    "status": "RUNNING",
+    "start_at": 1796281210.0159035,
+    "end_at": null,
+    "runtime_seconds": 904.8858706951141
+  }
+}

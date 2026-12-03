@@ -1,0 +1,18 @@
+{
+  "source": "results/job-88/summary.json",
+  "shape_bhsd": [
+    1,
+    96,
+    8192,
+    128
+  ],
+  "dtype": "bfloat16",
+  "causal": true,
+  "block_q": 512,
+  "block_k": 1024,
+  "block_k_major": {
+    "control": 2048,
+    "candidate": 8192
+  },
+  "kernel_python_changed": false
+}

@@ -1,0 +1,17 @@
+--- before/rpa_q_subchunks_probe.py
++++ after/rpa_q_subchunks_probe.py
+@@ -93,11 +93,11 @@
+       (((1,), (1,)), ((), ())),
+       preferred_element_type=jnp.float32,
+     )
+-    scores *= sm_scale
++    scores *= sm_scale * math.log2(math.e)
+     scores = jnp.where(kv_columns[None, :] <= rows[:, None], scores, -jnp.inf)
+     m_next = jnp.maximum(m_previous, jnp.max(scores, axis=1))
+-    probabilities = jnp.exp(scores - m_next[:, None])
+-    alpha = jnp.exp(m_previous - m_next)
++    probabilities = jnp.exp2(scores - m_next[:, None])
++    alpha = jnp.exp2(m_previous - m_next)
+     l_next = alpha * l_previous + jnp.sum(probabilities, axis=1)
+     return probabilities, alpha, m_next, l_next
+ 

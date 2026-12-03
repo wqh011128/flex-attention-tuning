@@ -1,0 +1,960 @@
+[
+  {
+    "remote_summary": "/models/skypilot-results/2d633c09474b43338a3fd0d673af2cfc/results/20261130T115527Z_3d5c4f2b39/ir_flex/profile/plugins/profile/2026_11_30_12_02_40/analysis/summary.json",
+    "trace": "/models/skypilot-results/2d633c09474b43338a3fd0d673af2cfc/results/20261130T115527Z_3d5c4f2b39/ir_flex/profile/plugins/profile/2026_11_30_12_02_40/t1v-n-c21fe4ef-w-0.xplane.pb",
+    "source": {
+      "variant": "flex",
+      "issued_matmul_flops": 1855425871872,
+      "useful_matmul_flops": 1649468768256,
+      "report": "/models/skypilot-results/2d633c09474b43338a3fd0d673af2cfc/results/20261130T115527Z_3d5c4f2b39/ir_flex/capture.json"
+    },
+    "groups": [
+      {
+        "plane_index": 1,
+        "plane": "/device:TPU:0",
+        "line_id": 2,
+        "line": "XLA Modules",
+        "name": "jit__lambda(2157161523228552169)",
+        "program_id": "None",
+        "hlo_category": "None",
+        "event_count": 5,
+        "missing_or_invalid_device_duration_count": 0,
+        "events_per_requested_call": 1.0,
+        "aggregated_occurrence_event_count": 0,
+        "device_duration": {
+          "count": 5,
+          "min_ps": 10483523750,
+          "max_ps": 10491191250,
+          "mean_ps": 10487462250,
+          "median_ps": 10488836250,
+          "p5_ps": 10483543750.0,
+          "p95_ps": 10490980250.0,
+          "median_ms": 10.48883625
+        },
+        "engine_hints": [],
+        "samples": [
+          {
+            "device_duration_ps": 10483623750,
+            "device_offset_ps": 12908595000,
+            "num_occurrences": 0,
+            "program_id": null,
+            "step_num": null,
+            "run_id": 95,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 10488836250,
+            "device_offset_ps": 23725452500,
+            "num_occurrences": 0,
+            "program_id": null,
+            "step_num": null,
+            "run_id": 96,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 10490136250,
+            "device_offset_ps": 34495816250,
+            "num_occurrences": 0,
+            "program_id": null,
+            "step_num": null,
+            "run_id": 97,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 10483523750,
+            "device_offset_ps": 45234956250,
+            "num_occurrences": 0,
+            "program_id": null,
+            "step_num": null,
+            "run_id": 98,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 10491191250,
+            "device_offset_ps": 55977503750,
+            "num_occurrences": 0,
+            "program_id": null,
+            "step_num": null,
+            "run_id": 99,
+            "group_id": null
+          }
+        ]
+      },
+      {
+        "plane_index": 1,
+        "plane": "/device:TPU:0",
+        "line_id": 3,
+        "line": "XLA Ops",
+        "name": "%flex_attention_fwd.1 = bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} custom-call(s32[]{:T(128)S(6)} %copy.1, s8[64]{0:T(512)(128)(4,1)} %args_0_.1, s8[64]{0:T(512)(128)(4,1)} %args_1_.1, s8[64]{0:T(512)(128)(4,1)} %args_2_.1, s8[64,2]{1,0:T(8,128)(4,1)S(1)} %copy.args_3_, s8[64]{0:T(512)(128)(4,1)} %args_4_.1, s8[64]{0:T(512)(128)(4,1)} %args_5_.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %args_6_.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %args_7_.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %args_8_.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={s32[], s8[64]{0}, s8[64]{0}, s8[64]{0}, s8[64,2]{1,0}, s8[64]{0}, s8[64]{0}, bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}}, frontend_attributes={kernel_metadata={}}",
+        "program_id": "2157161523228552169",
+        "hlo_category": "custom-call",
+        "event_count": 5,
+        "missing_or_invalid_device_duration_count": 0,
+        "events_per_requested_call": 1.0,
+        "aggregated_occurrence_event_count": 0,
+        "device_duration": {
+          "count": 5,
+          "min_ps": 10482320000,
+          "max_ps": 10489987500,
+          "mean_ps": 10486258500,
+          "median_ps": 10487628750,
+          "p5_ps": 10482340500.0,
+          "p95_ps": 10489776750.0,
+          "median_ms": 10.48762875
+        },
+        "engine_hints": [],
+        "samples": [
+          {
+            "device_duration_ps": 10482422500,
+            "device_offset_ps": 12909795000,
+            "num_occurrences": 0,
+            "program_id": 2157161523228552169,
+            "step_num": null,
+            "run_id": null,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 10487628750,
+            "device_offset_ps": 23726660000,
+            "num_occurrences": 0,
+            "program_id": 2157161523228552169,
+            "step_num": null,
+            "run_id": null,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 10488933750,
+            "device_offset_ps": 34497018750,
+            "num_occurrences": 0,
+            "program_id": 2157161523228552169,
+            "step_num": null,
+            "run_id": null,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 10482320000,
+            "device_offset_ps": 45236160000,
+            "num_occurrences": 0,
+            "program_id": 2157161523228552169,
+            "step_num": null,
+            "run_id": null,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 10489987500,
+            "device_offset_ps": 55978707500,
+            "num_occurrences": 0,
+            "program_id": 2157161523228552169,
+            "step_num": null,
+            "run_id": null,
+            "group_id": null
+          }
+        ]
+      },
+      {
+        "plane_index": 1,
+        "plane": "/device:TPU:0",
+        "line_id": 3,
+        "line": "XLA Ops",
+        "name": "%copy.args_3_ = s8[64,2]{1,0:T(8,128)(4,1)S(1)} copy(s8[64,2]{0,1:T(4,128)(4,1)} %args_3_)",
+        "program_id": "2157161523228552169",
+        "hlo_category": "data formatting",
+        "event_count": 5,
+        "missing_or_invalid_device_duration_count": 0,
+        "events_per_requested_call": 1.0,
+        "aggregated_occurrence_event_count": 0,
+        "device_duration": {
+          "count": 5,
+          "min_ps": 618750,
+          "max_ps": 623750,
+          "mean_ps": 620750,
+          "median_ps": 620000,
+          "p5_ps": 619000.0,
+          "p95_ps": 623250.0,
+          "median_ms": 0.00062
+        },
+        "engine_hints": [],
+        "samples": [
+          {
+            "device_duration_ps": 618750,
+            "device_offset_ps": 12909176250,
+            "num_occurrences": 0,
+            "program_id": 2157161523228552169,
+            "step_num": null,
+            "run_id": null,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 623750,
+            "device_offset_ps": 23726035000,
+            "num_occurrences": 0,
+            "program_id": 2157161523228552169,
+            "step_num": null,
+            "run_id": null,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 620000,
+            "device_offset_ps": 34496397500,
+            "num_occurrences": 0,
+            "program_id": 2157161523228552169,
+            "step_num": null,
+            "run_id": null,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 620000,
+            "device_offset_ps": 45235537500,
+            "num_occurrences": 0,
+            "program_id": 2157161523228552169,
+            "step_num": null,
+            "run_id": null,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 621250,
+            "device_offset_ps": 55978085000,
+            "num_occurrences": 0,
+            "program_id": 2157161523228552169,
+            "step_num": null,
+            "run_id": null,
+            "group_id": null
+          }
+        ]
+      }
+    ],
+    "device_mfu": {
+      "kernel_median_ms": 10.48762875,
+      "issued_percent": 19.27185952754657,
+      "useful_percent": 17.132632932854715,
+      "peak_flops_per_second": 918000000000000.0,
+      "samples": 5,
+      "scope": "One complete Pallas custom-call event per invocation; no summation of nested events"
+    }
+  },
+  {
+    "remote_summary": "/models/skypilot-results/2d633c09474b43338a3fd0d673af2cfc/results/20261130T115527Z_3d5c4f2b39/trace_full_major_b1_s8192_1796040855482674923/plugins/profile/2026_11_30_12_14_16/analysis/summary.json",
+    "trace": "/models/skypilot-results/2d633c09474b43338a3fd0d673af2cfc/results/20261130T115527Z_3d5c4f2b39/trace_full_major_b1_s8192_1796040855482674923/plugins/profile/2026_11_30_12_14_16/t1v-n-c21fe4ef-w-0.xplane.pb",
+    "source": {
+      "variant": "full_major",
+      "issued_matmul_flops": 1855425871872,
+      "useful_matmul_flops": 1649468768256,
+      "report": "/models/skypilot-results/2d633c09474b43338a3fd0d673af2cfc/results/20261130T115527Z_3d5c4f2b39/profile_full_major_dense_b1_bb3114991f.json"
+    },
+    "groups": [
+      {
+        "plane_index": 1,
+        "plane": "/device:TPU:0",
+        "line_id": 2,
+        "line": "XLA Modules",
+        "name": "jit__lambda(7450121675097135371)",
+        "program_id": "None",
+        "hlo_category": "None",
+        "event_count": 5,
+        "missing_or_invalid_device_duration_count": 0,
+        "events_per_requested_call": 1.0,
+        "aggregated_occurrence_event_count": 0,
+        "device_duration": {
+          "count": 5,
+          "min_ps": 9975291250,
+          "max_ps": 9981973750,
+          "mean_ps": 9979512500,
+          "median_ps": 9980447500,
+          "p5_ps": 9975873500.0,
+          "p95_ps": 9981908500.0,
+          "median_ms": 9.9804475
+        },
+        "engine_hints": [],
+        "samples": [
+          {
+            "device_duration_ps": 9980447500,
+            "device_offset_ps": 12196991250,
+            "num_occurrences": 0,
+            "program_id": null,
+            "step_num": null,
+            "run_id": 98,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 9975291250,
+            "device_offset_ps": 22504873750,
+            "num_occurrences": 0,
+            "program_id": null,
+            "step_num": null,
+            "run_id": 99,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 9981973750,
+            "device_offset_ps": 32723588750,
+            "num_occurrences": 0,
+            "program_id": null,
+            "step_num": null,
+            "run_id": 100,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 9981647500,
+            "device_offset_ps": 42938812500,
+            "num_occurrences": 0,
+            "program_id": null,
+            "step_num": null,
+            "run_id": 101,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 9978202500,
+            "device_offset_ps": 53152268750,
+            "num_occurrences": 0,
+            "program_id": null,
+            "step_num": null,
+            "run_id": 102,
+            "group_id": null
+          }
+        ]
+      },
+      {
+        "plane_index": 1,
+        "plane": "/device:TPU:0",
+        "line_id": 3,
+        "line": "XLA Ops",
+        "name": "%flex_attention_fwd.1 = bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} custom-call(s32[]{:T(128)S(6)} %copy.1, s8[64]{0:T(512)(128)(4,1)} %args_0_.1, s8[64]{0:T(512)(128)(4,1)} %args_1_.1, s8[64]{0:T(512)(128)(4,1)} %args_2_.1, s8[64,2]{1,0:T(8,128)(4,1)S(1)} %copy.args_3_, s8[64]{0:T(512)(128)(4,1)} %args_4_.1, s8[64]{0:T(512)(128)(4,1)} %args_5_.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %args_6_.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %args_7_.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %args_8_.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={s32[], s8[64]{0}, s8[64]{0}, s8[64]{0}, s8[64,2]{1,0}, s8[64]{0}, s8[64]{0}, bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}}, frontend_attributes={kernel_metadata={}}",
+        "program_id": "7450121675097135371",
+        "hlo_category": "custom-call",
+        "event_count": 5,
+        "missing_or_invalid_device_duration_count": 0,
+        "events_per_requested_call": 1.0,
+        "aggregated_occurrence_event_count": 0,
+        "device_duration": {
+          "count": 5,
+          "min_ps": 9974098750,
+          "max_ps": 9980781250,
+          "mean_ps": 9978320500,
+          "median_ps": 9979256250,
+          "p5_ps": 9974681500.0,
+          "p95_ps": 9980715750.0,
+          "median_ms": 9.97925625
+        },
+        "engine_hints": [],
+        "samples": [
+          {
+            "device_duration_ps": 9979256250,
+            "device_offset_ps": 12198181250,
+            "num_occurrences": 0,
+            "program_id": 7450121675097135371,
+            "step_num": null,
+            "run_id": null,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 9974098750,
+            "device_offset_ps": 22506065000,
+            "num_occurrences": 0,
+            "program_id": 7450121675097135371,
+            "step_num": null,
+            "run_id": null,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 9980781250,
+            "device_offset_ps": 32724780000,
+            "num_occurrences": 0,
+            "program_id": 7450121675097135371,
+            "step_num": null,
+            "run_id": null,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 9980453750,
+            "device_offset_ps": 42940005000,
+            "num_occurrences": 0,
+            "program_id": 7450121675097135371,
+            "step_num": null,
+            "run_id": null,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 9977012500,
+            "device_offset_ps": 53153458750,
+            "num_occurrences": 0,
+            "program_id": 7450121675097135371,
+            "step_num": null,
+            "run_id": null,
+            "group_id": null
+          }
+        ]
+      },
+      {
+        "plane_index": 1,
+        "plane": "/device:TPU:0",
+        "line_id": 3,
+        "line": "XLA Ops",
+        "name": "%copy.args_3_ = s8[64,2]{1,0:T(8,128)(4,1)S(1)} copy(s8[64,2]{0,1:T(4,128)(4,1)} %args_3_)",
+        "program_id": "7450121675097135371",
+        "hlo_category": "data formatting",
+        "event_count": 5,
+        "missing_or_invalid_device_duration_count": 0,
+        "events_per_requested_call": 1.0,
+        "aggregated_occurrence_event_count": 0,
+        "device_duration": {
+          "count": 5,
+          "min_ps": 641250,
+          "max_ps": 643750,
+          "mean_ps": 642250,
+          "median_ps": 642500,
+          "p5_ps": 641250.0,
+          "p95_ps": 643500.0,
+          "median_ms": 0.0006425
+        },
+        "engine_hints": [],
+        "samples": [
+          {
+            "device_duration_ps": 642500,
+            "device_offset_ps": 12197537500,
+            "num_occurrences": 0,
+            "program_id": 7450121675097135371,
+            "step_num": null,
+            "run_id": null,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 641250,
+            "device_offset_ps": 22505422500,
+            "num_occurrences": 0,
+            "program_id": 7450121675097135371,
+            "step_num": null,
+            "run_id": null,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 642500,
+            "device_offset_ps": 32724136250,
+            "num_occurrences": 0,
+            "program_id": 7450121675097135371,
+            "step_num": null,
+            "run_id": null,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 643750,
+            "device_offset_ps": 42939360000,
+            "num_occurrences": 0,
+            "program_id": 7450121675097135371,
+            "step_num": null,
+            "run_id": null,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 641250,
+            "device_offset_ps": 53152815000,
+            "num_occurrences": 0,
+            "program_id": 7450121675097135371,
+            "step_num": null,
+            "run_id": null,
+            "group_id": null
+          }
+        ]
+      }
+    ],
+    "device_mfu": {
+      "kernel_median_ms": 9.97925625,
+      "issued_percent": 20.253624416855597,
+      "useful_percent": 18.00541936277104,
+      "peak_flops_per_second": 918000000000000.0,
+      "samples": 5,
+      "scope": "One complete Pallas custom-call event per invocation; no summation of nested events"
+    }
+  },
+  {
+    "remote_summary": "/models/skypilot-results/2d633c09474b43338a3fd0d673af2cfc/results/20261130T115527Z_3d5c4f2b39/trace_q_parallel_b1_s8192_1796040906599536627/plugins/profile/2026_11_30_12_15_07/analysis/summary.json",
+    "trace": "/models/skypilot-results/2d633c09474b43338a3fd0d673af2cfc/results/20261130T115527Z_3d5c4f2b39/trace_q_parallel_b1_s8192_1796040906599536627/plugins/profile/2026_11_30_12_15_07/t1v-n-c21fe4ef-w-0.xplane.pb",
+    "source": {
+      "variant": "q_parallel",
+      "issued_matmul_flops": 1855425871872,
+      "useful_matmul_flops": 1649468768256,
+      "report": "/models/skypilot-results/2d633c09474b43338a3fd0d673af2cfc/results/20261130T115527Z_3d5c4f2b39/profile_q_parallel_dense_b1_0341df5670.json"
+    },
+    "groups": [
+      {
+        "plane_index": 1,
+        "plane": "/device:TPU:0",
+        "line_id": 2,
+        "line": "XLA Modules",
+        "name": "jit__lambda(8551343423888055519)",
+        "program_id": "None",
+        "hlo_category": "None",
+        "event_count": 5,
+        "missing_or_invalid_device_duration_count": 0,
+        "events_per_requested_call": 1.0,
+        "aggregated_occurrence_event_count": 0,
+        "device_duration": {
+          "count": 5,
+          "min_ps": 9787846250,
+          "max_ps": 9793493750,
+          "mean_ps": 9791160750,
+          "median_ps": 9791661250,
+          "p5_ps": 9788345250.0,
+          "p95_ps": 9793287250.0,
+          "median_ms": 9.79166125
+        },
+        "engine_hints": [],
+        "samples": [
+          {
+            "device_duration_ps": 9792461250,
+            "device_offset_ps": 11426893750,
+            "num_occurrences": 0,
+            "program_id": null,
+            "step_num": null,
+            "run_id": 98,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 9793493750,
+            "device_offset_ps": 21566432500,
+            "num_occurrences": 0,
+            "program_id": null,
+            "step_num": null,
+            "run_id": 99,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 9787846250,
+            "device_offset_ps": 31594282500,
+            "num_occurrences": 0,
+            "program_id": null,
+            "step_num": null,
+            "run_id": 100,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 9791661250,
+            "device_offset_ps": 41634005000,
+            "num_occurrences": 0,
+            "program_id": null,
+            "step_num": null,
+            "run_id": 101,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 9790341250,
+            "device_offset_ps": 51682915000,
+            "num_occurrences": 0,
+            "program_id": null,
+            "step_num": null,
+            "run_id": 102,
+            "group_id": null
+          }
+        ]
+      },
+      {
+        "plane_index": 1,
+        "plane": "/device:TPU:0",
+        "line_id": 3,
+        "line": "XLA Ops",
+        "name": "%dense_q_parallel_full_kv_probe.1 = bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} custom-call(bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %q_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %k_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %v_ref.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}}, frontend_attributes={kernel_metadata={}}",
+        "program_id": "8551343423888055519",
+        "hlo_category": "custom-call",
+        "event_count": 5,
+        "missing_or_invalid_device_duration_count": 0,
+        "events_per_requested_call": 1.0,
+        "aggregated_occurrence_event_count": 0,
+        "device_duration": {
+          "count": 5,
+          "min_ps": 9787822500,
+          "max_ps": 9793470000,
+          "mean_ps": 9791137250,
+          "median_ps": 9791637500,
+          "p5_ps": 9788321750.0,
+          "p95_ps": 9793263500.0,
+          "median_ms": 9.7916375
+        },
+        "engine_hints": [],
+        "samples": [
+          {
+            "device_duration_ps": 9792437500,
+            "device_offset_ps": 11426917500,
+            "num_occurrences": 0,
+            "program_id": 8551343423888055519,
+            "step_num": null,
+            "run_id": null,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 9793470000,
+            "device_offset_ps": 21566456250,
+            "num_occurrences": 0,
+            "program_id": 8551343423888055519,
+            "step_num": null,
+            "run_id": null,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 9787822500,
+            "device_offset_ps": 31594306250,
+            "num_occurrences": 0,
+            "program_id": 8551343423888055519,
+            "step_num": null,
+            "run_id": null,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 9791637500,
+            "device_offset_ps": 41634028750,
+            "num_occurrences": 0,
+            "program_id": 8551343423888055519,
+            "step_num": null,
+            "run_id": null,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 9790318750,
+            "device_offset_ps": 51682937500,
+            "num_occurrences": 0,
+            "program_id": 8551343423888055519,
+            "step_num": null,
+            "run_id": null,
+            "group_id": null
+          }
+        ]
+      }
+    ],
+    "device_mfu": {
+      "kernel_median_ms": 9.7916375,
+      "issued_percent": 20.641706563080877,
+      "useful_percent": 18.350423380134725,
+      "peak_flops_per_second": 918000000000000.0,
+      "samples": 5,
+      "scope": "One complete Pallas custom-call event per invocation; no summation of nested events"
+    }
+  },
+  {
+    "remote_summary": "/models/skypilot-results/2d633c09474b43338a3fd0d673af2cfc/results/20261130T115527Z_3d5c4f2b39/trace_rpa_subchunks_b1_s8192_1796040958682820152/plugins/profile/2026_11_30_12_15_59/analysis/summary.json",
+    "trace": "/models/skypilot-results/2d633c09474b43338a3fd0d673af2cfc/results/20261130T115527Z_3d5c4f2b39/trace_rpa_subchunks_b1_s8192_1796040958682820152/plugins/profile/2026_11_30_12_15_59/t1v-n-c21fe4ef-w-0.xplane.pb",
+    "source": {
+      "variant": "rpa_subchunks",
+      "issued_matmul_flops": 1855425871872,
+      "useful_matmul_flops": 1649468768256,
+      "report": "/models/skypilot-results/2d633c09474b43338a3fd0d673af2cfc/results/20261130T115527Z_3d5c4f2b39/profile_rpa_subchunks_dense_b1_5641fbffdd.json"
+    },
+    "groups": [
+      {
+        "plane_index": 1,
+        "plane": "/device:TPU:0",
+        "line_id": 2,
+        "line": "XLA Modules",
+        "name": "jit__lambda(149770524827620897)",
+        "program_id": "None",
+        "hlo_category": "None",
+        "event_count": 5,
+        "missing_or_invalid_device_duration_count": 0,
+        "events_per_requested_call": 1.0,
+        "aggregated_occurrence_event_count": 0,
+        "device_duration": {
+          "count": 5,
+          "min_ps": 9040802500,
+          "max_ps": 9047800000,
+          "mean_ps": 9043164000,
+          "median_ps": 9041475000,
+          "p5_ps": 9040876500.0,
+          "p95_ps": 9047154000.0,
+          "median_ms": 9.041475
+        },
+        "engine_hints": [],
+        "samples": [
+          {
+            "device_duration_ps": 9044570000,
+            "device_offset_ps": 11444485000,
+            "num_occurrences": 0,
+            "program_id": null,
+            "step_num": null,
+            "run_id": 98,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 9040802500,
+            "device_offset_ps": 20807808750,
+            "num_occurrences": 0,
+            "program_id": null,
+            "step_num": null,
+            "run_id": 99,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 9041172500,
+            "device_offset_ps": 30093352500,
+            "num_occurrences": 0,
+            "program_id": null,
+            "step_num": null,
+            "run_id": 100,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 9041475000,
+            "device_offset_ps": 39357145000,
+            "num_occurrences": 0,
+            "program_id": null,
+            "step_num": null,
+            "run_id": 101,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 9047800000,
+            "device_offset_ps": 48642068750,
+            "num_occurrences": 0,
+            "program_id": null,
+            "step_num": null,
+            "run_id": 102,
+            "group_id": null
+          }
+        ]
+      },
+      {
+        "plane_index": 1,
+        "plane": "/device:TPU:0",
+        "line_id": 3,
+        "line": "XLA Ops",
+        "name": "%rpa_q_subchunks_full_kv_probe.1 = bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} custom-call(bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %q_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %k_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %v_ref.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}}, frontend_attributes={kernel_metadata={}}",
+        "program_id": "149770524827620897",
+        "hlo_category": "custom-call",
+        "event_count": 5,
+        "missing_or_invalid_device_duration_count": 0,
+        "events_per_requested_call": 1.0,
+        "aggregated_occurrence_event_count": 0,
+        "device_duration": {
+          "count": 5,
+          "min_ps": 9040780000,
+          "max_ps": 9047777500,
+          "mean_ps": 9043140500,
+          "median_ps": 9041451250,
+          "p5_ps": 9040853750.0,
+          "p95_ps": 9047131000.0,
+          "median_ms": 9.04145125
+        },
+        "engine_hints": [],
+        "samples": [
+          {
+            "device_duration_ps": 9044545000,
+            "device_offset_ps": 11444508750,
+            "num_occurrences": 0,
+            "program_id": 149770524827620897,
+            "step_num": null,
+            "run_id": null,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 9040780000,
+            "device_offset_ps": 20807831250,
+            "num_occurrences": 0,
+            "program_id": 149770524827620897,
+            "step_num": null,
+            "run_id": null,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 9041148750,
+            "device_offset_ps": 30093376250,
+            "num_occurrences": 0,
+            "program_id": 149770524827620897,
+            "step_num": null,
+            "run_id": null,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 9041451250,
+            "device_offset_ps": 39357168750,
+            "num_occurrences": 0,
+            "program_id": 149770524827620897,
+            "step_num": null,
+            "run_id": null,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 9047777500,
+            "device_offset_ps": 48642091250,
+            "num_occurrences": 0,
+            "program_id": 149770524827620897,
+            "step_num": null,
+            "run_id": null,
+            "group_id": null
+          }
+        ]
+      }
+    ],
+    "device_mfu": {
+      "kernel_median_ms": 9.04145125,
+      "issued_percent": 22.354387858592812,
+      "useful_percent": 19.872992591737294,
+      "peak_flops_per_second": 918000000000000.0,
+      "samples": 5,
+      "scope": "One complete Pallas custom-call event per invocation; no summation of nested events"
+    }
+  },
+  {
+    "remote_summary": "/models/skypilot-results/13fbd7ac25b140d98cc4c399add72fbf/results/20261130T122048Z_8876834bad/ir_rpa_subchunks/profile/plugins/profile/2026_11_30_12_32_04/analysis/summary.json",
+    "trace": "/models/skypilot-results/13fbd7ac25b140d98cc4c399add72fbf/results/20261130T122048Z_8876834bad/ir_rpa_subchunks/profile/plugins/profile/2026_11_30_12_32_04/t1v-n-c21fe4ef-w-0.xplane.pb",
+    "source": {
+      "variant": "rpa_subchunks",
+      "issued_matmul_flops": 1855425871872,
+      "useful_matmul_flops": 1649468768256,
+      "report": "/models/skypilot-results/13fbd7ac25b140d98cc4c399add72fbf/results/20261130T122048Z_8876834bad/ir_rpa_subchunks/capture.json"
+    },
+    "groups": [
+      {
+        "plane_index": 1,
+        "plane": "/device:TPU:0",
+        "line_id": 2,
+        "line": "XLA Modules",
+        "name": "jit__lambda(149770524827620897)",
+        "program_id": "None",
+        "hlo_category": "None",
+        "event_count": 5,
+        "missing_or_invalid_device_duration_count": 0,
+        "events_per_requested_call": 1.0,
+        "aggregated_occurrence_event_count": 0,
+        "device_duration": {
+          "count": 5,
+          "min_ps": 9030343750,
+          "max_ps": 9041207500,
+          "mean_ps": 9035246750,
+          "median_ps": 9032897500,
+          "p5_ps": 9030752500.0,
+          "p95_ps": 9040845500.0,
+          "median_ms": 9.0328975
+        },
+        "engine_hints": [],
+        "samples": [
+          {
+            "device_duration_ps": 9032897500,
+            "device_offset_ps": 12024157500,
+            "num_occurrences": 0,
+            "program_id": null,
+            "step_num": null,
+            "run_id": 19,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 9030343750,
+            "device_offset_ps": 21325878750,
+            "num_occurrences": 0,
+            "program_id": null,
+            "step_num": null,
+            "run_id": 20,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 9041207500,
+            "device_offset_ps": 30572037500,
+            "num_occurrences": 0,
+            "program_id": null,
+            "step_num": null,
+            "run_id": 21,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 9032387500,
+            "device_offset_ps": 39822466250,
+            "num_occurrences": 0,
+            "program_id": null,
+            "step_num": null,
+            "run_id": 22,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 9039397500,
+            "device_offset_ps": 49081448750,
+            "num_occurrences": 0,
+            "program_id": null,
+            "step_num": null,
+            "run_id": 23,
+            "group_id": null
+          }
+        ]
+      },
+      {
+        "plane_index": 1,
+        "plane": "/device:TPU:0",
+        "line_id": 3,
+        "line": "XLA Ops",
+        "name": "%rpa_q_subchunks_full_kv_probe.1 = bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} custom-call(bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %q_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %k_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %v_ref.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}}, frontend_attributes={kernel_metadata={}}",
+        "program_id": "149770524827620897",
+        "hlo_category": "custom-call",
+        "event_count": 5,
+        "missing_or_invalid_device_duration_count": 0,
+        "events_per_requested_call": 1.0,
+        "aggregated_occurrence_event_count": 0,
+        "device_duration": {
+          "count": 5,
+          "min_ps": 9030320000,
+          "max_ps": 9041183750,
+          "mean_ps": 9035222750,
+          "median_ps": 9032872500,
+          "p5_ps": 9030728750.0,
+          "p95_ps": 9040821750.0,
+          "median_ms": 9.0328725
+        },
+        "engine_hints": [],
+        "samples": [
+          {
+            "device_duration_ps": 9032872500,
+            "device_offset_ps": 12024181250,
+            "num_occurrences": 0,
+            "program_id": 149770524827620897,
+            "step_num": null,
+            "run_id": null,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 9030320000,
+            "device_offset_ps": 21325902500,
+            "num_occurrences": 0,
+            "program_id": 149770524827620897,
+            "step_num": null,
+            "run_id": null,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 9041183750,
+            "device_offset_ps": 30572060000,
+            "num_occurrences": 0,
+            "program_id": 149770524827620897,
+            "step_num": null,
+            "run_id": null,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 9032363750,
+            "device_offset_ps": 39822490000,
+            "num_occurrences": 0,
+            "program_id": 149770524827620897,
+            "step_num": null,
+            "run_id": null,
+            "group_id": null
+          },
+          {
+            "device_duration_ps": 9039373750,
+            "device_offset_ps": 49081472500,
+            "num_occurrences": 0,
+            "program_id": 149770524827620897,
+            "step_num": null,
+            "run_id": null,
+            "group_id": null
+          }
+        ],
+        "selected_for_mfu": true,
+        "median_device_mfu_percent": {
+          "issued": 22.375618392383906,
+          "useful": 19.89186648098973
+        },
+        "mfu_scope_note": "One explicitly selected event group, one event per requested call. Confirm its program_id/name matches the intended whole program or whole kernel; this parser does not infer that semantic mapping."
+      }
+    ],
+    "device_mfu": {
+      "kernel_median_ms": 9.0328725,
+      "issued_percent": 22.375618392383906,
+      "useful_percent": 19.89186648098973,
+      "peak_flops_per_second": 918000000000000.0,
+      "samples": 5,
+      "scope": "One complete Pallas custom-call event per invocation; no summation of nested events"
+    }
+  }
+]

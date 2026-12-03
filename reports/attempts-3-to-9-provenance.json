@@ -1,0 +1,452 @@
+{
+  "date": "2026-12-03",
+  "source": "Existing local experiment artifacts; no new TPU measurements",
+  "readme_base_commit": "a68efcb77b8cd5489ada8cbc7da9848552a6ecde",
+  "files": [
+    {
+      "path": "reports/idea-7/dense/summary.json",
+      "source": "artifacts/lloscope_base2_ab_20261203/summary.json",
+      "sha256": "e1553bb650541062010e1bb97117ab896412fa375ed661758073999add0f1713",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "reports/idea-7/dense/axes.json",
+      "source": "artifacts/lloscope_base2_ab_20261203/axes.json",
+      "sha256": "05d766ca67c69fd63abce6c1d7c415efa156bd02224c5531a9aac5b745ac43da",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "reports/idea-7/dense/tool_provenance.json",
+      "source": "artifacts/lloscope_base2_ab_20261203/tool_provenance.json",
+      "sha256": "942f7adcce45da72348130fbc7f7ce01778d7dcfd301b557cf6c5319b3c9a1cd",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "reports/idea-7/dense/diff.html",
+      "source": "artifacts/lloscope_base2_ab_20261203/comparison.html",
+      "sha256": "c3f50b5345ef13e202a5c0fa0c77d29eb40a09562350016e1cdc6b8eaba5bc28",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "reports/idea-7/dense/diff.json",
+      "source": "artifacts/lloscope_base2_ab_20261203/comparison.json",
+      "sha256": "32cd089556ffec47ac0af599da9f881a86d9e7496c35be242a268759824f7c26",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "reports/idea-7/dense/three_line_change.diff",
+      "source": "artifacts/lloscope_base2_ab_20261203/three_line_change.diff",
+      "sha256": "85da5ffabaf76fddced1b67d2b1ecc890829d39580ae1b9e6496df176a12a8a4",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "reports/idea-7/dense/source_diff_verification.json",
+      "source": "artifacts/lloscope_base2_ab_20261203/source_diff_verification.json",
+      "sha256": "71193636e84d873003855e671009ff11a445868fd32bd8d54f0172ac2af76274",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "reports/idea-7/dense/bundle_count_audit.json",
+      "source": "artifacts/lloscope_base2_ab_20261203/bundle_count_audit.json",
+      "sha256": "841a552a90e72d225022213c60c66aaac3fd850bc93ef8a18df37101eae1dd13",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "reports/idea-7/dense/control/scan.html",
+      "source": "artifacts/lloscope_base2_ab_20261203/before/report.html",
+      "sha256": "2e1832b8666e5c3dab6807170eceeab66c96a7220b22820fc9cd4e72cae783c7",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "reports/idea-7/dense/control/scan.json",
+      "source": "artifacts/lloscope_base2_ab_20261203/before/unit.json",
+      "sha256": "3129076fa903bb74565e6ac37baf821e98333afde00f50e2a950a935734f56fa",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "configs/idea-7-control.json",
+      "source": "artifacts/lloscope_base2_ab_20261203/before/contract.json",
+      "sha256": "8ee1d2693558f8440be3febdf912fa90b7804d83868017e8412bc6bc121f4dfe",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "reports/idea-7/dense/control/kernel.py",
+      "source": "artifacts/lloscope_base2_ab_20261203/before/rpa_q_subchunks_probe.py",
+      "sha256": "8e6bffcb41d2bfaa97a4faa08c9e6168b183fd64ef6ac312fc0968d82797b676",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "reports/idea-7/dense/candidate/scan.html",
+      "source": "artifacts/lloscope_base2_ab_20261203/after/report.html",
+      "sha256": "6712858d947908ebf8365420664b39f0b1e9ce619723d507d54586b8b9fd853c",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "reports/idea-7/dense/candidate/scan.json",
+      "source": "artifacts/lloscope_base2_ab_20261203/after/unit.json",
+      "sha256": "f700b076f1e8e22abbac417a4bd6dc7ceb92257eec0a8e8eedd01240398e4bc3",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "configs/idea-7-candidate.json",
+      "source": "artifacts/lloscope_base2_ab_20261203/after/contract.json",
+      "sha256": "f07f8da3ca222645dddb9e93e4a104a349e7213d4134302066b249eaca27b508",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "reports/idea-7/dense/candidate/kernel.py",
+      "source": "artifacts/lloscope_base2_ab_20261203/after/rpa_q_subchunks_probe.py",
+      "sha256": "33c79f4875d2c303d7325ba7eb07a5791d68b5a0f466dfe6ea0508048d81ced3",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "reports/idea-8/dense/summary.json",
+      "source": "artifacts/lloscope_first_kv_ab_20261203/summary.json",
+      "sha256": "7fc18c5ae824856fda05dec5d08d9b8e719132c91e9fcb5916c1277957c27d06",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "reports/idea-8/dense/axes.json",
+      "source": "artifacts/lloscope_first_kv_ab_20261203/axes.json",
+      "sha256": "814436f316b6a9ca99c60c81660a3a05cbc146e45744d019819c2b004ae92f12",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "reports/idea-8/dense/tool_provenance.json",
+      "source": "artifacts/lloscope_first_kv_ab_20261203/tool_provenance.json",
+      "sha256": "521d4b3c8b92d608d5de6cf9bf8feeb7a9b9da1c3f0c4d1ce8cb17cc913e694f",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "reports/idea-8/dense/diff.html",
+      "source": "artifacts/lloscope_first_kv_ab_20261203/native_comparison.html",
+      "sha256": "bade3e74944d168a3307d7c68659cc15d0872967013458d9c5c6f0b3564b017e",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "reports/idea-8/dense/diff.json",
+      "source": "artifacts/lloscope_first_kv_ab_20261203/native_comparison.json",
+      "sha256": "db2a220181a97610975721653762f4573bd8adaf7ac730149ab723684c65603e",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "reports/idea-8/dense/cpu_correctness.json",
+      "source": "artifacts/lloscope_first_kv_ab_20261203/cpu_correctness.json",
+      "sha256": "57c129a7e8856ec6429dc4b7dcb641a1e016144e603b1885f0db8623072dad8b",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "reports/idea-8/dense/sources.json",
+      "source": "artifacts/lloscope_first_kv_ab_20261203/sources.json",
+      "sha256": "9ff57da227b292abebb8ab23873fa03c79ee7549a4eaca1f008e5790bf3aa4de",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "reports/idea-8/dense/source.diff",
+      "source": "artifacts/lloscope_first_kv_ab_20261203/source.diff",
+      "sha256": "65ea6eb050362063131bab7e2de3b1384a04a375768216a675d310d88c72be19",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "reports/idea-8/dense/region_comparison.json",
+      "source": "artifacts/lloscope_first_kv_ab_20261203/region_comparison.json",
+      "sha256": "7f2b1cc5e34c4c86ce69326b46e0a219d5a51f662d6b8c35e20f5158b2add110",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "reports/idea-8/dense/control/scan.html",
+      "source": "artifacts/lloscope_first_kv_ab_20261203/before/report.html",
+      "sha256": "e44874421f260e7aa68351580c7a3c0d3df6f40551fc6126b15d18ae18936bdc",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "reports/idea-8/dense/control/scan.json",
+      "source": "artifacts/lloscope_first_kv_ab_20261203/before/unit.json",
+      "sha256": "87a81f5d625d09cb47c01957212ccea0cfda4026b7dc060624490c08c1497e7c",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "configs/idea-8-control.json",
+      "source": "artifacts/lloscope_first_kv_ab_20261203/before/contract.json",
+      "sha256": "dcc65e8d6e46cac8659cc0ac36388a1206e656505b569a7f37b8a2fa584cb6b6",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "reports/idea-8/dense/control/kernel.py",
+      "source": "artifacts/lloscope_first_kv_ab_20261203/before/kernel.py",
+      "sha256": "c91154eebc5a7c60ab131b316ceb3db940f0664d0a9f8e05f70fdc6d98dda0f2",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "reports/idea-8/dense/candidate/scan.html",
+      "source": "artifacts/lloscope_first_kv_ab_20261203/after/report.html",
+      "sha256": "b259f5e9f2950abd4b8df0eb8f6b471f4f6d86dac0cc4226bde3a6b2e9cb170b",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "reports/idea-8/dense/candidate/scan.json",
+      "source": "artifacts/lloscope_first_kv_ab_20261203/after/unit.json",
+      "sha256": "b710e31449a45357e02a44a46d6662060bd226a973e6ff9e77b3c074b5c4303a",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "configs/idea-8-candidate.json",
+      "source": "artifacts/lloscope_first_kv_ab_20261203/after/contract.json",
+      "sha256": "0f3dba500430a42f98dc59fba1741ada1a8ce4c94a89d44862a2e41f98c2deb8",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "reports/idea-8/dense/candidate/kernel.py",
+      "source": "artifacts/lloscope_first_kv_ab_20261203/after/kernel.py",
+      "sha256": "d6fe5c6e7262469d4da4aad29c5aa210960aedd8ac4625101a43a6d225767106",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "reports/idea-9/dense/summary.json",
+      "source": "artifacts/lloscope_transposed_flow_ab_20261203/summary.json",
+      "sha256": "f96de8b4758157d1474c98fa156726789270d76c13d64de775b2ebc797e31b32",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "reports/idea-9/dense/axes.json",
+      "source": "artifacts/lloscope_transposed_flow_ab_20261203/axes.json",
+      "sha256": "fb86b517462ed25ab44fd0885a53b5d78f04f7b01b19a3589065f6baec0c641c",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "reports/idea-9/dense/tool_provenance.json",
+      "source": "artifacts/lloscope_transposed_flow_ab_20261203/tool_provenance.json",
+      "sha256": "4d82df870d03bb90ec7cb831bc91ce99775d3d11ae5689d7bdb690b6c380edb7",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "reports/idea-9/dense/diff.html",
+      "source": "artifacts/lloscope_transposed_flow_ab_20261203/native_comparison.html",
+      "sha256": "8dc21a0b852afd5895f0916fe0f3ab3ab44b9cf2624ab212e5135f2b867b6553",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "reports/idea-9/dense/diff.json",
+      "source": "artifacts/lloscope_transposed_flow_ab_20261203/native_comparison.json",
+      "sha256": "b2be0050df7434a4243dac38685c2219dc48c5cce79d4daaa67c4374f07f05db",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "reports/idea-9/dense/cpu_correctness.json",
+      "source": "artifacts/lloscope_transposed_flow_ab_20261203/cpu_correctness.json",
+      "sha256": "29bb8544697b2d892016015169281b361261b1e56210b37e22a1196436fef3a7",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "reports/idea-9/dense/sources.json",
+      "source": "artifacts/lloscope_transposed_flow_ab_20261203/sources.json",
+      "sha256": "14bd0e5a9429f3464331130f79383c0faa043b1a7dd953de3359018319905dde",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "reports/idea-9/dense/source.diff",
+      "source": "artifacts/lloscope_transposed_flow_ab_20261203/source.diff",
+      "sha256": "2293c2f6ded2dcfd6575da97c41912028273ee47a83e6c94f75892f3b63cda2d",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "reports/idea-9/dense/control/scan.html",
+      "source": "artifacts/lloscope_transposed_flow_ab_20261203/before/report.html",
+      "sha256": "db64031d9b7d2b3ede7ac7b9a3a02e58e4d5905032d4ee2b3d111acd2a80184f",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "reports/idea-9/dense/control/scan.json",
+      "source": "artifacts/lloscope_transposed_flow_ab_20261203/before/unit.json",
+      "sha256": "a194531893c34da8e9e39aac7f66990a4fa406c5fb70ac6d0c77677cd516ae5f",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "configs/idea-9-control.json",
+      "source": "artifacts/lloscope_transposed_flow_ab_20261203/before/contract.json",
+      "sha256": "9c772e0f4e81e85f4e8b8cb10236e70915f5ab586940892d0c39629ace0489d7",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "reports/idea-9/dense/control/kernel.py",
+      "source": "artifacts/lloscope_transposed_flow_ab_20261203/before/kernel.py",
+      "sha256": "8e6bffcb41d2bfaa97a4faa08c9e6168b183fd64ef6ac312fc0968d82797b676",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "reports/idea-9/dense/candidate/scan.html",
+      "source": "artifacts/lloscope_transposed_flow_ab_20261203/after/report.html",
+      "sha256": "f4718bcbb9f31fe37d1ea6323001d6e600a6cf4360f1d35f43f0a6a34fbdd25e",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "reports/idea-9/dense/candidate/scan.json",
+      "source": "artifacts/lloscope_transposed_flow_ab_20261203/after/unit.json",
+      "sha256": "2fa11625ef0c0226a159383f5fd41359b46b3a546b9e93b359dff97414e2d61a",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "configs/idea-9-candidate.json",
+      "source": "artifacts/lloscope_transposed_flow_ab_20261203/after/contract.json",
+      "sha256": "e821e39a4e2516118466d1feaa7ac133458fd271c2989d2b1fc124ca8713424d",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "reports/idea-9/dense/candidate/kernel.py",
+      "source": "artifacts/lloscope_transposed_flow_ab_20261203/after/kernel.py",
+      "sha256": "c91154eebc5a7c60ab131b316ceb3db940f0664d0a9f8e05f70fdc6d98dda0f2",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-79/bench_flex_dense_b1_4dd9b94a71.json",
+      "source": "artifacts/job_79/results/20261130T115527Z_3d5c4f2b39/bench_flex_dense_b1_4dd9b94a71.json",
+      "sha256": "45d535ac3a0d274c0169c4516746d889c0c31387a58f3095c77012dd61d6a1c0",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-79/bench_flex_dense_b1_km_1024_de73afcc7d.json",
+      "source": "artifacts/job_79/results/20261130T115527Z_3d5c4f2b39/bench_flex_dense_b1_km_1024_de73afcc7d.json",
+      "sha256": "3d3542262ec3e4300ae350a01d724985b4f3f63bef14fc59d4db28fa71765c25",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-79/bench_full_major_dense_b1_32bb70128e.json",
+      "source": "artifacts/job_79/results/20261130T115527Z_3d5c4f2b39/bench_full_major_dense_b1_32bb70128e.json",
+      "sha256": "a7fe98397411efaa6d4cf7ae94951a2adf20120933a0c576b0a5df81b2e270cd",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-79/bench_full_major_dense_b1_km_1024_7b40ae0cdd.json",
+      "source": "artifacts/job_79/results/20261130T115527Z_3d5c4f2b39/bench_full_major_dense_b1_km_1024_7b40ae0cdd.json",
+      "sha256": "01da54d9eb8acc77a95e0cd280c998768cd91ce799417232dd58a56104850ef1",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-79/bench_q_parallel_dense_b1_ae2bb0f72d.json",
+      "source": "artifacts/job_79/results/20261130T115527Z_3d5c4f2b39/bench_q_parallel_dense_b1_ae2bb0f72d.json",
+      "sha256": "f6577049a561e4b792b06115001dbe7d515cef85dfc8cb7fa72f550502e91efc",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-79/bench_rpa_subchunks_dense_b1_c8ae646532.json",
+      "source": "artifacts/job_79/results/20261130T115527Z_3d5c4f2b39/bench_rpa_subchunks_dense_b1_c8ae646532.json",
+      "sha256": "20d0612fb669e50b48650e5138e59fad26b0d7aaabeaa1938d5433a4e9062f90",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-79/correctness_flex_dense_b1_f00c376b9f.json",
+      "source": "artifacts/job_79/results/20261130T115527Z_3d5c4f2b39/correctness_flex_dense_b1_f00c376b9f.json",
+      "sha256": "b01074a97ba930d900ff215b39c3a412ad25670160023c55e6f1ccb1db2217e6",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-79/correctness_full_major_dense_b1_aaa90098aa.json",
+      "source": "artifacts/job_79/results/20261130T115527Z_3d5c4f2b39/correctness_full_major_dense_b1_aaa90098aa.json",
+      "sha256": "40b6a7d382b8e662f85aee792814a57ecd9d21f40e3ae1184cf8678c0d8ca1ac",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-79/correctness_q_parallel_dense_b1_9ddfdfb8eb.json",
+      "source": "artifacts/job_79/results/20261130T115527Z_3d5c4f2b39/correctness_q_parallel_dense_b1_9ddfdfb8eb.json",
+      "sha256": "97728b21c54a4bb1d85792fe92cd77771bc0bedcfbb33143156c66c14ea5d779",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-79/correctness_rpa_subchunks_dense_b1_8d51943204.json",
+      "source": "artifacts/job_79/results/20261130T115527Z_3d5c4f2b39/correctness_rpa_subchunks_dense_b1_8d51943204.json",
+      "sha256": "b502de41fdbff3d70fa7d53dc843e91a9f2141f6dbc749764da9264f9d634bec",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-81/device_timing_compact.json",
+      "source": "artifacts/job_81/auxiliary/device_timing_compact.json",
+      "sha256": "2b107bc436c7c23e026b2b0a0283ba38469031d53995a56729ec00d059348896",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-88/summary.json",
+      "source": "artifacts/job_88/summary.json",
+      "sha256": "239ea82db54d094102edbbf159453fe29f751acfda256b7ea332c533f698e09f",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "reports/idea-4/dense/summary.json",
+      "source": "artifacts/job_88/summary.json",
+      "sha256": "239ea82db54d094102edbbf159453fe29f751acfda256b7ea332c533f698e09f",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-102/comparison.json",
+      "source": "artifacts/job_102/results/20261201T084536Z_combined_c63b2f/comparison.json",
+      "sha256": "a2af1da3d301b23bcb2789b238f14835e9098237b4dbec01bdf299905e071018",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "reports/idea-6/dense/control/mosaic.mlir",
+      "source": "artifacts/job_102/results/20261201T084536Z_combined_c63b2f/ir_flex/mosaic_0000.mlir",
+      "sha256": "077034f608497c2b6c529889f83b8a12dd0688f13d85f7dda7549385cbc4d7c4",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "configs/idea-6-control-capture.json",
+      "source": "artifacts/job_102/results/20261201T084536Z_combined_c63b2f/ir_flex/capture.json",
+      "sha256": "93c8ad9e175d1c86de6ee085984100c97db2ea84fd5082b794cbf03ed67236bb",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "reports/idea-6/dense/candidate/mosaic.mlir",
+      "source": "artifacts/job_102/results/20261201T084536Z_combined_c63b2f/ir_rpa_subchunks/mosaic_0000.mlir",
+      "sha256": "b60bffe3c6c323ef827ca10029443435f71da5c081752941ae42c5aff374112b",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "configs/idea-6-candidate-capture.json",
+      "source": "artifacts/job_102/results/20261201T084536Z_combined_c63b2f/ir_rpa_subchunks/capture.json",
+      "sha256": "f8b8fd732fe246e69ca2b282ab855bd66991a71931844a1768ff6fec15260043",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "reports/idea-6/dense/candidate/evidence/spill-excerpt.txt",
+      "source": "artifacts/job_102/results/20261201T084536Z_combined_c63b2f/ir_rpa_subchunks/jf/1796115377729756125-rpa_q_subchunks_full_kv_probe.1-01-final_bundles.txt",
+      "kind": "lines 138-145 excerpt",
+      "original_sha256": "fc3198fbbe4ea3f60f772ea87334735fbb8b6ebb243058c169aa098478bfcfdb",
+      "sha256": "15589c2f414294816f6c00fdb4c712d8929c1ad793c6765265b046222bca232d"
+    },
+    {
+      "path": "reports/idea-6/dense/candidate/scan.html",
+      "source": "artifacts/wsl_combined_lloscope_20261202/results/original_report.html",
+      "sha256": "202e569aca3248a0ccc2a3bc8b2698aaabf6c35952cf3b9c6bb000b9484c052d",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "reports/idea-6/dense/metrics_audit.json",
+      "source": "artifacts/wsl_combined_lloscope_20261202/results/metrics_audit.json",
+      "sha256": "b4ab459f7ff32c674a0cdd69291136a8d58b3d53bde3e07520d95dccf236c1d4",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "reports/idea-3/dense/source/flex_full_major.py",
+      "source": "experiments/flex_full_major.py",
+      "sha256": "ff041fa45e64bc5971c48dd0e8fc39ec037574e5e71239620edfff42d985d2b8",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "reports/idea-5/dense/source/dense_q_parallel_probe.py",
+      "source": "experiments/dense_q_parallel_probe.py",
+      "sha256": "e69219bfcae816360a44c310af067f8deec99c72a2cd9c0ad471fb658d72de02",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "reports/idea-6/dense/source/rpa_q_subchunks_probe.py",
+      "source": "artifacts/job_102/combined_candidate_profile/rpa_q_subchunks_probe.py",
+      "sha256": "8e6bffcb41d2bfaa97a4faa08c9e6168b183fd64ef6ac312fc0968d82797b676",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "reports/idea-9/dense/source/rpa_q_subchunks_transposed_flow_probe.py",
+      "source": "artifacts/lloscope_transposed_flow_ab_20261203/after/kernel.py",
+      "sha256": "c91154eebc5a7c60ab131b316ceb3db940f0664d0a9f8e05f70fdc6d98dda0f2",
+      "kind": "unchanged copy"
+    }
+  ]
+}

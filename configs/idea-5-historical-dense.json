@@ -1,0 +1,38 @@
+{
+  "scope": "Archived observed configuration; descriptive, not a runner schema",
+  "source": "results/job-79/bench_q_parallel_dense_b1_ae2bb0f72d.json",
+  "baseline_commit": "5fc3de2ef9ec07fe0b76483964011fde8277d28d",
+  "environment": {
+    "python": "3.12.16",
+    "jax": "0.12.1",
+    "jaxlib": "0.12.1",
+    "devices": [
+      "TPU_0(process=0,(0,0,0,0))"
+    ],
+    "device_kind": [
+      "TPU v6 lite"
+    ],
+    "LIBTPU_INIT_ARGS": " --xla_tpu_use_enhanced_launch_barrier=true"
+  },
+  "warmups": 3,
+  "samples": 10,
+  "case": {
+    "variant": "q_parallel",
+    "shape_bhsd": [
+      1,
+      96,
+      8192,
+      128
+    ],
+    "dtype": "bfloat16",
+    "causal": true,
+    "tiling": {
+      "block_b": 1,
+      "block_q": 512,
+      "block_k_major": 2048,
+      "block_k": 1024
+    }
+  },
+  "actual_kv_window": 8192,
+  "note": "For Q-parallel and subchunks, harness Kmajor=2048 is not the actual KV window."
+}

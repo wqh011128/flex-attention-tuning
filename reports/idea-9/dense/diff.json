@@ -1,0 +1,109 @@
+{
+  "rows": [
+    {
+      "name": "rpa_q_subchunks_full_kv_probe.1",
+      "folder": ".",
+      "status": "removed",
+      "before_ids": [
+        "1796271751127165780"
+      ],
+      "after_ids": [],
+      "before": {
+        "bundles": 2346,
+        "spills": 4679,
+        "loop_spills": 4679,
+        "vmem": 12640256,
+        "stretch": null
+      },
+      "after": {
+        "bundles": null,
+        "spills": null,
+        "loop_spills": null,
+        "vmem": null,
+        "stretch": null
+      },
+      "deltas": {
+        "bundles": null,
+        "spills": null,
+        "loop_spills": null,
+        "vmem": null,
+        "stretch": null
+      },
+      "reason": null,
+      "roofline_deltas": {},
+      "track_deltas": {},
+      "opcode_deltas": null,
+      "schedule_context": null,
+      "gap_deltas": {},
+      "trace": "kernel:rpa_q_subchunks_probe",
+      "candidate_name": null,
+      "candidate_folder": null,
+      "call_site": null
+    },
+    {
+      "name": "rpa_q_subchunks_transposed_flow_probe.1",
+      "folder": ".",
+      "status": "added",
+      "before_ids": [],
+      "after_ids": [
+        "1796271791465011713"
+      ],
+      "before": {
+        "bundles": null,
+        "spills": null,
+        "loop_spills": null,
+        "vmem": null,
+        "stretch": null
+      },
+      "after": {
+        "bundles": 2134,
+        "spills": 3790,
+        "loop_spills": 3790,
+        "vmem": 11988992,
+        "stretch": null
+      },
+      "deltas": {
+        "bundles": null,
+        "spills": null,
+        "loop_spills": null,
+        "vmem": null,
+        "stretch": null
+      },
+      "reason": null,
+      "roofline_deltas": {},
+      "track_deltas": {},
+      "opcode_deltas": null,
+      "schedule_context": null,
+      "gap_deltas": {},
+      "trace": "kernel:rpa_q_subchunks_probe",
+      "candidate_name": null,
+      "candidate_folder": null,
+      "call_site": null
+    }
+  ],
+  "banner": null,
+  "changes": [
+    {
+      "field": "source.manifest_sha256",
+      "axis": "Source",
+      "source": "/mnt/c/Users/xiaoyu/Documents/ChatGPT/flex_attn\u4f18\u5316/artifacts/lloscope_transposed_flow_ab_20261203/axes.json",
+      "before": "dd9b5c1072930745c5b715b4f43b61a9ad63a69a2d4931e26d159486a8f482cf",
+      "after": "691f58cd1270982cd83b9fbfcc21a33addce4372353b679ff671fabd3523f27e"
+    },
+    {
+      "field": "source.revision",
+      "axis": "Source",
+      "source": "/mnt/c/Users/xiaoyu/Documents/ChatGPT/flex_attn\u4f18\u5316/artifacts/lloscope_transposed_flow_ab_20261203/axes.json",
+      "before": "kernel-file-sha256:8e6bffcb41d2bfaa97a4faa08c9e6168b183fd64ef6ac312fc0968d82797b676",
+      "after": "kernel-file-sha256:c91154eebc5a7c60ab131b316ceb3db940f0664d0a9f8e05f70fdc6d98dda0f2"
+    }
+  ],
+  "dumps": {
+    "baseline": "/mnt/c/Users/xiaoyu/Documents/ChatGPT/flex_attn\u4f18\u5316/artifacts/lloscope_transposed_flow_ab_20261203/before/dump",
+    "candidate": "/mnt/c/Users/xiaoyu/Documents/ChatGPT/flex_attn\u4f18\u5316/artifacts/lloscope_transposed_flow_ab_20261203/after/dump"
+  },
+  "declaration": "/mnt/c/Users/xiaoyu/Documents/ChatGPT/flex_attn\u4f18\u5316/artifacts/lloscope_transposed_flow_ab_20261203/axes.json",
+  "workload_evidence": "Same tensor shapes, dtype, target, causal semantics, Q512/K1024/full-KV8192, static arguments and compiler. Exact source snapshots and diff retained. Candidate changes score/P orientation and accumulator layout; runtime equivalence is checked separately with CPU Pallas interpretation. Kernel labels differ and are not forged into a call-site match.",
+  "selected_pair": null,
+  "scope_totals": {}
+}

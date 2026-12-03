@@ -1,0 +1,12 @@
+{
+  "scope": "Source-level logical model; not measured traffic or cycles",
+  "source": "experiments/softmax_dma_audit.md",
+  "q": 512,
+  "major": 2048,
+  "inner_k": 1024,
+  "state_bytes": 266240,
+  "state_rounds_per_head_before": 72,
+  "state_rounds_per_head_after": 48,
+  "b1_logical_vmem_load_store_bytes_saved": 1226833920,
+  "note": "Full-major only; mixed majors use the original kernel. Not a full-loop-carry ablation."
+}

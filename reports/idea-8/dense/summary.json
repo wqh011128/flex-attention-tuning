@@ -1,0 +1,825 @@
+{
+  "contracts_equal": true,
+  "lloscope_commit": "8d2e85a9e3646341a0c59ff1892f2724f2ccf7b4",
+  "metrics": [
+    {
+      "metric": "scheduled_bundles",
+      "before": 2134,
+      "after": 3784,
+      "delta": 1650,
+      "change_percent": 77.31958762886597
+    },
+    {
+      "metric": "listed_bundles",
+      "before": 2134,
+      "after": 3784,
+      "delta": 1650,
+      "change_percent": 77.31958762886597
+    },
+    {
+      "metric": "listed_vmem_fills",
+      "before": 2242,
+      "after": 3692,
+      "delta": 1450,
+      "change_percent": 64.67439785905441
+    },
+    {
+      "metric": "listed_vmem_spills",
+      "before": 1548,
+      "after": 2919,
+      "delta": 1371,
+      "change_percent": 88.56589147286822
+    },
+    {
+      "metric": "scoped_vmem_bytes",
+      "before": 11988992,
+      "after": 11636736,
+      "delta": -352256,
+      "change_percent": -2.9381619405534676
+    },
+    {
+      "metric": "spill_allocation_bytes",
+      "before": 3076096,
+      "after": 2723840,
+      "delta": -352256,
+      "change_percent": -11.451398135818907
+    },
+    {
+      "metric": "vmatmul",
+      "before": 192,
+      "after": 384,
+      "delta": 192,
+      "change_percent": 100.0
+    },
+    {
+      "metric": "mrf_vpop",
+      "before": 768,
+      "after": 1536,
+      "delta": 768,
+      "change_percent": 100.0
+    },
+    {
+      "metric": "vmul_f32",
+      "before": 1160,
+      "after": 2184,
+      "delta": 1024,
+      "change_percent": 88.27586206896552
+    },
+    {
+      "metric": "vexp2",
+      "before": 516,
+      "after": 1028,
+      "delta": 512,
+      "change_percent": 99.2248062015504
+    },
+    {
+      "metric": "pack_bf16",
+      "before": 288,
+      "after": 544,
+      "delta": 256,
+      "change_percent": 88.88888888888889
+    },
+    {
+      "metric": "EUP_used_slots",
+      "before": 520,
+      "after": 1032,
+      "delta": 512,
+      "change_percent": 98.46153846153847
+    },
+    {
+      "metric": "MATMUL_used_slots",
+      "before": 1344,
+      "after": 2630,
+      "delta": 1286,
+      "change_percent": 95.68452380952381
+    },
+    {
+      "metric": "MATPUSH_used_slots",
+      "before": 634,
+      "after": 1246,
+      "delta": 612,
+      "change_percent": 96.52996845425868
+    },
+    {
+      "metric": "SALU_used_slots",
+      "before": 219,
+      "after": 219,
+      "delta": 0,
+      "change_percent": 0.0
+    },
+    {
+      "metric": "VALU_used_slots",
+      "before": 5226,
+      "after": 9632,
+      "delta": 4406,
+      "change_percent": 84.30922311519326
+    },
+    {
+      "metric": "VLOAD_used_slots",
+      "before": 2464,
+      "after": 4013,
+      "delta": 1549,
+      "change_percent": 62.86525974025974
+    },
+    {
+      "metric": "VLOAD:FILL_used_slots",
+      "before": 2242,
+      "after": 3692,
+      "delta": 1450,
+      "change_percent": 64.67439785905441
+    },
+    {
+      "metric": "VPOP_used_slots",
+      "before": 1512,
+      "after": 2984,
+      "delta": 1472,
+      "change_percent": 97.35449735449735
+    },
+    {
+      "metric": "VSTORE_used_slots",
+      "before": 1580,
+      "after": 2951,
+      "delta": 1371,
+      "change_percent": 86.77215189873418
+    },
+    {
+      "metric": "VSTORE:SPILL_used_slots",
+      "before": 1548,
+      "after": 2919,
+      "delta": 1371,
+      "change_percent": 88.56589147286822
+    },
+    {
+      "metric": "XLU_used_slots",
+      "before": 772,
+      "after": 1449,
+      "delta": 677,
+      "change_percent": 87.69430051813471
+    }
+  ],
+  "direct_listing_checks": [
+    {
+      "file": "before/dump/1796272052388115062-rpa_q_subchunks_transposed_flow_probe.1-03-final_bundles.txt",
+      "sha256": "8a60efd2dc1299fabdb0de8228afcddfdd497392da81cb4145746bb2f0e03653",
+      "vmatmul": 192,
+      "mrf_vpop": 768,
+      "vmul_f32": 1160,
+      "vexp2": 516,
+      "pack_bf16": 288
+    },
+    {
+      "file": "after/dump/1796272059183560440-rpa_q_subchunks_transposed_first_kv_probe.1-03-final_bundles.txt",
+      "sha256": "5f5bc7a4414c0d667688d94d863e30f8bb6505b5bbca1c31867126b368369fc3",
+      "vmatmul": 384,
+      "mrf_vpop": 1536,
+      "vmul_f32": 2184,
+      "vexp2": 1028,
+      "pack_bf16": 544
+    }
+  ],
+  "opcode_changes": [
+    {
+      "opcode": "vld",
+      "before": 2434,
+      "after": 3980,
+      "delta": 1546
+    },
+    {
+      "opcode": "vst",
+      "before": 1580,
+      "after": 2951,
+      "delta": 1371
+    },
+    {
+      "opcode": "vmul.f32",
+      "before": 1160,
+      "after": 2184,
+      "delta": 1024
+    },
+    {
+      "opcode": "vadd.f32",
+      "before": 780,
+      "after": 1492,
+      "delta": 712
+    },
+    {
+      "opcode": "vmax.f32",
+      "before": 524,
+      "after": 1044,
+      "delta": 520
+    },
+    {
+      "opcode": "vcmp.le.s32.totalorder",
+      "before": 512,
+      "after": 1024,
+      "delta": 512
+    },
+    {
+      "opcode": "vexp2.f32",
+      "before": 516,
+      "after": 1028,
+      "delta": 512
+    },
+    {
+      "opcode": "vpop.erf",
+      "before": 520,
+      "after": 1032,
+      "delta": 512
+    },
+    {
+      "opcode": "vsel",
+      "before": 512,
+      "after": 1024,
+      "delta": 512
+    },
+    {
+      "opcode": "vsub.f32",
+      "before": 516,
+      "after": 1028,
+      "delta": 512
+    },
+    {
+      "opcode": "vpop.f32.mrf.mxu0",
+      "before": 384,
+      "after": 768,
+      "delta": 384
+    },
+    {
+      "opcode": "vpop.f32.mrf.mxu1",
+      "before": 384,
+      "after": 768,
+      "delta": 384
+    },
+    {
+      "opcode": "vpack.c.f32.bf16",
+      "before": 288,
+      "after": 544,
+      "delta": 256
+    },
+    {
+      "opcode": "vmov",
+      "before": 237,
+      "after": 92,
+      "delta": -145
+    },
+    {
+      "opcode": "vmatprep.mubr.bf16.mxu0",
+      "before": 96,
+      "after": 192,
+      "delta": 96
+    },
+    {
+      "opcode": "vmatprep.mubr.bf16.mxu1",
+      "before": 96,
+      "after": 192,
+      "delta": 96
+    },
+    {
+      "opcode": "vmatmul.mubr.bf16.gmra.mxu0",
+      "before": 91,
+      "after": 182,
+      "delta": 91
+    },
+    {
+      "opcode": "vmatmul.mubr.bf16.gmra.mxu1",
+      "before": 91,
+      "after": 182,
+      "delta": 91
+    },
+    {
+      "opcode": "vmatprep.subr.bf16.mxu0",
+      "before": 72,
+      "after": 144,
+      "delta": 72
+    },
+    {
+      "opcode": "vmatprep.subr.bf16.mxu1",
+      "before": 72,
+      "after": 144,
+      "delta": 72
+    },
+    {
+      "opcode": "vbcast.lane.b32.xlu0",
+      "before": 64,
+      "after": 128,
+      "delta": 64
+    },
+    {
+      "opcode": "vbcast.lane.b32.xlu1",
+      "before": 64,
+      "after": 128,
+      "delta": 64
+    },
+    {
+      "opcode": "vpop.permute.xlu0",
+      "before": 64,
+      "after": 128,
+      "delta": 64
+    },
+    {
+      "opcode": "vpop.permute.xlu1",
+      "before": 64,
+      "after": 128,
+      "delta": 64
+    },
+    {
+      "opcode": "vcombine.low",
+      "before": 32,
+      "after": 0,
+      "delta": -32
+    },
+    {
+      "opcode": "vmatpush1.bf16.msra.mxu0",
+      "before": 32,
+      "after": 64,
+      "delta": 32
+    },
+    {
+      "opcode": "vmatpush1.bf16.msra.mxu1",
+      "before": 32,
+      "after": 64,
+      "delta": 32
+    },
+    {
+      "opcode": "vmatpush2.bf16.msra.mxu0",
+      "before": 32,
+      "after": 64,
+      "delta": 32
+    },
+    {
+      "opcode": "vmatpush2.bf16.msra.mxu1",
+      "before": 32,
+      "after": 64,
+      "delta": 32
+    },
+    {
+      "opcode": "vpop.trf.xlu0",
+      "before": 48,
+      "after": 80,
+      "delta": 32
+    },
+    {
+      "opcode": "vpop.trf.xlu1",
+      "before": 48,
+      "after": 80,
+      "delta": 32
+    },
+    {
+      "opcode": "vrot.slane",
+      "before": 24,
+      "after": 48,
+      "delta": 24
+    },
+    {
+      "opcode": "vxpose.xlu0.c.b16.cont",
+      "before": 24,
+      "after": 48,
+      "delta": 24
+    },
+    {
+      "opcode": "vxpose.xlu1.c.b16.cont",
+      "before": 24,
+      "after": 48,
+      "delta": 24
+    },
+    {
+      "opcode": "vmatpush3.bf16.xpose.msra.mxu0",
+      "before": 8,
+      "after": 16,
+      "delta": 8
+    },
+    {
+      "opcode": "vmatpush3.bf16.xpose.msra.mxu1",
+      "before": 8,
+      "after": 16,
+      "delta": 8
+    },
+    {
+      "opcode": "vmatmul.mubr.bf16.vlgmr.msra.gmra.mxu0",
+      "before": 5,
+      "after": 10,
+      "delta": 5
+    },
+    {
+      "opcode": "vmatmul.mubr.bf16.vlgmr.msra.gmra.mxu1",
+      "before": 5,
+      "after": 10,
+      "delta": 5
+    },
+    {
+      "opcode": "vxpose.xlu0.c.b16.end",
+      "before": 4,
+      "after": 8,
+      "delta": 4
+    },
+    {
+      "opcode": "vxpose.xlu0.c.b16.start",
+      "before": 4,
+      "after": 8,
+      "delta": 4
+    },
+    {
+      "opcode": "vxpose.xlu1.c.b16.end",
+      "before": 4,
+      "after": 8,
+      "delta": 4
+    },
+    {
+      "opcode": "vxpose.xlu1.c.b16.start",
+      "before": 4,
+      "after": 8,
+      "delta": 4
+    },
+    {
+      "opcode": "vtrace",
+      "before": 12,
+      "after": 15,
+      "delta": 3
+    },
+    {
+      "opcode": "vadd.s32",
+      "before": 20,
+      "after": 19,
+      "delta": -1
+    },
+    {
+      "opcode": "dma.done.wait",
+      "before": 3,
+      "after": 3,
+      "delta": 0
+    },
+    {
+      "opcode": "dma.hbm_to_vmem",
+      "before": 3,
+      "after": 3,
+      "delta": 0
+    },
+    {
+      "opcode": "dma.vmem_to_hbm",
+      "before": 1,
+      "after": 1,
+      "delta": 0
+    },
+    {
+      "opcode": "inlined_call_operand.hbm",
+      "before": 4,
+      "after": 4,
+      "delta": 0
+    },
+    {
+      "opcode": "int_to_ptr.vmem",
+      "before": 8,
+      "after": 8,
+      "delta": 0
+    },
+    {
+      "opcode": "pnand",
+      "before": 14,
+      "after": 14,
+      "delta": 0
+    },
+    {
+      "opcode": "pneg",
+      "before": 8,
+      "after": 8,
+      "delta": 0
+    },
+    {
+      "opcode": "por",
+      "before": 11,
+      "after": 11,
+      "delta": 0
+    },
+    {
+      "opcode": "sadd.s32",
+      "before": 13,
+      "after": 13,
+      "delta": 0
+    },
+    {
+      "opcode": "sand.u32",
+      "before": 9,
+      "after": 9,
+      "delta": 0
+    },
+    {
+      "opcode": "sbr.rel",
+      "before": 4,
+      "after": 4,
+      "delta": 0
+    },
+    {
+      "opcode": "scalar_lea.hbm",
+      "before": 6,
+      "after": 6,
+      "delta": 0
+    },
+    {
+      "opcode": "scalar_lea.sflag",
+      "before": 6,
+      "after": 6,
+      "delta": 0
+    },
+    {
+      "opcode": "scalar_lea.vmem",
+      "before": 17,
+      "after": 17,
+      "delta": 0
+    },
+    {
+      "opcode": "scalar_select",
+      "before": 4,
+      "after": 4,
+      "delta": 0
+    },
+    {
+      "opcode": "scmp.eq.s32.totalorder",
+      "before": 7,
+      "after": 7,
+      "delta": 0
+    },
+    {
+      "opcode": "scmp.ge.s32.totalorder",
+      "before": 6,
+      "after": 6,
+      "delta": 0
+    },
+    {
+      "opcode": "scmp.le.s32.totalorder",
+      "before": 1,
+      "after": 1,
+      "delta": 0
+    },
+    {
+      "opcode": "scmp.lt.s32.totalorder",
+      "before": 14,
+      "after": 14,
+      "delta": 0
+    },
+    {
+      "opcode": "scmp.ne.s32.totalorder",
+      "before": 10,
+      "after": 10,
+      "delta": 0
+    },
+    {
+      "opcode": "shalt.err",
+      "before": 5,
+      "after": 5,
+      "delta": 0
+    },
+    {
+      "opcode": "sld",
+      "before": 9,
+      "after": 9,
+      "delta": 0
+    },
+    {
+      "opcode": "smov.u32",
+      "before": 34,
+      "after": 34,
+      "delta": 0
+    },
+    {
+      "opcode": "sor.u32",
+      "before": 1,
+      "after": 1,
+      "delta": 0
+    },
+    {
+      "opcode": "sphi",
+      "before": 12,
+      "after": 12,
+      "delta": 0
+    },
+    {
+      "opcode": "sshll.u32",
+      "before": 22,
+      "after": 22,
+      "delta": 0
+    },
+    {
+      "opcode": "sshra.s32",
+      "before": 3,
+      "after": 3,
+      "delta": 0
+    },
+    {
+      "opcode": "sshrl.u32",
+      "before": 1,
+      "after": 1,
+      "delta": 0
+    },
+    {
+      "opcode": "sst",
+      "before": 8,
+      "after": 8,
+      "delta": 0
+    },
+    {
+      "opcode": "ssub.s32",
+      "before": 2,
+      "after": 2,
+      "delta": 0
+    },
+    {
+      "opcode": "vand.u32",
+      "before": 1,
+      "after": 1,
+      "delta": 0
+    },
+    {
+      "opcode": "vlaneseq.b32",
+      "before": 1,
+      "after": 1,
+      "delta": 0
+    },
+    {
+      "opcode": "vpack.i.f32.bf16",
+      "before": 32,
+      "after": 32,
+      "delta": 0
+    },
+    {
+      "opcode": "vphi",
+      "before": 128,
+      "after": 128,
+      "delta": 0
+    },
+    {
+      "opcode": "vrcp.f32",
+      "before": 4,
+      "after": 4,
+      "delta": 0
+    },
+    {
+      "opcode": "vstv",
+      "before": 3,
+      "after": 3,
+      "delta": 0
+    },
+    {
+      "opcode": "vsyncadd",
+      "before": 3,
+      "after": 3,
+      "delta": 0
+    },
+    {
+      "opcode": "vsyncpa",
+      "before": 12,
+      "after": 12,
+      "delta": 0
+    },
+    {
+      "opcode": "vunpack.i.l.bf16.f32",
+      "before": 32,
+      "after": 32,
+      "delta": 0
+    },
+    {
+      "opcode": "vunpack.i.u.bf16.f32",
+      "before": 32,
+      "after": 32,
+      "delta": 0
+    },
+    {
+      "opcode": "vxpose.xlu0.b32.cont",
+      "before": 14,
+      "after": 14,
+      "delta": 0
+    },
+    {
+      "opcode": "vxpose.xlu0.b32.end",
+      "before": 1,
+      "after": 1,
+      "delta": 0
+    },
+    {
+      "opcode": "vxpose.xlu0.b32.start",
+      "before": 1,
+      "after": 1,
+      "delta": 0
+    },
+    {
+      "opcode": "vxpose.xlu1.b32.cont",
+      "before": 14,
+      "after": 14,
+      "delta": 0
+    },
+    {
+      "opcode": "vxpose.xlu1.b32.end",
+      "before": 1,
+      "after": 1,
+      "delta": 0
+    },
+    {
+      "opcode": "vxpose.xlu1.b32.start",
+      "before": 1,
+      "after": 1,
+      "delta": 0
+    }
+  ],
+  "native_pairing": [
+    {
+      "name": "rpa_q_subchunks_transposed_first_kv_probe.1",
+      "status": "added",
+      "reason": null
+    },
+    {
+      "name": "rpa_q_subchunks_transposed_flow_probe.1",
+      "status": "removed",
+      "reason": null
+    }
+  ],
+  "roofline": [
+    {
+      "status": "unavailable",
+      "reason": "Missing independent resource columns: MXU.",
+      "track_min_cycles": {
+        "MATMUL": 672,
+        "MATPUSH": 317,
+        "XLU": 386,
+        "VALU": 1307,
+        "VPOP": 756,
+        "EUP": 520,
+        "VLOAD": 822,
+        "VLOAD:FILL": 748,
+        "VSTORE": 790,
+        "VSTORE:SPILL": 774,
+        "SALU": 110
+      },
+      "useful_min_cycles": {},
+      "intrinsic_bottlenecks": [],
+      "ideal_onchip_cycles": null,
+      "with_spills_min_cycles": null,
+      "mxu_theoretical_ceiling_pct": null,
+      "mxu_actual_slot_use_pct": null,
+      "mxu_relative_efficiency_pct": null,
+      "packing_efficiency_pct": null,
+      "schedule_stretch_bundles": null,
+      "vstore_spill_share_pct": null,
+      "vload_fill_share_pct": null
+    },
+    {
+      "status": "unavailable",
+      "reason": "Missing independent resource columns: MXU.",
+      "track_min_cycles": {
+        "MATMUL": 1315,
+        "MATPUSH": 623,
+        "XLU": 725,
+        "VALU": 2408,
+        "VPOP": 1492,
+        "EUP": 1032,
+        "VLOAD": 1338,
+        "VLOAD:FILL": 1231,
+        "VSTORE": 1476,
+        "VSTORE:SPILL": 1460,
+        "SALU": 110
+      },
+      "useful_min_cycles": {},
+      "intrinsic_bottlenecks": [],
+      "ideal_onchip_cycles": null,
+      "with_spills_min_cycles": null,
+      "mxu_theoretical_ceiling_pct": null,
+      "mxu_actual_slot_use_pct": null,
+      "mxu_relative_efficiency_pct": null,
+      "packing_efficiency_pct": null,
+      "schedule_stretch_bundles": null,
+      "vstore_spill_share_pct": null,
+      "vload_fill_share_pct": null
+    }
+  ],
+  "register_pressure": [
+    {
+      "vreg_distinct": 64,
+      "vreg_max_index": 63,
+      "vmreg_distinct": 16,
+      "sreg_distinct": 31,
+      "preg_distinct": 14,
+      "liveness_status": "unavailable",
+      "peak_live_vreg": null,
+      "peak_live_vreg_address": null,
+      "peak_live_vreg_line": null,
+      "peak_live_vmreg": null,
+      "peak_live_sreg": null,
+      "peak_live_preg": null,
+      "liveness_note": "Unresolved branch target."
+    },
+    {
+      "vreg_distinct": 64,
+      "vreg_max_index": 63,
+      "vmreg_distinct": 16,
+      "sreg_distinct": 31,
+      "preg_distinct": 14,
+      "liveness_status": "unavailable",
+      "peak_live_vreg": null,
+      "peak_live_vreg_address": null,
+      "peak_live_vreg_line": null,
+      "peak_live_vmreg": null,
+      "peak_live_sreg": null,
+      "peak_live_preg": null,
+      "liveness_note": "Unresolved branch target."
+    }
+  ],
+  "scope": "Analyst-selected same-contract static side-by-side; native call-site pairing status retained. Counts unweighted by runtime loops. No measured cycles, MFU or speedup."
+}

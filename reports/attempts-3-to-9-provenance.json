@@ -555,6 +555,229 @@
       "source": "artifacts/transposed_flow_tpu_upload_20261203_r2/experiments/benchmark_transposed_flow_tpu.py",
       "sha256": "3271cddc35b9373268effac1f8d9dcce2a145bc77000ea856ad5d01609bd2d74",
       "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-171/base2_ab/benchmark_base2_tpu.py",
+      "source": "artifacts/base2_tpu_ab_20261203/results/base2_ab/benchmark_base2_tpu.py",
+      "sha256": "1f198c69017804b18182b1cb9ab13ada2bd9fa2112b5f0f1bd96a3b840ee7c8f",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-171/base2_ab/RESULTS.md",
+      "source": "artifacts/base2_tpu_ab_20261203/results/base2_ab/RESULTS.md",
+      "sha256": "5524d95a6d3ae4311f1e1db7fb2bd40aa52f17a0f0904385947002ec904c9627",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-171/base2_ab/summary.json",
+      "source": "artifacts/base2_tpu_ab_20261203/results/base2_ab/summary.json",
+      "sha256": "40111f434cd3b170a4bbd9fe33b156f1056a2713eb35134a9beb7c4a525d64fc",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-171/base2_ab/round_1_after/device_timing.json",
+      "source": "artifacts/base2_tpu_ab_20261203/results/base2_ab/round_1_after/device_timing.json",
+      "sha256": "93b00c13ed85cf50e23132515413307b79adaed1ccf4664313faabeaf60262d0",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-171/base2_ab/round_1_after/result.json",
+      "source": "artifacts/base2_tpu_ab_20261203/results/base2_ab/round_1_after/result.json",
+      "sha256": "79bf05ef4a827cd174a8dd0050c1b1baa0eb69fc785a5f7a97e6f2483a79e869",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-171/base2_ab/round_1_before/device_timing.json",
+      "source": "artifacts/base2_tpu_ab_20261203/results/base2_ab/round_1_before/device_timing.json",
+      "sha256": "f759a2ad33f09b1684ba3769e3edf2f0519b1a675bab7c01d0603efd9817a921",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-171/base2_ab/round_1_before/result.json",
+      "source": "artifacts/base2_tpu_ab_20261203/results/base2_ab/round_1_before/result.json",
+      "sha256": "3634f6e5bdaceb37df55fbd948b62c826acdf39e467e45e4aacfea2f05b88031",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-171/base2_ab/round_2_after/device_timing.json",
+      "source": "artifacts/base2_tpu_ab_20261203/results/base2_ab/round_2_after/device_timing.json",
+      "sha256": "db05dd404772fa32b482dfd5497d385505daf2cdddace5731f9c6020874da816",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-171/base2_ab/round_2_after/result.json",
+      "source": "artifacts/base2_tpu_ab_20261203/results/base2_ab/round_2_after/result.json",
+      "sha256": "fc393c5511b82ccfdd3e0dd2ec5e1254e62e6f1600d2cea84ac96e46a50bdb3e",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-171/base2_ab/round_2_before/device_timing.json",
+      "source": "artifacts/base2_tpu_ab_20261203/results/base2_ab/round_2_before/device_timing.json",
+      "sha256": "d99e16b1f3e0a884a94977fb421d0ac66cbc41d2fd8166068d16295c425f8b9a",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-171/base2_ab/round_2_before/result.json",
+      "source": "artifacts/base2_tpu_ab_20261203/results/base2_ab/round_2_before/result.json",
+      "sha256": "dfb6a877e135e14efba3131d932a911ced6c7fbd3d870cbf5f5b45e62acb3a3b",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-171/base2_ab/round_3_after/device_timing.json",
+      "source": "artifacts/base2_tpu_ab_20261203/results/base2_ab/round_3_after/device_timing.json",
+      "sha256": "25415b7fa7b6319ced0eb60a8758618f15afebff872e67f07b4aba2ac446a6f0",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-171/base2_ab/round_3_after/result.json",
+      "source": "artifacts/base2_tpu_ab_20261203/results/base2_ab/round_3_after/result.json",
+      "sha256": "ce62f3b899dca2ac847b154bf1d444cfb9b88d9fd6e56bc635de5700b0cbd544",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-171/base2_ab/round_3_before/device_timing.json",
+      "source": "artifacts/base2_tpu_ab_20261203/results/base2_ab/round_3_before/device_timing.json",
+      "sha256": "39036848db8071d7c9c55fa9ea633983cd9066046451c763db10be2d0fab4438",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-171/base2_ab/round_3_before/result.json",
+      "source": "artifacts/base2_tpu_ab_20261203/results/base2_ab/round_3_before/result.json",
+      "sha256": "c83a8660e93a4fe757ae56791a0ff81bf0cdbe9d68db95626238a69390768ed6",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-171/base2_ab/round_4_after/device_timing.json",
+      "source": "artifacts/base2_tpu_ab_20261203/results/base2_ab/round_4_after/device_timing.json",
+      "sha256": "8367f1cbc59d2d1f978964374d2ed88f54b678b0bf0e8f17ddc8ebfc20d0164b",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-171/base2_ab/round_4_after/result.json",
+      "source": "artifacts/base2_tpu_ab_20261203/results/base2_ab/round_4_after/result.json",
+      "sha256": "7deb212c1fe004aceaf3467092bf275b2aa67b143f147d737d7cfaf84e4bb480",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-171/base2_ab/round_4_before/device_timing.json",
+      "source": "artifacts/base2_tpu_ab_20261203/results/base2_ab/round_4_before/device_timing.json",
+      "sha256": "591a1f781b108a3874faa4590f613ad1c23e1e06e27213cfc09ba565f8d9014a",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-171/base2_ab/round_4_before/result.json",
+      "source": "artifacts/base2_tpu_ab_20261203/results/base2_ab/round_4_before/result.json",
+      "sha256": "7a53ba097eed4045cef64e840c99d2c0ac26804d34dc788059f3b7c9b25ef9d3",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-171/base2_ab/source/after/rpa_q_subchunks_probe.py",
+      "source": "artifacts/base2_tpu_ab_20261203/results/base2_ab/source/after/rpa_q_subchunks_probe.py",
+      "sha256": "33c79f4875d2c303d7325ba7eb07a5791d68b5a0f466dfe6ea0508048d81ced3",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-171/base2_ab/source/before/rpa_q_subchunks_probe.py",
+      "source": "artifacts/base2_tpu_ab_20261203/results/base2_ab/source/before/rpa_q_subchunks_probe.py",
+      "sha256": "8e6bffcb41d2bfaa97a4faa08c9e6168b183fd64ef6ac312fc0968d82797b676",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-171/artifact_verification.json",
+      "source": "artifacts/base2_tpu_ab_20261203/results/artifact_verification.json",
+      "sha256": "db749aa625b97afdd9cdcf3f332a0f3b356cfbbc5d1d019b55320fcd2085ae38",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-173/profiler_peak_mfu.json",
+      "source": "artifacts/first_kv_tpu_20261203/job_173/profiler_peak_mfu.json",
+      "sha256": "2446b796b7ca0ce51e7d6ef521190a00951947556396d816bf9a13c3c11cb1c2",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-173/verification.json",
+      "source": "artifacts/first_kv_tpu_20261203/job_173/verification.json",
+      "sha256": "66f1268d20e84fab33a0ef102d2fcc792282e721ce3c558925f01834ad0c4a72",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-173/source_manifest.json",
+      "source": "artifacts/first_kv_tpu_20261203/job_173/source_manifest.json",
+      "sha256": "2003b52e58a3e3c169b7b924062bb5c70fef54a6cb04c4b7b39c319b58cbb81b",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-173/first_kv_ab/summary.json",
+      "source": "artifacts/first_kv_tpu_20261203/job_173/first_kv_ab/summary.json",
+      "sha256": "e53728868eb2ff8f01bc025df56fe56c5325c0e643a787582a23aab7daa63f06",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-173/first_kv_ab/manifest.json",
+      "source": "artifacts/first_kv_tpu_20261203/job_173/first_kv_ab/manifest.json",
+      "sha256": "1dd84414e3afbee9675a43ae9b5ee5cc2fe4d5b171dacba60dae25b237e0c07d",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-173/first_kv_ab/profile_round_0/device_events.json",
+      "source": "artifacts/first_kv_tpu_20261203/job_173/first_kv_ab/profile_round_0/device_events.json",
+      "sha256": "515bd81efaeca592ad67dd5e97c28fa3470e1ef4e6a4f7eb5c002ae1accb3ba4",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-173/first_kv_ab/profile_round_1/device_events.json",
+      "source": "artifacts/first_kv_tpu_20261203/job_173/first_kv_ab/profile_round_1/device_events.json",
+      "sha256": "42ea7e41f12e1085c1eea3406cff3030251fd12ed6bd9bacef0635de8bf6de0a",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-173/first_kv_ab/profile_round_2/device_events.json",
+      "source": "artifacts/first_kv_tpu_20261203/job_173/first_kv_ab/profile_round_2/device_events.json",
+      "sha256": "1b95ef7a90e3b3c9ee2b9384526b0869a13ebed6dd00da98027c65466adb50c6",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-173/first_kv_ab/sources/benchmark_utils.py",
+      "source": "artifacts/first_kv_tpu_20261203/job_173/first_kv_ab/sources/benchmark_utils.py",
+      "sha256": "74b7f1e1998e078ec2f017200047fb67472e74814595336e200460c1973070f9",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-173/first_kv_ab/sources/correctness.py",
+      "source": "artifacts/first_kv_tpu_20261203/job_173/first_kv_ab/sources/correctness.py",
+      "sha256": "6962f892259254cd46226a0ec3fc1a750e09f8611804562f3d0b83aba799917a",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-173/first_kv_ab/sources/rpa_q_subchunks_transposed_first_kv_probe.py",
+      "source": "artifacts/first_kv_tpu_20261203/job_173/first_kv_ab/sources/rpa_q_subchunks_transposed_first_kv_probe.py",
+      "sha256": "d6fe5c6e7262469d4da4aad29c5aa210960aedd8ac4625101a43a6d225767106",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-173/first_kv_ab/sources/rpa_q_subchunks_transposed_flow_probe.py",
+      "source": "artifacts/first_kv_tpu_20261203/job_173/first_kv_ab/sources/rpa_q_subchunks_transposed_flow_probe.py",
+      "sha256": "c91154eebc5a7c60ab131b316ceb3db940f0664d0a9f8e05f70fdc6d98dda0f2",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-173/first_kv_ab/sources/run_first_kv_tpu_ab.py",
+      "source": "artifacts/first_kv_tpu_20261203/job_173/first_kv_ab/sources/run_first_kv_tpu_ab.py",
+      "sha256": "229e15a6d09c8e67e04d1d43c5920c65425cdb86c50da9a33a6d23328fa89b76",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-173/first_kv_ab/sources/xplane.proto",
+      "source": "artifacts/first_kv_tpu_20261203/job_173/first_kv_ab/sources/xplane.proto",
+      "sha256": "1491efbb71b645598bda8f7af7d9d1d483eb2be31bdd9465b76ff0ac983c5919",
+      "kind": "unchanged copy"
+    },
+    {
+      "path": "results/job-173/RESULTS.md",
+      "source": "artifacts/first_kv_tpu_20261203/job_173/RESULTS.md",
+      "sha256": "08d2ff006994c915e5588fbd9238fb9fe3c1b7c2daa4ab54ae423f7692c0bef3",
+      "original_sha256": "b9024ffbdb4b3baa3b31be5409f4ab8a2e97c6006d0ae54c09d527291459a09c",
+      "kind": "portable Markdown copy; links rewritten, original profile links point to hashes"
     }
   ],
   "supplements": [
@@ -564,6 +787,20 @@
       "source_thread_id": "01a23a1b-f915-7c50-b9e4-9bbe026de358",
       "source_thread_title": "核实 LLO timeline 配置 (4)",
       "scope": "Existing completed TPU results added to attempt nine; no new TPU run in this chat"
+    },
+    {
+      "date": "2026-12-03",
+      "job": 173,
+      "source_thread_id": "01a2366b-b42c-70c3-aa40-6e916a97bc6a",
+      "source_thread_title": "核实 LLO timeline 配置",
+      "scope": "Existing completed TPU results; no new TPU run in this chat"
+    },
+    {
+      "date": "2026-12-03",
+      "job": 171,
+      "source_thread_id": "01a239d5-85e5-7f73-8bda-eaed547d413f",
+      "source_thread_title": "核实 LLO timeline 配置 (2)",
+      "scope": "Existing completed TPU results; no new TPU run in this chat"
     }
   ]
 }

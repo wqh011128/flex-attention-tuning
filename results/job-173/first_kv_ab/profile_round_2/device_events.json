@@ -1,0 +1,378 @@
+{
+  "path": "profile_round_2/plugins/profile/2026_12_03_07_28_20/t1v-n-acd2d4c6-w-0.xplane.pb",
+  "bytes": 5454569,
+  "sha256": "9a7bef6f672884bafdc94450c9d3a4a53cf62f22fde693b5e652f4a519947237",
+  "errors": [],
+  "warnings": [],
+  "selected_events": {
+    "before": [
+      {
+        "name": "%rpa_q_subchunks_transposed_flow_probe.1 = bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} custom-call(bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %q_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %k_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %v_ref.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}}, frontend_attributes={kernel_metadata={}}",
+        "plane": "/device:TPU:0",
+        "line": "XLA Ops",
+        "device_duration_ps": 8821113750,
+        "device_offset_ps": 8666086250,
+        "trace_duration_ps": 8821258343,
+        "stats": {
+          "hlo_category": "custom-call",
+          "program_id": 6256283458736908203,
+          "symbol_id": 11,
+          "flops": 0,
+          "model_flops": 0,
+          "bytes_accessed": 0,
+          "memory_access_breakdown": "",
+          "source": "/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/rpa_q_subchunks_transposed_flow_probe.py:163",
+          "source_stack": "/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/rpa_q_subchunks_transposed_flow_probe.py:163:11\n/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/rpa_q_subchunks_transposed_flow_probe.py:215:9\n/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/run_first_kv_tpu_ab.py:131:21\n/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/run_first_kv_tpu_ab.py:324:15\n/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/run_first_kv_tpu_ab.py:341:11\n",
+          "tf_op": "jit(rpa_q_subchunks_probe)/jit(_call)/rpa_q_subchunks_transposed_flow_probe/pallas_call:",
+          "device_offset_ps": 8666086250,
+          "device_duration_ps": 8821113750,
+          "Time Scale Multiplier": 1.0
+        }
+      },
+      {
+        "name": "%rpa_q_subchunks_transposed_flow_probe.1 = bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} custom-call(bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %q_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %k_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %v_ref.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}}, frontend_attributes={kernel_metadata={}}",
+        "plane": "/device:TPU:0",
+        "line": "XLA Ops",
+        "device_duration_ps": 8818056250,
+        "device_offset_ps": 17801001250,
+        "trace_duration_ps": 8818200715,
+        "stats": {
+          "hlo_category": "custom-call",
+          "program_id": 6256283458736908203,
+          "symbol_id": 11,
+          "flops": 0,
+          "model_flops": 0,
+          "bytes_accessed": 0,
+          "memory_access_breakdown": "",
+          "source": "/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/rpa_q_subchunks_transposed_flow_probe.py:163",
+          "source_stack": "/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/rpa_q_subchunks_transposed_flow_probe.py:163:11\n/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/rpa_q_subchunks_transposed_flow_probe.py:215:9\n/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/run_first_kv_tpu_ab.py:131:21\n/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/run_first_kv_tpu_ab.py:324:15\n/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/run_first_kv_tpu_ab.py:341:11\n",
+          "tf_op": "jit(rpa_q_subchunks_probe)/jit(_call)/rpa_q_subchunks_transposed_flow_probe/pallas_call:",
+          "device_offset_ps": 17801001250,
+          "device_duration_ps": 8818056250,
+          "Time Scale Multiplier": 1.0
+        }
+      },
+      {
+        "name": "%rpa_q_subchunks_transposed_flow_probe.1 = bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} custom-call(bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %q_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %k_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %v_ref.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}}, frontend_attributes={kernel_metadata={}}",
+        "plane": "/device:TPU:0",
+        "line": "XLA Ops",
+        "device_duration_ps": 8818362500,
+        "device_offset_ps": 26932141250,
+        "trace_duration_ps": 8818507048,
+        "stats": {
+          "hlo_category": "custom-call",
+          "program_id": 6256283458736908203,
+          "symbol_id": 11,
+          "flops": 0,
+          "model_flops": 0,
+          "bytes_accessed": 0,
+          "memory_access_breakdown": "",
+          "source": "/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/rpa_q_subchunks_transposed_flow_probe.py:163",
+          "source_stack": "/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/rpa_q_subchunks_transposed_flow_probe.py:163:11\n/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/rpa_q_subchunks_transposed_flow_probe.py:215:9\n/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/run_first_kv_tpu_ab.py:131:21\n/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/run_first_kv_tpu_ab.py:324:15\n/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/run_first_kv_tpu_ab.py:341:11\n",
+          "tf_op": "jit(rpa_q_subchunks_probe)/jit(_call)/rpa_q_subchunks_transposed_flow_probe/pallas_call:",
+          "device_offset_ps": 26932141250,
+          "device_duration_ps": 8818362500,
+          "Time Scale Multiplier": 1.0
+        }
+      },
+      {
+        "name": "%rpa_q_subchunks_transposed_flow_probe.1 = bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} custom-call(bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %q_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %k_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %v_ref.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}}, frontend_attributes={kernel_metadata={}}",
+        "plane": "/device:TPU:0",
+        "line": "XLA Ops",
+        "device_duration_ps": 8819606250,
+        "device_offset_ps": 36031858750,
+        "trace_duration_ps": 8819750975,
+        "stats": {
+          "hlo_category": "custom-call",
+          "program_id": 6256283458736908203,
+          "symbol_id": 11,
+          "flops": 0,
+          "model_flops": 0,
+          "bytes_accessed": 0,
+          "memory_access_breakdown": "",
+          "source": "/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/rpa_q_subchunks_transposed_flow_probe.py:163",
+          "source_stack": "/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/rpa_q_subchunks_transposed_flow_probe.py:163:11\n/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/rpa_q_subchunks_transposed_flow_probe.py:215:9\n/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/run_first_kv_tpu_ab.py:131:21\n/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/run_first_kv_tpu_ab.py:324:15\n/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/run_first_kv_tpu_ab.py:341:11\n",
+          "tf_op": "jit(rpa_q_subchunks_probe)/jit(_call)/rpa_q_subchunks_transposed_flow_probe/pallas_call:",
+          "device_offset_ps": 36031858750,
+          "device_duration_ps": 8819606250,
+          "Time Scale Multiplier": 1.0
+        }
+      },
+      {
+        "name": "%rpa_q_subchunks_transposed_flow_probe.1 = bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} custom-call(bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %q_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %k_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %v_ref.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}}, frontend_attributes={kernel_metadata={}}",
+        "plane": "/device:TPU:0",
+        "line": "XLA Ops",
+        "device_duration_ps": 8816873750,
+        "device_offset_ps": 45117855000,
+        "trace_duration_ps": 8817018430,
+        "stats": {
+          "hlo_category": "custom-call",
+          "program_id": 6256283458736908203,
+          "symbol_id": 11,
+          "flops": 0,
+          "model_flops": 0,
+          "bytes_accessed": 0,
+          "memory_access_breakdown": "",
+          "source": "/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/rpa_q_subchunks_transposed_flow_probe.py:163",
+          "source_stack": "/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/rpa_q_subchunks_transposed_flow_probe.py:163:11\n/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/rpa_q_subchunks_transposed_flow_probe.py:215:9\n/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/run_first_kv_tpu_ab.py:131:21\n/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/run_first_kv_tpu_ab.py:324:15\n/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/run_first_kv_tpu_ab.py:341:11\n",
+          "tf_op": "jit(rpa_q_subchunks_probe)/jit(_call)/rpa_q_subchunks_transposed_flow_probe/pallas_call:",
+          "device_offset_ps": 45117855000,
+          "device_duration_ps": 8816873750,
+          "Time Scale Multiplier": 1.0
+        }
+      }
+    ],
+    "after": [
+      {
+        "name": "%rpa_q_subchunks_transposed_first_kv_probe.1 = bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} custom-call(bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %q_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %k_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %v_ref.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}}, frontend_attributes={kernel_metadata={}}",
+        "plane": "/device:TPU:0",
+        "line": "XLA Ops",
+        "device_duration_ps": 8712141250,
+        "device_offset_ps": 54202746250,
+        "trace_duration_ps": 8712284134,
+        "stats": {
+          "hlo_category": "custom-call",
+          "program_id": 10073528905113523501,
+          "symbol_id": 11,
+          "flops": 0,
+          "model_flops": 0,
+          "bytes_accessed": 0,
+          "memory_access_breakdown": "",
+          "source": "/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/rpa_q_subchunks_transposed_first_kv_probe.py:167",
+          "source_stack": "/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/rpa_q_subchunks_transposed_first_kv_probe.py:167:11\n/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/rpa_q_subchunks_transposed_first_kv_probe.py:219:9\n/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/run_first_kv_tpu_ab.py:131:21\n/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/run_first_kv_tpu_ab.py:324:15\n/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/run_first_kv_tpu_ab.py:341:11\n",
+          "tf_op": "jit(rpa_q_subchunks_probe)/jit(_call)/rpa_q_subchunks_transposed_first_kv_probe/pallas_call:",
+          "device_offset_ps": 54202746250,
+          "device_duration_ps": 8712141250,
+          "Time Scale Multiplier": 1.0
+        }
+      },
+      {
+        "name": "%rpa_q_subchunks_transposed_first_kv_probe.1 = bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} custom-call(bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %q_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %k_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %v_ref.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}}, frontend_attributes={kernel_metadata={}}",
+        "plane": "/device:TPU:0",
+        "line": "XLA Ops",
+        "device_duration_ps": 8714727500,
+        "device_offset_ps": 63174626250,
+        "trace_duration_ps": 8714870348,
+        "stats": {
+          "hlo_category": "custom-call",
+          "program_id": 10073528905113523501,
+          "symbol_id": 11,
+          "flops": 0,
+          "model_flops": 0,
+          "bytes_accessed": 0,
+          "memory_access_breakdown": "",
+          "source": "/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/rpa_q_subchunks_transposed_first_kv_probe.py:167",
+          "source_stack": "/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/rpa_q_subchunks_transposed_first_kv_probe.py:167:11\n/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/rpa_q_subchunks_transposed_first_kv_probe.py:219:9\n/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/run_first_kv_tpu_ab.py:131:21\n/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/run_first_kv_tpu_ab.py:324:15\n/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/run_first_kv_tpu_ab.py:341:11\n",
+          "tf_op": "jit(rpa_q_subchunks_probe)/jit(_call)/rpa_q_subchunks_transposed_first_kv_probe/pallas_call:",
+          "device_offset_ps": 63174626250,
+          "device_duration_ps": 8714727500,
+          "Time Scale Multiplier": 1.0
+        }
+      },
+      {
+        "name": "%rpa_q_subchunks_transposed_first_kv_probe.1 = bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} custom-call(bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %q_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %k_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %v_ref.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}}, frontend_attributes={kernel_metadata={}}",
+        "plane": "/device:TPU:0",
+        "line": "XLA Ops",
+        "device_duration_ps": 8710503750,
+        "device_offset_ps": 72148528750,
+        "trace_duration_ps": 8710646685,
+        "stats": {
+          "hlo_category": "custom-call",
+          "program_id": 10073528905113523501,
+          "symbol_id": 11,
+          "flops": 0,
+          "model_flops": 0,
+          "bytes_accessed": 0,
+          "memory_access_breakdown": "",
+          "source": "/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/rpa_q_subchunks_transposed_first_kv_probe.py:167",
+          "source_stack": "/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/rpa_q_subchunks_transposed_first_kv_probe.py:167:11\n/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/rpa_q_subchunks_transposed_first_kv_probe.py:219:9\n/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/run_first_kv_tpu_ab.py:131:21\n/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/run_first_kv_tpu_ab.py:324:15\n/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/run_first_kv_tpu_ab.py:341:11\n",
+          "tf_op": "jit(rpa_q_subchunks_probe)/jit(_call)/rpa_q_subchunks_transposed_first_kv_probe/pallas_call:",
+          "device_offset_ps": 72148528750,
+          "device_duration_ps": 8710503750,
+          "Time Scale Multiplier": 1.0
+        }
+      },
+      {
+        "name": "%rpa_q_subchunks_transposed_first_kv_probe.1 = bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} custom-call(bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %q_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %k_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %v_ref.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}}, frontend_attributes={kernel_metadata={}}",
+        "plane": "/device:TPU:0",
+        "line": "XLA Ops",
+        "device_duration_ps": 8709310000,
+        "device_offset_ps": 81141230000,
+        "trace_duration_ps": 8709452760,
+        "stats": {
+          "hlo_category": "custom-call",
+          "program_id": 10073528905113523501,
+          "symbol_id": 11,
+          "flops": 0,
+          "model_flops": 0,
+          "bytes_accessed": 0,
+          "memory_access_breakdown": "",
+          "source": "/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/rpa_q_subchunks_transposed_first_kv_probe.py:167",
+          "source_stack": "/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/rpa_q_subchunks_transposed_first_kv_probe.py:167:11\n/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/rpa_q_subchunks_transposed_first_kv_probe.py:219:9\n/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/run_first_kv_tpu_ab.py:131:21\n/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/run_first_kv_tpu_ab.py:324:15\n/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/run_first_kv_tpu_ab.py:341:11\n",
+          "tf_op": "jit(rpa_q_subchunks_probe)/jit(_call)/rpa_q_subchunks_transposed_first_kv_probe/pallas_call:",
+          "device_offset_ps": 81141230000,
+          "device_duration_ps": 8709310000,
+          "Time Scale Multiplier": 1.0
+        }
+      },
+      {
+        "name": "%rpa_q_subchunks_transposed_first_kv_probe.1 = bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} custom-call(bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %q_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %k_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %v_ref.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}}, frontend_attributes={kernel_metadata={}}",
+        "plane": "/device:TPU:0",
+        "line": "XLA Ops",
+        "device_duration_ps": 8720842500,
+        "device_offset_ps": 90115532500,
+        "trace_duration_ps": 8720985526,
+        "stats": {
+          "hlo_category": "custom-call",
+          "program_id": 10073528905113523501,
+          "symbol_id": 11,
+          "flops": 0,
+          "model_flops": 0,
+          "bytes_accessed": 0,
+          "memory_access_breakdown": "",
+          "source": "/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/rpa_q_subchunks_transposed_first_kv_probe.py:167",
+          "source_stack": "/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/rpa_q_subchunks_transposed_first_kv_probe.py:167:11\n/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/rpa_q_subchunks_transposed_first_kv_probe.py:219:9\n/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/run_first_kv_tpu_ab.py:131:21\n/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/run_first_kv_tpu_ab.py:324:15\n/home/gcpuser/sky_job_runs/9220b42c9bc04ff5a4e2fed5f2677474/experiments/run_first_kv_tpu_ab.py:341:11\n",
+          "tf_op": "jit(rpa_q_subchunks_probe)/jit(_call)/rpa_q_subchunks_transposed_first_kv_probe/pallas_call:",
+          "device_offset_ps": 90115532500,
+          "device_duration_ps": 8720842500,
+          "Time Scale Multiplier": 1.0
+        }
+      }
+    ]
+  },
+  "inventory": [
+    {
+      "plane": "/host:metadata",
+      "lines": []
+    },
+    {
+      "plane": "/device:TPU:0",
+      "lines": [
+        {
+          "name": "XLA Modules",
+          "events": 10
+        },
+        {
+          "name": "XLA Ops",
+          "events": 10
+        },
+        {
+          "name": "Async XLA Ops",
+          "events": 0
+        },
+        {
+          "name": "TC Overlay",
+          "events": 0
+        },
+        {
+          "name": "Pallas Primitives",
+          "events": 0
+        },
+        {
+          "name": "_counters_",
+          "events": 0
+        },
+        {
+          "name": "counters_0",
+          "events": 43641
+        }
+      ]
+    },
+    {
+      "plane": "/device:CUSTOM:Megascale Trace",
+      "lines": []
+    },
+    {
+      "plane": "Task Environment",
+      "lines": []
+    },
+    {
+      "plane": "/host:CPU",
+      "lines": [
+        {
+          "name": "GrpcClientEvents",
+          "events": 0
+        },
+        {
+          "name": "GrpcServerEvents",
+          "events": 0
+        },
+        {
+          "name": "GrpcSystemStatsEvents",
+          "events": 1
+        },
+        {
+          "name": "GrpcTcpEvents",
+          "events": 0
+        },
+        {
+          "name": "futex-default-SDomainT/58550",
+          "events": 40
+        },
+        {
+          "name": "main/58365",
+          "events": 1759
+        },
+        {
+          "name": "python",
+          "events": 160
+        }
+      ]
+    }
+  ],
+  "hardware_plane_stats": [
+    {
+      "plane": "/device:TPU:0",
+      "stats": {
+        "core_details": "",
+        "device_type_string": "TPU v6 Lite",
+        "peak_teraflops_per_second": 946.7,
+        "peak_hbm_bw_gigabytes_per_second": 1637.993152512,
+        "peak_cmem_rd_bw_gigabytes_per_second": 0.0,
+        "peak_cmem_wr_bw_gigabytes_per_second": 0.0,
+        "peak_vmem_rd_bw_gigabytes_per_second": 23296.0099876864,
+        "peak_vmem_wr_bw_gigabytes_per_second": 16128.031693209601,
+        "peak_sram_rd_bw_gigabytes_per_second": 23296.0099876864,
+        "peak_sram_wr_bw_gigabytes_per_second": 16128.031693209601,
+        "peak_spmem_rd_bw_gigabytes_per_second": 2284.2783563776,
+        "peak_spmem_wr_bw_gigabytes_per_second": 1958.3977127936002,
+        "peak_sc_teraflops_per_second": 4.6,
+        "num_sparse_core_tiles": 32,
+        "has_megacore": 0,
+        "has_merged_vmem": 1,
+        "VDD Core FW Power Meter PL1(W)": "0a1e56444420436f726520465720506f776572204d6574657220504c31285729",
+        "VDD Core FW Power Meter PL2(W)": "0a1e56444420436f726520465720506f776572204d6574657220504c32285729",
+        "VDD Core FW Power Meter PL3(W)": "0a1e56444420436f726520465720506f776572204d6574657220504c33285729",
+        "VDD Core FW Power Meter PL4(W)": "0a1e56444420436f726520465720506f776572204d6574657220504c34285729",
+        "VDD Core FW Throttle(%)": "0a1756444420436f7265204657205468726f74746c65282529",
+        "HBM FW Power Meter PL1(W)": "0a1948424d20465720506f776572204d6574657220504c31285729",
+        "HBM FW Power Meter PL2(W)": "0a1948424d20465720506f776572204d6574657220504c32285729",
+        "HBM FW Power Meter PL3(W)": "0a1948424d20465720506f776572204d6574657220504c33285729",
+        "HBM FW Power Meter PL4(W)": "0a1948424d20465720506f776572204d6574657220504c34285729",
+        "HBM FW Throttle(%)": "0a1248424d204657205468726f74746c65282529",
+        "HBM FW Max Temperature(C)": "0a1948424d204657204d61782054656d7065726174757265284329",
+        "PCIe FW Read Utilization 1": "0a1a504349652046572052656164205574696c697a6174696f6e2031",
+        "PCIe FW Read Utilization 2": "0a1a504349652046572052656164205574696c697a6174696f6e2032",
+        "PCIe FW Read Utilization 3": "0a1a504349652046572052656164205574696c697a6174696f6e2033",
+        "PCIe FW Read Utilization 4": "0a1a504349652046572052656164205574696c697a6174696f6e2034",
+        "PCIe FW Write Utilization 1": "0a1b50434965204657205772697465205574696c697a6174696f6e2031",
+        "PCIe FW Write Utilization 2": "0a1b50434965204657205772697465205574696c697a6174696f6e2032",
+        "P state": "0a0750207374617465",
+        "Compute Die FW Max Temperature(C)": "0a21436f6d7075746520446965204657204d61782054656d7065726174757265284329",
+        "device_id": 0,
+        "global_chip_id": 0,
+        "process_id": 58365
+      }
+    }
+  ],
+  "xla_ops_top_total_ms": [
+    {
+      "name": "%rpa_q_subchunks_transposed_flow_probe.1 = bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} custom-call(bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %q_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %k_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %v_ref.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}}, frontend_attributes={kernel_metadata={}}",
+      "sum_device_ms": 44.0940125
+    },
+    {
+      "name": "%rpa_q_subchunks_transposed_first_kv_probe.1 = bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} custom-call(bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %q_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %k_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %v_ref.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}}, frontend_attributes={kernel_metadata={}}",
+      "sum_device_ms": 43.567525
+    }
+  ]
+}

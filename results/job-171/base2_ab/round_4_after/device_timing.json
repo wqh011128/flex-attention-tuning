@@ -1,0 +1,551 @@
+{
+  "status": "pass",
+  "scope": "XLA Ops rpa_q_subchunks; device_duration_ps; no nested sum",
+  "expected_count": 10,
+  "selected_events": [
+    {
+      "plane": "/device:TPU:0",
+      "line": "XLA Ops",
+      "name": "%rpa_q_subchunks_full_kv_probe.1 = bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} custom-call(bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %q_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %k_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %v_ref.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}}, frontend_attributes={kernel_metadata={}}",
+      "duration_ps": 8787293821,
+      "stats": {
+        "device_offset_ps": 13589311250,
+        "device_duration_ps": 8786662500,
+        "Time Scale Multiplier": 1.0,
+        "estimated_flops": 239725019136,
+        "estimated_bytes_accessed": 19346227200
+      }
+    },
+    {
+      "plane": "/device:TPU:0",
+      "line": "XLA Ops",
+      "name": "%rpa_q_subchunks_full_kv_probe.1 = bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} custom-call(bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %q_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %k_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %v_ref.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}}, frontend_attributes={kernel_metadata={}}",
+      "duration_ps": 8789105201,
+      "stats": {
+        "device_offset_ps": 22676037500,
+        "device_duration_ps": 8788473750,
+        "Time Scale Multiplier": 1.0,
+        "estimated_flops": 239725019136,
+        "estimated_bytes_accessed": 19346227200
+      }
+    },
+    {
+      "plane": "/device:TPU:0",
+      "line": "XLA Ops",
+      "name": "%rpa_q_subchunks_full_kv_probe.1 = bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} custom-call(bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %q_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %k_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %v_ref.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}}, frontend_attributes={kernel_metadata={}}",
+      "duration_ps": 8793450591,
+      "stats": {
+        "device_offset_ps": 31690180000,
+        "device_duration_ps": 8792818750,
+        "Time Scale Multiplier": 1.0,
+        "estimated_flops": 239725019136,
+        "estimated_bytes_accessed": 19346227200
+      }
+    },
+    {
+      "plane": "/device:TPU:0",
+      "line": "XLA Ops",
+      "name": "%rpa_q_subchunks_full_kv_probe.1 = bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} custom-call(bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %q_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %k_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %v_ref.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}}, frontend_attributes={kernel_metadata={}}",
+      "duration_ps": 8796270872,
+      "stats": {
+        "device_offset_ps": 40691861250,
+        "device_duration_ps": 8795638750,
+        "Time Scale Multiplier": 1.0,
+        "estimated_flops": 239725019136,
+        "estimated_bytes_accessed": 19346227200
+      }
+    },
+    {
+      "plane": "/device:TPU:0",
+      "line": "XLA Ops",
+      "name": "%rpa_q_subchunks_full_kv_probe.1 = bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} custom-call(bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %q_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %k_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %v_ref.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}}, frontend_attributes={kernel_metadata={}}",
+      "duration_ps": 8799982545,
+      "stats": {
+        "device_offset_ps": 49708125000,
+        "device_duration_ps": 8799350000,
+        "Time Scale Multiplier": 1.0,
+        "estimated_flops": 239725019136,
+        "estimated_bytes_accessed": 19346227200
+      }
+    },
+    {
+      "plane": "/device:TPU:0",
+      "line": "XLA Ops",
+      "name": "%rpa_q_subchunks_full_kv_probe.1 = bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} custom-call(bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %q_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %k_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %v_ref.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}}, frontend_attributes={kernel_metadata={}}",
+      "duration_ps": 8796059451,
+      "stats": {
+        "device_offset_ps": 58733795000,
+        "device_duration_ps": 8795427500,
+        "Time Scale Multiplier": 1.0,
+        "estimated_flops": 239725019136,
+        "estimated_bytes_accessed": 19346227200
+      }
+    },
+    {
+      "plane": "/device:TPU:0",
+      "line": "XLA Ops",
+      "name": "%rpa_q_subchunks_full_kv_probe.1 = bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} custom-call(bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %q_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %k_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %v_ref.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}}, frontend_attributes={kernel_metadata={}}",
+      "duration_ps": 8784180082,
+      "stats": {
+        "device_offset_ps": 67748031250,
+        "device_duration_ps": 8783548750,
+        "Time Scale Multiplier": 1.0,
+        "estimated_flops": 239725019136,
+        "estimated_bytes_accessed": 19346227200
+      }
+    },
+    {
+      "plane": "/device:TPU:0",
+      "line": "XLA Ops",
+      "name": "%rpa_q_subchunks_full_kv_probe.1 = bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} custom-call(bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %q_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %k_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %v_ref.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}}, frontend_attributes={kernel_metadata={}}",
+      "duration_ps": 8798084831,
+      "stats": {
+        "device_offset_ps": 76759940000,
+        "device_duration_ps": 8797452500,
+        "Time Scale Multiplier": 1.0,
+        "estimated_flops": 239725019136,
+        "estimated_bytes_accessed": 19346227200
+      }
+    },
+    {
+      "plane": "/device:TPU:0",
+      "line": "XLA Ops",
+      "name": "%rpa_q_subchunks_full_kv_probe.1 = bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} custom-call(bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %q_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %k_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %v_ref.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}}, frontend_attributes={kernel_metadata={}}",
+      "duration_ps": 8791440447,
+      "stats": {
+        "device_offset_ps": 85815791250,
+        "device_duration_ps": 8790808750,
+        "Time Scale Multiplier": 1.0,
+        "estimated_flops": 239725019136,
+        "estimated_bytes_accessed": 19346227200
+      }
+    },
+    {
+      "plane": "/device:TPU:0",
+      "line": "XLA Ops",
+      "name": "%rpa_q_subchunks_full_kv_probe.1 = bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} custom-call(bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %q_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %k_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %v_ref.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}}, frontend_attributes={kernel_metadata={}}",
+      "duration_ps": 8793143070,
+      "stats": {
+        "device_offset_ps": 94864203750,
+        "device_duration_ps": 8792511250,
+        "Time Scale Multiplier": 1.0,
+        "estimated_flops": 239725019136,
+        "estimated_bytes_accessed": 19346227200
+      }
+    }
+  ],
+  "device_duration_ps_samples": [
+    8786662500,
+    8788473750,
+    8792818750,
+    8795638750,
+    8799350000,
+    8795427500,
+    8783548750,
+    8797452500,
+    8790808750,
+    8792511250
+  ],
+  "timing": {
+    "samples_ms": [
+      8.7866625,
+      8.78847375,
+      8.79281875,
+      8.79563875,
+      8.79935,
+      8.7954275,
+      8.78354875,
+      8.7974525,
+      8.79080875,
+      8.79251125
+    ],
+    "count": 10,
+    "median_ms": 8.792665,
+    "mean_ms": 8.79226925,
+    "min_ms": 8.78354875,
+    "max_ms": 8.79935,
+    "std_ms": 0.004719251370715726,
+    "p5_ms": 8.7849499375,
+    "p95_ms": 8.798496125
+  },
+  "all_outer_events": [
+    {
+      "plane": "/device:TPU:0",
+      "line": "XLA Modules",
+      "name": "jit__lambda(9588037549081091679)",
+      "duration_ps": 8787317651,
+      "stats": {
+        "device_offset_ps": 13589288750,
+        "device_duration_ps": 8786686250,
+        "run_id": 55,
+        "replica_id": 0,
+        "queue_id": 0,
+        "core_type": 0,
+        "_ct": 12,
+        "_c": 6260793587339917591
+      }
+    },
+    {
+      "plane": "/device:TPU:0",
+      "line": "XLA Modules",
+      "name": "jit__lambda(9588037549081091679)",
+      "duration_ps": 8789127937,
+      "stats": {
+        "device_offset_ps": 22676015000,
+        "device_duration_ps": 8788496250,
+        "run_id": 56,
+        "replica_id": 0,
+        "queue_id": 0,
+        "core_type": 0,
+        "_ct": 12,
+        "_c": 1029085986465193037
+      }
+    },
+    {
+      "plane": "/device:TPU:0",
+      "line": "XLA Modules",
+      "name": "jit__lambda(9588037549081091679)",
+      "duration_ps": 8793474421,
+      "stats": {
+        "device_offset_ps": 31690157500,
+        "device_duration_ps": 8792842500,
+        "run_id": 57,
+        "replica_id": 0,
+        "queue_id": 0,
+        "core_type": 0,
+        "_ct": 12,
+        "_c": 3742170833649167114
+      }
+    },
+    {
+      "plane": "/device:TPU:0",
+      "line": "XLA Modules",
+      "name": "jit__lambda(9588037549081091679)",
+      "duration_ps": 8796293530,
+      "stats": {
+        "device_offset_ps": 40691838750,
+        "device_duration_ps": 8795661250,
+        "run_id": 58,
+        "replica_id": 0,
+        "queue_id": 0,
+        "core_type": 0,
+        "_ct": 12,
+        "_c": 8432337012345928099
+      }
+    },
+    {
+      "plane": "/device:TPU:0",
+      "line": "XLA Modules",
+      "name": "jit__lambda(9588037549081091679)",
+      "duration_ps": 8800007391,
+      "stats": {
+        "device_offset_ps": 49708101250,
+        "device_duration_ps": 8799375000,
+        "run_id": 59,
+        "replica_id": 0,
+        "queue_id": 0,
+        "core_type": 0,
+        "_ct": 12,
+        "_c": 5234164758054349966
+      }
+    },
+    {
+      "plane": "/device:TPU:0",
+      "line": "XLA Modules",
+      "name": "jit__lambda(9588037549081091679)",
+      "duration_ps": 8796083281,
+      "stats": {
+        "device_offset_ps": 58733771250,
+        "device_duration_ps": 8795451250,
+        "run_id": 60,
+        "replica_id": 0,
+        "queue_id": 0,
+        "core_type": 0,
+        "_ct": 12,
+        "_c": -516982205590847441
+      }
+    },
+    {
+      "plane": "/device:TPU:0",
+      "line": "XLA Modules",
+      "name": "jit__lambda(9588037549081091679)",
+      "duration_ps": 8784203912,
+      "stats": {
+        "device_offset_ps": 67748007500,
+        "device_duration_ps": 8783572500,
+        "run_id": 61,
+        "replica_id": 0,
+        "queue_id": 0,
+        "core_type": 0,
+        "_ct": 12,
+        "_c": -4218289935978574108
+      }
+    },
+    {
+      "plane": "/device:TPU:0",
+      "line": "XLA Modules",
+      "name": "jit__lambda(9588037549081091679)",
+      "duration_ps": 8798109754,
+      "stats": {
+        "device_offset_ps": 76759916250,
+        "device_duration_ps": 8797477500,
+        "run_id": 62,
+        "replica_id": 0,
+        "queue_id": 0,
+        "core_type": 0,
+        "_ct": 12,
+        "_c": -8962463450013684190
+      }
+    },
+    {
+      "plane": "/device:TPU:0",
+      "line": "XLA Modules",
+      "name": "jit__lambda(9588037549081091679)",
+      "duration_ps": 8791463105,
+      "stats": {
+        "device_offset_ps": 85815768750,
+        "device_duration_ps": 8790831250,
+        "run_id": 63,
+        "replica_id": 0,
+        "queue_id": 0,
+        "core_type": 0,
+        "_ct": 12,
+        "_c": -4739970225385824239
+      }
+    },
+    {
+      "plane": "/device:TPU:0",
+      "line": "XLA Modules",
+      "name": "jit__lambda(9588037549081091679)",
+      "duration_ps": 8793166978,
+      "stats": {
+        "device_offset_ps": 94864180000,
+        "device_duration_ps": 8792535000,
+        "run_id": 64,
+        "replica_id": 0,
+        "queue_id": 0,
+        "core_type": 0,
+        "_ct": 12,
+        "_c": -4555681970608113714
+      }
+    },
+    {
+      "plane": "/device:TPU:0",
+      "line": "XLA Ops",
+      "name": "%rpa_q_subchunks_full_kv_probe.1 = bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} custom-call(bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %q_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %k_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %v_ref.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}}, frontend_attributes={kernel_metadata={}}",
+      "duration_ps": 8787293821,
+      "stats": {
+        "device_offset_ps": 13589311250,
+        "device_duration_ps": 8786662500,
+        "Time Scale Multiplier": 1.0,
+        "estimated_flops": 239725019136,
+        "estimated_bytes_accessed": 19346227200
+      }
+    },
+    {
+      "plane": "/device:TPU:0",
+      "line": "XLA Ops",
+      "name": "%rpa_q_subchunks_full_kv_probe.1 = bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} custom-call(bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %q_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %k_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %v_ref.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}}, frontend_attributes={kernel_metadata={}}",
+      "duration_ps": 8789105201,
+      "stats": {
+        "device_offset_ps": 22676037500,
+        "device_duration_ps": 8788473750,
+        "Time Scale Multiplier": 1.0,
+        "estimated_flops": 239725019136,
+        "estimated_bytes_accessed": 19346227200
+      }
+    },
+    {
+      "plane": "/device:TPU:0",
+      "line": "XLA Ops",
+      "name": "%rpa_q_subchunks_full_kv_probe.1 = bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} custom-call(bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %q_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %k_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %v_ref.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}}, frontend_attributes={kernel_metadata={}}",
+      "duration_ps": 8793450591,
+      "stats": {
+        "device_offset_ps": 31690180000,
+        "device_duration_ps": 8792818750,
+        "Time Scale Multiplier": 1.0,
+        "estimated_flops": 239725019136,
+        "estimated_bytes_accessed": 19346227200
+      }
+    },
+    {
+      "plane": "/device:TPU:0",
+      "line": "XLA Ops",
+      "name": "%rpa_q_subchunks_full_kv_probe.1 = bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} custom-call(bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %q_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %k_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %v_ref.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}}, frontend_attributes={kernel_metadata={}}",
+      "duration_ps": 8796270872,
+      "stats": {
+        "device_offset_ps": 40691861250,
+        "device_duration_ps": 8795638750,
+        "Time Scale Multiplier": 1.0,
+        "estimated_flops": 239725019136,
+        "estimated_bytes_accessed": 19346227200
+      }
+    },
+    {
+      "plane": "/device:TPU:0",
+      "line": "XLA Ops",
+      "name": "%rpa_q_subchunks_full_kv_probe.1 = bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} custom-call(bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %q_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %k_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %v_ref.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}}, frontend_attributes={kernel_metadata={}}",
+      "duration_ps": 8799982545,
+      "stats": {
+        "device_offset_ps": 49708125000,
+        "device_duration_ps": 8799350000,
+        "Time Scale Multiplier": 1.0,
+        "estimated_flops": 239725019136,
+        "estimated_bytes_accessed": 19346227200
+      }
+    },
+    {
+      "plane": "/device:TPU:0",
+      "line": "XLA Ops",
+      "name": "%rpa_q_subchunks_full_kv_probe.1 = bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} custom-call(bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %q_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %k_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %v_ref.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}}, frontend_attributes={kernel_metadata={}}",
+      "duration_ps": 8796059451,
+      "stats": {
+        "device_offset_ps": 58733795000,
+        "device_duration_ps": 8795427500,
+        "Time Scale Multiplier": 1.0,
+        "estimated_flops": 239725019136,
+        "estimated_bytes_accessed": 19346227200
+      }
+    },
+    {
+      "plane": "/device:TPU:0",
+      "line": "XLA Ops",
+      "name": "%rpa_q_subchunks_full_kv_probe.1 = bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} custom-call(bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %q_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %k_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %v_ref.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}}, frontend_attributes={kernel_metadata={}}",
+      "duration_ps": 8784180082,
+      "stats": {
+        "device_offset_ps": 67748031250,
+        "device_duration_ps": 8783548750,
+        "Time Scale Multiplier": 1.0,
+        "estimated_flops": 239725019136,
+        "estimated_bytes_accessed": 19346227200
+      }
+    },
+    {
+      "plane": "/device:TPU:0",
+      "line": "XLA Ops",
+      "name": "%rpa_q_subchunks_full_kv_probe.1 = bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} custom-call(bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %q_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %k_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %v_ref.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}}, frontend_attributes={kernel_metadata={}}",
+      "duration_ps": 8798084831,
+      "stats": {
+        "device_offset_ps": 76759940000,
+        "device_duration_ps": 8797452500,
+        "Time Scale Multiplier": 1.0,
+        "estimated_flops": 239725019136,
+        "estimated_bytes_accessed": 19346227200
+      }
+    },
+    {
+      "plane": "/device:TPU:0",
+      "line": "XLA Ops",
+      "name": "%rpa_q_subchunks_full_kv_probe.1 = bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} custom-call(bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %q_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %k_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %v_ref.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}}, frontend_attributes={kernel_metadata={}}",
+      "duration_ps": 8791440447,
+      "stats": {
+        "device_offset_ps": 85815791250,
+        "device_duration_ps": 8790808750,
+        "Time Scale Multiplier": 1.0,
+        "estimated_flops": 239725019136,
+        "estimated_bytes_accessed": 19346227200
+      }
+    },
+    {
+      "plane": "/device:TPU:0",
+      "line": "XLA Ops",
+      "name": "%rpa_q_subchunks_full_kv_probe.1 = bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} custom-call(bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %q_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %k_ref.1, bf16[1,96,8192,128]{3,2,1,0:T(8,128)(2,1)} %v_ref.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}, bf16[1,96,8192,128]{3,2,1,0}}, frontend_attributes={kernel_metadata={}}",
+      "duration_ps": 8793143070,
+      "stats": {
+        "device_offset_ps": 94864203750,
+        "device_duration_ps": 8792511250,
+        "Time Scale Multiplier": 1.0,
+        "estimated_flops": 239725019136,
+        "estimated_bytes_accessed": 19346227200
+      }
+    }
+  ],
+  "device_planes": [
+    {
+      "name": "/device:TPU:0",
+      "stats": {
+        "core_details": {
+          "bytes_length": 0
+        },
+        "device_type_string": "TPU v6 Lite",
+        "peak_teraflops_per_second": 946.7,
+        "peak_hbm_bw_gigabytes_per_second": 1637.993152512,
+        "peak_cmem_rd_bw_gigabytes_per_second": 0.0,
+        "peak_cmem_wr_bw_gigabytes_per_second": 0.0,
+        "peak_vmem_rd_bw_gigabytes_per_second": 23296.0099876864,
+        "peak_vmem_wr_bw_gigabytes_per_second": 16128.031693209601,
+        "peak_sram_rd_bw_gigabytes_per_second": 23296.0099876864,
+        "peak_sram_wr_bw_gigabytes_per_second": 16128.031693209601,
+        "peak_spmem_rd_bw_gigabytes_per_second": 2284.2783563776,
+        "peak_spmem_wr_bw_gigabytes_per_second": 1958.3977127936002,
+        "peak_sc_teraflops_per_second": 4.6,
+        "num_sparse_core_tiles": 32,
+        "has_megacore": 0,
+        "has_merged_vmem": 1,
+        "VDD Core FW Power Meter PL1(W)": {
+          "bytes_length": 32
+        },
+        "VDD Core FW Power Meter PL2(W)": {
+          "bytes_length": 32
+        },
+        "VDD Core FW Power Meter PL3(W)": {
+          "bytes_length": 32
+        },
+        "VDD Core FW Power Meter PL4(W)": {
+          "bytes_length": 32
+        },
+        "VDD Core FW Throttle(%)": {
+          "bytes_length": 25
+        },
+        "HBM FW Power Meter PL1(W)": {
+          "bytes_length": 27
+        },
+        "HBM FW Power Meter PL2(W)": {
+          "bytes_length": 27
+        },
+        "HBM FW Power Meter PL3(W)": {
+          "bytes_length": 27
+        },
+        "HBM FW Power Meter PL4(W)": {
+          "bytes_length": 27
+        },
+        "HBM FW Throttle(%)": {
+          "bytes_length": 20
+        },
+        "HBM FW Max Temperature(C)": {
+          "bytes_length": 27
+        },
+        "PCIe FW Read Utilization 1": {
+          "bytes_length": 28
+        },
+        "PCIe FW Read Utilization 2": {
+          "bytes_length": 28
+        },
+        "PCIe FW Read Utilization 3": {
+          "bytes_length": 28
+        },
+        "PCIe FW Read Utilization 4": {
+          "bytes_length": 28
+        },
+        "PCIe FW Write Utilization 1": {
+          "bytes_length": 29
+        },
+        "PCIe FW Write Utilization 2": {
+          "bytes_length": 29
+        },
+        "P state": {
+          "bytes_length": 9
+        },
+        "Compute Die FW Max Temperature(C)": {
+          "bytes_length": 35
+        },
+        "device_id": 0,
+        "global_chip_id": 0,
+        "process_id": 55974
+      }
+    }
+  ],
+  "xplane_files": [
+    "plugins/profile/2026_12_03_07_22_17/t1v-n-acd2d4c6-w-0.xplane.pb"
+  ]
+}

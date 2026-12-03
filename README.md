@@ -138,8 +138,8 @@ SkyPilot **#163** 于 2026-12-03 在 TPU v6e-1 上完成，JAX/JAXLIB `0.8.1`，
 | 完整 KV 驻留 | 原 PR480，仅 `block_k_major: 2048→8192` | job88，B1 |
 | Q-parallel | 原 PR480；同时改变 KV 窗口和状态组织 | job79，B1，组合消融 |
 | 两组 Q 子块 | 不拆 Q 的 Q-parallel；二者均为完整 KV 驻留和局部循环状态 | job79，B1；四项组合另有 job102 B1/2/4 |
-| scale 先乘 | 原四项综合候选，仅三行 base-2 改写 | 已有静态 A/B；本地未取得 job171 完成结果 |
-| 首轮特异化 | 完整转置数据流版，即下文 PV 转置 plus | 已有静态 A/B、CPU 解释执行；本地未取得 job169 完成结果 |
+| scale 先乘 | 原四项综合候选，仅三行 base-2 改写 | 静态 A/B 及 job171 四轮 B1 真机对照完成；device 耗时降低 2.10% |
+| 首轮特异化 | 完整转置数据流版，即下文 PV 转置 plus | 静态 A/B、CPU 解释执行及 job173 三轮 B1 真机对照完成；device 耗时降低 1.22% |
 | PV 转置 plus | 原四项综合候选 | 静态 A/B、CPU 解释执行及 job170 三轮 B1 真机对照完成；device 耗时降低 1.82% |
 
 最后三项不是依次叠加的实验链：scale 先乘和 PV 转置 plus 分别从原综合候选出发；首轮特异化叠加在 PV 转置 plus 上。本次只整理本地已有结果，作业状态来自落盘快照，不代表实时队列。
@@ -278,11 +278,29 @@ B1 完整 kernel device 中位数 **10.251204 → 8.981201 ms**，Useful MFU **1
 
 **Dense 读数：** 显式 `×1.442695` 位点 **576 → 0**；`vmul.f32` **1280 → 704**；VALU 槽 **5994 → 5411**；scheduled bundles **2346 → 2242**。`vexp2` 576 和 `vmatmul` 256 均不变；spill/fill 合计 **4679 → 4738**，增加 1.26%。真实缩放常数从 `0.088388346` 变为 `0.12751743`。
 
-### 已有真机结果
+### 真机补测（job171，2026-12-03）
 
-本地未找到这份严格三行改写的完成结果；[job171 已有状态快照](results/job-171/status-snapshot.json) 为排队状态。原静态实验没有执行 TPU 数值检查；不以其他 exp2 候选的历史收益替代。本记录固定 `return_lse=False`；当前三行改写没有修复可选 LSE 分支的换底单位，不覆盖开启 LSE 的情况。
+补入“核实 LLO timeline 配置 (2)”的最终结果。同一 TPU v6e-1、JAX/JAXLIB `0.12.1`、libtpu `0.0.53.2`，保持本节输入、分块和仅输出 O 的边界；下载后的源码 SHA256 与静态 A/B 一致，kernel 仅第 96、99、100 行变化。
 
-**结论：** 已确认换底乘法在最终 LLO 中消失，VALU 工作减少；spill/fill 位点增加。当前不能给出这份候选的真机加速比或实测 MFU。[静态汇总 JSON](reports/idea-7/dense/summary.json) 保留源码哈希；[三行差异核对](reports/idea-7/dense/source_diff_verification.json) 单独保留。
+四轮顺序 AB、BA、AB、BA，每次独立子进程，10 次预热、30 次 host 同步采样、10 次 profiler 调用，每版共 120 个 host 样本、40 个设备样本。主比较值为**四次运行各自的 device 中位数再取中位数**，MFU 也使用此值；区别于尝试八、九合并 15 次事件的中位数。设备时间来自完整 custom-call 的 XPlane `device_duration_ps`。
+
+| 指标 | 原综合候选 | 三行 base-2 改写 |
+| --- | ---: | ---: |
+| device 中位数的中位数 ms（主比较） | 8.981792 | **8.793064** |
+| 40 个 device 样本合并中位 ms（补充） | 8.981804 | 8.792344 |
+| host 同步中位 ms | 9.201190 | 9.010859 |
+| Useful MFU（918 TFLOP/s） | 20.004995% | **20.434366%** |
+| Issued MFU（918 TFLOP/s） | 22.502872% | **22.985856%** |
+| Useful MFU（XPlane 峰值 946.7 TFLOP/s） | 19.398527% | 19.814882% |
+| Issued MFU（XPlane 峰值 946.7 TFLOP/s） | 21.820679% | 22.289021% |
+
+四轮配对的 device 耗时降低分别为 **2.119%、1.979%、2.131%、2.111%**。按主比较值，耗时降低约 **2.10%**、加速比约 **1.02146×**；918 口径 Useful MFU 增加 **0.429372 个百分点**，Issued MFU 增加 **0.482984 个百分点**。946.7 是该次 XPlane 报告的峰值，作为同一测量的另一套分母单独列出。
+
+**真机正确性：** 小规模 `[1,2,2048,128]`、幅值 1 做独立 NumPy FP32 全行参考；生产规模对采样 Q 行、全部 96 个 head 做独立 FP32 参考，并检查全部输出 finite。生产参考最大绝对误差两版均为 **0.00013500452**。此外比较完整生产 O 的 **100,663,296** 个元素：最大绝对差 **7.6293945e-6**，仅 319 个元素不同，cosine 约 0.999999999997，通过 `atol=rtol=0.01`。完整候选间比较与生产抽样独立参考分别记录。
+
+见 [完整实测报告](results/job-171/base2_ab/RESULTS.md)、[原始汇总与四轮样本](results/job-171/base2_ab/summary.json)、[三行源码及 80 个设备样本核验](results/job-171/artifact_verification.json)。此前的[排队状态快照](results/job-171/status-snapshot.json) 保留为历史记录。本次固定 `return_lse=False`；三行改写没有修复可选 LSE 分支的换底单位，不覆盖开启 LSE 的情况。
+
+**结论：** 这份严格三行改写在固定 B1 dense 配置上已有约 **2.10% 的完整 kernel device 耗时收益**。换底乘法减少、spill/fill 静态位点增加与净加速同时存在；不能按静态 bundles 或 VALU 降幅推算真机收益，也不能分离各类指令的独立耗时贡献。静态证据仍见 [汇总 JSON](reports/idea-7/dense/summary.json) 和 [三行差异核对](reports/idea-7/dense/source_diff_verification.json)。
 
 ## 11. 尝试八：首轮特异化，直接建立 m/l/acc
 
@@ -302,9 +320,30 @@ B1 有 1536 个 Q program、6912 次 KV 更新，分为 1536 次首轮和 5376 �
 
 ### 已有正确性与真机结果
 
-实际两份 Pallas 函数在 CPU `interpret=True`、`[1,2,2048,128]`、输入幅值 0.02 / 1.0 下，完整 O 和 LSE 最大绝对差均为 **0**；覆盖只有首轮和存在后续更新的 Q 块。见 [CPU 检查](reports/idea-8/dense/cpu_correctness.json)。本地未取得 [job169](results/job-169/status-snapshot.json) 的完成真机结果，不能将 CPU 一致性写成 TPU 验证。
+实际两份 Pallas 函数在 CPU `interpret=True`、`[1,2,2048,128]`、输入幅值 0.02 / 1.0 下，完整 O 和 LSE 最大绝对差均为 **0**；覆盖只有首轮和存在后续更新的 Q 块。见 [CPU 检查](reports/idea-8/dense/cpu_correctness.json)。
 
-**结论：** 首轮旧状态缩放和合并已在 LLO 中删除；按固定 workload 加权，算术减少幅度有限，后续调度也发生变化。是否降低完整 kernel 时延和提高 MFU，当前证据尚不能确认。详见 [静态汇总 JSON](reports/idea-8/dense/summary.json)。
+### 真机补测（job173，2026-12-03）
+
+补入“核实 LLO timeline 配置”的最终结果：同一 TPU v6e、JAX/JAXLIB `0.12.1`、libtpu `0.0.53.2`；生产 BF16 `[1,96,8192,128]`，FP32 累加，Q512 拆两组 Q256、K1024、完整 KV8192、causal、`sm_scale=1/sqrt(128)`，计时只返回 O。两版源码 SHA256 与本节静态 A/B 一致。基线是本轮重新测量的完整转置版，收益按 job173 独立计算。
+
+设备采集三轮依次为 before→after、after→before、before→after，每轮每版预热后采 5 次完整 custom-call，共每版 **15 个设备事件**；主比较取合并样本中位数。host 单独按 ABBA/BAAB 顺序测三轮，每个测量块预热 5 次、同步采样 20 次，每版共 120 个 host 样本。device 时间来自 TPU `XLA Ops` 的正值 `device_duration_ps`，没有开启内部逐指令 tracing。
+
+| 指标 | 完整转置版 | 完整转置 + 首轮特化 |
+| --- | ---: | ---: |
+| 完整 kernel device 中位 ms | 8.818056 | **8.710185** |
+| host 同步中位 ms | 9.022939 | 8.915880 |
+| Issued MFU（918 TFLOP/s） | 22.920710% | **23.204571%** |
+| Useful MFU（918 TFLOP/s） | 20.376451% | **20.628803%** |
+| Issued MFU（XPlane 峰值 946.7 TFLOP/s） | 22.225849% | 22.501105% |
+| Useful MFU（XPlane 峰值 946.7 TFLOP/s） | 19.758722% | 20.003424% |
+
+三轮设备耗时分别降低 **1.190%、1.234%、1.205%**。合并样本的 device 耗时降低 **1.223300%**，加速比 **1.012384×**，MFU 相对提高 **1.238450%**。按 918 口径 Issued MFU 增加 **0.283861 个百分点**；三份原始 XPlane 均报告峰值 946.7 TFLOP/s，按此分母增加 **0.275256 个百分点**。两套 MFU 不混用。
+
+**真机正确性：** 生产输入 seed=0、normal(FP32)×0.02 再转 BF16。独立 pure-JAX FP32 HIGHEST 参考按 Q128 分块，覆盖全部 **8192 行、96 个 head**；两版最大绝对误差均为 **0.00013566017**，最低分块 cosine 均为 **0.99998915195**，通过 `atol=rtol=0.01`、cosine>0.9999。两版完整生产 O 比较最大绝对差为 **0**。另在 `[1,1,2048,128]`、幅值 0.02 / 1.0 上验证完整 O、LSE 及两版间一致性；生产 H96 的计时和全量参考只输出 O。
+
+首次 job169 的小规模 H2 可选 LSE 输出被 TPU rank-3 BlockSpec 对齐检查拒绝，未产生性能数据。job173 将该辅助检查改为 H1；生产 H96/O-only 配置及两份冻结 kernel 均未改变。见 [源码清单与重试原因](results/job-173/source_manifest.json)、[完整正确性和采样 manifest](results/job-173/first_kv_ab/manifest.json)、[实测汇总](results/job-173/first_kv_ab/summary.json)、[946.7 峰值口径](results/job-173/profiler_peak_mfu.json)、[profile 哈希和样本核验](results/job-173/verification.json)、[完整实测报告](results/job-173/RESULTS.md)。此前的 [job169 状态快照](results/job-169/status-snapshot.json) 保留为历史记录。
+
+**结论：** 首轮特化在本配置上确认约 **1.22% 的 device 耗时收益和 1.24% 的 MFU 相对提升**。首轮算术减少、后续体调度和 spill/fill 变化共同存在，当前测量不能唯一分摊收益来源。该结果是同一作业三轮重复观察，尚未证明跨作业、其他生产输入尺度或 batch 的普遍收益。静态数据继续保留在 [汇总 JSON](reports/idea-8/dense/summary.json)。
 
 ## 12. 尝试九：PV 转置 plus，全程保留转置数据流
 
@@ -360,6 +399,6 @@ CPU `interpret=True`、`[1,2,2048,128]` 的两版完整输出比较通过：输�
 - 这些 dump 的资源列为 `MATMUL/MATPUSH`，工具 Roofline 要求独立 `MXU` 列，故 Roofline 为 unavailable。没有从静态报告补造理论周期或 MFU。
 - 静态 bundles / opcode / resource slots 分别是代码清单和排程指标；它们不等于整次运行的动态指令数、硬件周期或忙碌率，不能按减少百分比直接推算真机加速。
 
-job170 的完成结果已补入尝试九；后续若取得 job169/171 的完成结果，应按源码哈希核对同一候选，另补同轮原版与改后时延、误差和 MFU，并保留本次静态记录的证据链接。
+job171、job173、job170 的完成结果分别补入尝试七、八、九；job169 的辅助 LSE 对齐失败和重试边界在尝试八说明。每项收益均来自各自同轮对照，保留原静态记录和历史状态快照；这些百分比不直接相加为累计收益。
 
 归档保留原始 Scan/Diff HTML、静态 JSON、配置和源码快照；完整 dump / XPlane 不入库。JSON/HTML 中的原始机器路径为历史 provenance 元数据；阅读入口使用上文的仓库相对链接。复制文件的 SHA256 和来源见 [归档清单](reports/attempts-3-to-9-provenance.json)。

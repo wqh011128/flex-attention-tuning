@@ -1,0 +1,22 @@
+{
+  "status": "pass",
+  "job_id": 173,
+  "source_files": 6,
+  "traces": [
+    {
+      "path": "C:\\Users\\xiaoyu\\Documents\\ChatGPT\\flex_attn优化\\artifacts\\first_kv_tpu_20261203\\job_173\\first_kv_ab\\profile_round_0\\plugins\\profile\\2026_12_03_07_27_52\\t1v-n-acd2d4c6-w-0.xplane.pb",
+      "sha256": "e60989c131ebce4300784df1cc5120e5b754ffc2eb8701b6b0d8546b30732e94"
+    },
+    {
+      "path": "C:\\Users\\xiaoyu\\Documents\\ChatGPT\\flex_attn优化\\artifacts\\first_kv_tpu_20261203\\job_173\\first_kv_ab\\profile_round_1\\plugins\\profile\\2026_12_03_07_28_07\\t1v-n-acd2d4c6-w-0.xplane.pb",
+      "sha256": "614b11ec937a60c8c33b7b6be42f3d07a13e2902e5bca84c676b9faaa7d952de"
+    },
+    {
+      "path": "C:\\Users\\xiaoyu\\Documents\\ChatGPT\\flex_attn优化\\artifacts\\first_kv_tpu_20261203\\job_173\\first_kv_ab\\profile_round_2\\plugins\\profile\\2026_12_03_07_28_20\\t1v-n-acd2d4c6-w-0.xplane.pb",
+      "sha256": "9a7bef6f672884bafdc94450c9d3a4a53cf62f22fde693b5e652f4a519947237"
+    }
+  ],
+  "device_events_per_side": 15,
+  "production_reference_rows": 8192,
+  "production_heads": 96
+}

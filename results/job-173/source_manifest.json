@@ -1,0 +1,49 @@
+{
+  "purpose": "Frozen transposed-flow versus peeled first-KV TPU A/B",
+  "date": "2026-12-03",
+  "workload": {
+    "shape_bhsd": [
+      1,
+      96,
+      8192,
+      128
+    ],
+    "block_q": 512,
+    "block_k": 1024,
+    "dtype": "bfloat16",
+    "causal": true
+  },
+  "files": [
+    {
+      "path": "experiments/benchmark_utils.py",
+      "bytes": 1460,
+      "sha256": "74b7f1e1998e078ec2f017200047fb67472e74814595336e200460c1973070f9"
+    },
+    {
+      "path": "experiments/correctness.py",
+      "bytes": 752,
+      "sha256": "6962f892259254cd46226a0ec3fc1a750e09f8611804562f3d0b83aba799917a"
+    },
+    {
+      "path": "experiments/rpa_q_subchunks_transposed_first_kv_probe.py",
+      "bytes": 8410,
+      "sha256": "d6fe5c6e7262469d4da4aad29c5aa210960aedd8ac4625101a43a6d225767106"
+    },
+    {
+      "path": "experiments/rpa_q_subchunks_transposed_flow_probe.py",
+      "bytes": 8165,
+      "sha256": "c91154eebc5a7c60ab131b316ceb3db940f0664d0a9f8e05f70fdc6d98dda0f2"
+    },
+    {
+      "path": "experiments/run_first_kv_tpu_ab.py",
+      "bytes": 15860,
+      "sha256": "229e15a6d09c8e67e04d1d43c5920c65425cdb86c50da9a33a6d23328fa89b76"
+    },
+    {
+      "path": "experiments/xplane.proto",
+      "bytes": 5246,
+      "sha256": "1491efbb71b645598bda8f7af7d9d1d483eb2be31bdd9465b76ff0ac983c5919"
+    }
+  ],
+  "retry_reason": "Job169 small H2 optional LSE BlockSpec TPU alignment rejection; auxiliary check now H1, production H96 O-only and both frozen kernels unchanged."
+}
